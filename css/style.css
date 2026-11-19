@@ -2286,7 +2286,7 @@ button:disabled,
    -------------------------------------------------------------------------- */
 .connect-footer-section {
   padding: 2rem 0 5rem 0;
-  background: #FFFFFF;
+  background: transparent;
 }
 
 .footer-dark-card {
@@ -2409,6 +2409,11 @@ button:disabled,
   color: var(--figma-orange);
 }
 
+.footer-links-list a.active-footer-link {
+  color: var(--figma-orange);
+  font-weight: 600;
+}
+
 .contact-list span {
   font-size: 0.9rem;
   color: #9E9E9E;
@@ -2425,6 +2430,7 @@ button:disabled,
 
 .footer-email-input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
@@ -2468,6 +2474,7 @@ button:disabled,
 
 .footer-legal-links {
   display: flex;
+  align-items: center;
   gap: 0.75rem;
   font-size: 0.85rem;
   color: #707070;
@@ -2479,6 +2486,29 @@ button:disabled,
 
 .footer-legal-links .sep {
   color: #444444;
+}
+
+.footer-back-top {
+  width: 34px;
+  height: 34px;
+  margin-left: 0.35rem;
+  border-radius: 50%;
+  border: 1px solid #2C2C2C;
+  background: #1E1E1E;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-back-top:hover {
+  background: var(--figma-orange);
+  border-color: var(--figma-orange);
+  transform: translateY(-2px);
 }
 
 /* --------------------------------------------------------------------------
@@ -2795,10 +2825,11 @@ button:disabled,
     border-radius: var(--radius-lg);
   }
 
-  .footer-bottom-row {
+  .footer-bottom-row,
+  .footer-card-bottom {
     flex-direction: column;
     text-align: center;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 }
 
@@ -4649,13 +4680,71 @@ h3, .company-name, .service-name, .hub-card-title, .footer-col-title {
   text-wrap: balance;
 }
 
+/* Repères d'ancre & barre de progression de lecture globale */
+section[id],
+footer[id],
+#portfolioHubGrid,
+#designGallerySection {
+  scroll-margin-top: 96px;
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--figma-orange, #FD6F00), #FFA04D);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 1200;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.header-wrapper,
+.header-nav-wrapper {
+  transition: top 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header-wrapper.is-scrolled,
+.header-nav-wrapper.is-scrolled {
+  top: 0.65rem;
+}
+
+.header-wrapper.is-scrolled .nav-pill,
+.header-nav-wrapper.is-scrolled .nav-pill {
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Chorégraphie d'entrée du Hero (Style Digital College) */
+@keyframes heroFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-section .hello-bubble-wrap { animation: heroFadeRise 480ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both; }
+.hero-section .hero-headline     { animation: heroFadeRise 540ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both; }
+.hero-section .hero-tagline      { animation: heroFadeRise 540ms cubic-bezier(0.16, 1, 0.3, 1) 170ms both; }
+.hero-section .dual-lens-bar     { animation: heroFadeRise 520ms cubic-bezier(0.16, 1, 0.3, 1) 230ms both; }
+.hero-section .dual-lens-status  { animation: heroFadeRise 520ms cubic-bezier(0.16, 1, 0.3, 1) 270ms both; }
+.hero-section .hero-stage        { animation: heroFadeRise 620ms cubic-bezier(0.16, 1, 0.3, 1) 310ms both; }
+
 /* Dual-Lens Canvas Switcher (Code ↔ Hybride ↔ Design) */
 .dual-lens-bar {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   padding: 0.35rem;
-  margin: 0.25rem auto 1.5rem auto;
+  margin: 0.25rem auto 0.75rem auto;
   background: rgba(17, 17, 17, 0.05);
   border: 1px solid rgba(17, 17, 17, 0.09);
   border-radius: 999px;
@@ -4664,7 +4753,37 @@ h3, .company-name, .service-name, .hub-card-title, .footer-col-title {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
+.dual-lens-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 999px;
+  background: #111111;
+  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.18);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 320ms cubic-bezier(0.34, 1.35, 0.64, 1),
+              width 320ms cubic-bezier(0.34, 1.35, 0.64, 1),
+              height 320ms cubic-bezier(0.34, 1.35, 0.64, 1),
+              background-color 240ms ease,
+              opacity 180ms ease;
+}
+
+.dual-lens-slider.is-ready {
+  opacity: 1;
+}
+
+body[data-lens="design"] .dual-lens-slider {
+  background: var(--figma-orange, #FD6F00);
+  box-shadow: 0 6px 18px rgba(253, 111, 0, 0.28);
+}
+
 .dual-lens-btn {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -4678,21 +4797,15 @@ h3, .company-name, .service-name, .hub-card-title, .footer-col-title {
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms ease, box-shadow 220ms ease, transform 90ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms ease, transform 90ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dual-lens-btn:hover {
   color: #111111;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .dual-lens-btn.active {
-  background: #111111;
-  color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.18);
-}
-
-.dual-lens-btn[data-lens="code"].active {
   background: #111111;
   color: #FFFFFF;
 }
@@ -4700,7 +4813,11 @@ h3, .company-name, .service-name, .hub-card-title, .footer-col-title {
 .dual-lens-btn[data-lens="design"].active {
   background: var(--figma-orange, #FD6F00);
   color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(253, 111, 0, 0.28);
+}
+
+.dual-lens-bar.has-slider .dual-lens-btn.active {
+  background: transparent !important;
+  color: #FFFFFF !important;
 }
 
 .dual-lens-btn:active {
@@ -4711,6 +4828,155 @@ h3, .company-name, .service-name, .hub-card-title, .footer-col-title {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-size: 0.82rem;
   opacity: 0.9;
+}
+
+/* Bandeau de retour actif Dual-Lens */
+.dual-lens-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.4rem 1rem;
+  margin: 0 auto 1.35rem auto;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.04);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  font-size: 0.8rem;
+  color: #44444A;
+}
+
+.lens-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25D366;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.18);
+  animation: lensPulse 2.2s infinite ease-in-out;
+}
+
+body[data-lens="code"] .lens-status-dot {
+  background: #111111;
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.16);
+}
+
+body[data-lens="design"] .lens-status-dot {
+  background: var(--figma-orange, #FD6F00);
+  box-shadow: 0 0 0 3px rgba(253, 111, 0, 0.22);
+}
+
+@keyframes lensPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.25); opacity: 0.65; }
+}
+
+.lens-status-jump {
+  font-weight: 700;
+  color: var(--color-primary-accessible, #C45500);
+  text-decoration: none;
+  margin-left: 0.25rem;
+  transition: transform 200ms ease, color 200ms ease;
+}
+
+.lens-status-jump:hover {
+  transform: translateY(1px);
+  color: #111111;
+}
+
+@keyframes lensTextSwap {
+  0%   { opacity: 0.35; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-tagline.lens-swap-anim {
+  animation: lensTextSwap 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Badge technique/studio sur le dôme */
+.hero-lens-chip {
+  position: absolute;
+  top: 4.5rem;
+  right: -0.75rem;
+  z-index: 4;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 280ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body[data-lens="code"] .hero-lens-chip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  background: #111111;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+body[data-lens="design"] .hero-lens-chip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  background: #FFFFFF;
+  color: var(--color-primary-accessible, #C45500);
+  border: 1px solid rgba(253, 111, 0, 0.35);
+  box-shadow: 0 10px 25px rgba(253, 111, 0, 0.18);
+}
+
+/* Mise en relief & atténuation contextuelle Dual-Lens */
+[data-lens-cat] {
+  transition: opacity 280ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1), border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.is-lens-focus {
+  border-color: var(--figma-orange, #FD6F00) !important;
+  box-shadow: 0 0 0 2px rgba(253, 111, 0, 0.25), 0 16px 36px rgba(253, 111, 0, 0.14) !important;
+}
+
+.is-lens-dimmed {
+  opacity: 0.42;
+  transform: scale(0.985);
+}
+
+.is-lens-dimmed:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Reflet spéculaire dynamique au survol des cartes (Digital College Motion) */
+.service-card,
+.portfolio-hub-card,
+.service-catalog-card,
+.blog-card {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.service-card::before,
+.portfolio-hub-card::before,
+.service-catalog-card::before,
+.blog-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(253, 111, 0, 0.12), transparent 55%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 240ms ease;
+}
+
+.service-card:hover::before,
+.portfolio-hub-card:hover::before,
+.service-catalog-card:hover::before,
+.blog-card:hover::before {
+  opacity: 1;
 }
 
 /* Ambiance Mode Code & ERP (Grille blueprint discrète + accent monospace) */
@@ -4779,12 +5045,42 @@ body[data-lens="design"] .gallery-item-card {
     padding: 0.45rem 0.85rem;
     font-size: 0.8rem;
   }
+  .hero-lens-chip {
+    right: 0.5rem;
+    top: 2rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none !important;
+  }
+  .hero-section .hello-bubble-wrap,
+  .hero-section .hero-headline,
+  .hero-section .hero-tagline,
+  .hero-section .dual-lens-bar,
+  .hero-section .dual-lens-status,
+  .hero-section .hero-stage,
+  .hero-tagline.lens-swap-anim,
+  .lens-status-dot {
+    animation: none !important;
+  }
+  .dual-lens-slider,
+  .dual-lens-btn,
+  .header-wrapper,
+  .header-nav-wrapper,
+  .service-card,
+  .portfolio-hub-card,
+  .service-catalog-card,
+  .blog-card {
+    transition: none !important;
+  }
+  .service-card::before,
+  .portfolio-hub-card::before,
+  .service-catalog-card::before,
+  .blog-card::before {
+    display: none !important;
   }
   .kinetic-reveal {
     opacity: 1 !important;

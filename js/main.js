@@ -13,12 +13,22 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   /* =========================================================================
-     1. NAVIGATION DYNAMIQUE & SCROLL-SPY (ACTIF EN TEMPS RÉEL)
+     1. NAVIGATION DYNAMIQUE, SCROLL-SPY & BARRE DE PROGRESSION (DIGITAL COLLEGE)
      ========================================================================= */
+  const headerWrapper = document.querySelector('.header-wrapper, .header-nav-wrapper');
   const navItems = document.querySelectorAll('.nav-item');
-  const sections = document.querySelectorAll('main section[id]');
+  const sections = document.querySelectorAll('main section[id], footer[id]');
   const mobileToggle = document.getElementById('mobileToggle');
   const navbar = document.getElementById('navbar');
+
+  // Barre de progression de lecture globale en haut de fenêtre
+  let progressBar = document.querySelector('.scroll-progress-bar');
+  if (!progressBar && document.body) {
+    progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress-bar';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.prepend(progressBar);
+  }
 
   let isClickScrolling = false;
 
@@ -102,9 +112,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  window.addEventListener('scroll', updateActiveNavLink, { passive: true });
-  window.addEventListener('resize', updateActiveNavLink, { passive: true });
-  updateActiveNavLink();
+  // ScrollSpy + Navbar dynamique + Barre de progression + Parallax Hero (GPU 60fps)
+  const doodleLeft = document.querySelector('.hero-doodle-left');
+  const doodleRight = document.querySelector('.hero-doodle-right');
+  const heroDome = document.querySelector('.hero-dome-wrapper .orange-dome');
+  let scrollTicking = false;
+
+  function updateScrollExperience() {
+    scrollTicking = false;
+    updateActiveNavLink();
+
+    const sy = window.scrollY || 0;
+    if (headerWrapper) {
+      headerWrapper.classList.toggle('is-scrolled', sy > 40);
+    }
+
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, sy / docHeight)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        window.matchMedia('(pointer: fine)').matches &&
+        sy < 900) {
+      if (doodleLeft) doodleLeft.style.transform = `translate3d(0, ${-(sy * 0.1).toFixed(1)}px, 0)`;
+      if (doodleRight) doodleRight.style.transform = `translate3d(0, ${(sy * 0.08).toFixed(1)}px, 0)`;
+      if (heroDome) heroDome.style.transform = `translate3d(0, ${(sy * 0.05).toFixed(1)}px, 0)`;
+    }
+  }
+
+  function onScrollFrame() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollExperience);
+    }
+  }
+
+  window.addEventListener('scroll', onScrollFrame, { passive: true });
+  window.addEventListener('resize', updateScrollExperience, { passive: true });
+  updateScrollExperience();
 
 
   /* =========================================================================
@@ -137,10 +184,20 @@ document.addEventListener('DOMContentLoaded', () => {
         "hero.intro": "Moi c'est",
         "hero.role": "Développeur logiciel & Infographe",
         "hero.tagline": "Je conçois des logiciels qui tiennent en production, et des marques qui marquent les esprits.",
+        "hero.taglineCode": "Architectures React/Node, modélisation SQL MERISE 3NF et ERP résilients en mode offline-first.",
+        "hero.taglineDesign": "Direction artistique, modélisation packaging 3D photoréaliste et identités vectorielles à fort impact.",
         "aria.dualLens": "Mode d'exploration du portfolio",
         "lens.code": "Code & ERP",
         "lens.hybrid": "Vue Hybride",
         "lens.design": "Design & 3D",
+        "lens.statusHybrid": "Vue complète — Ingénierie Full-Stack & Direction Artistique 3D",
+        "lens.statusCode": "Mode Ingénierie actif — Focus ERP, SQL 3NF & Réseaux (5 projets filtrés)",
+        "lens.statusDesign": "Mode Studio actif — Focus Branding, Packaging 3D & 30+ visuels graphiques",
+        "lens.jumpHybrid": "Explorer les réalisations ↓",
+        "lens.jumpCode": "Voir les projets Code & ERP ↓",
+        "lens.jumpDesign": "Explorer la galerie Design & 3D ↓",
+        "lens.ctaCode": "Projets Dev & ERP",
+        "lens.ctaDesign": "Galerie Design & 3D",
         "portfolio.btnPreview": "Aperçu",
         "hero.quote": "« L'excellence technique et l'architecture logicielle de Jordan garantissent le succès de nos projets en production. Hautement recommandé ! »",
         "hero.portfolioBtn": "Portfolio",
@@ -448,6 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "footer.stayConnected": "Restons connectés",
         "footer.placeholder": "Votre adresse email...",
         "footer.quickQuote": "Demande de Devis Rapide",
+        "footer.backToTop": "Retour en haut de page",
         "footer.copyright": "Copyright © 2026 NDE Jordan L. · LaboGraphie Dev. Tous droits réservés.",
         "footer.terms": "Conditions d'utilisation",
         "footer.privacy": "Politique de confidentialité",
@@ -552,10 +610,20 @@ document.addEventListener('DOMContentLoaded', () => {
         "hero.intro": "I'm",
         "hero.role": "Software Developer & Graphic Designer",
         "hero.tagline": "I engineer software built for production, and craft brand identities that leave a mark.",
+        "hero.taglineCode": "React/Node architectures, strict SQL MERISE 3NF modeling, and resilient offline-first ERPs.",
+        "hero.taglineDesign": "Art direction, photorealistic 3D packaging modeling, and high-impact vector brand identities.",
         "aria.dualLens": "Portfolio exploration mode",
         "lens.code": "Code & ERP",
         "lens.hybrid": "Hybrid View",
         "lens.design": "Design & 3D",
+        "lens.statusHybrid": "Full view — Full-Stack Engineering & 3D Art Direction",
+        "lens.statusCode": "Engineering Mode active — Focus on ERPs, SQL 3NF & Systems (5 projects filtered)",
+        "lens.statusDesign": "Studio Mode active — Focus on Branding, 3D Packaging & 30+ graphic works",
+        "lens.jumpHybrid": "Explore all work ↓",
+        "lens.jumpCode": "View Code & ERP projects ↓",
+        "lens.jumpDesign": "Explore Design & 3D gallery ↓",
+        "lens.ctaCode": "Dev & ERP Projects",
+        "lens.ctaDesign": "Design & 3D Gallery",
         "portfolio.btnPreview": "Preview",
         "hero.quote": "“Jordan's technical excellence and software architecture ensure the success of our projects in production. Highly recommended!”",
         "hero.portfolioBtn": "Portfolio",
@@ -863,6 +931,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "footer.stayConnected": "Stay Connected",
         "footer.placeholder": "Your email address...",
         "footer.quickQuote": "Quick Estimate Request",
+        "footer.backToTop": "Back to top",
         "footer.copyright": "Copyright © 2026 NDE Jordan L. · LaboGraphie Dev. All Rights Reserved.",
         "footer.terms": "Terms of Use",
         "footer.privacy": "Privacy Policy",
@@ -967,10 +1036,20 @@ document.addEventListener('DOMContentLoaded', () => {
         "hero.intro": "私は",
         "hero.role": "ソフトウェア開発者・グラフィックデザイナー",
         "hero.tagline": "本番環境に耐えうる堅牢なソフトウェア設計と、記憶に残るブランドデザインを両立します。",
+        "hero.taglineCode": "React/Node設計、厳格なSQL正規化（MERISE 3NF）、オフライン対応ERPを構築します。",
+        "hero.taglineDesign": "アートディレクション、フォトリアル3Dパッケージ、印象的なブランドデザインを手掛けます。",
         "aria.dualLens": "ポートフォリオ閲覧モード",
         "lens.code": "コード & ERP",
         "lens.hybrid": "ハイブリッド",
         "lens.design": "デザイン & 3D",
+        "lens.statusHybrid": "フル表示 — フルスタック開発＆3Dアートディレクション",
+        "lens.statusCode": "エンジニアリングモード有効 — ERP・SQL・ネットワーク実績（5件表示）",
+        "lens.statusDesign": "スタジオモード有効 — ブランディング・3Dパッケージ・30点以上の制作物",
+        "lens.jumpHybrid": "すべての実績を見る ↓",
+        "lens.jumpCode": "開発・ERP実績を見る ↓",
+        "lens.jumpDesign": "デザイン＆3Dギャラリーを見る ↓",
+        "lens.ctaCode": "開発・ERP実績",
+        "lens.ctaDesign": "デザイン＆3D作品",
         "portfolio.btnPreview": "プレビュー",
         "hero.quote": "「Jordanの卓越した技術力とアーキテクチャ設計は、本番プロジェクトの成功を確実に支えてくれます。心から推薦します！」",
         "hero.portfolioBtn": "実績を見る",
@@ -1278,6 +1357,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "footer.stayConnected": "最新情報を受け取る",
         "footer.placeholder": "メールアドレス...",
         "footer.quickQuote": "クイック見積依頼",
+        "footer.backToTop": "ページ上部へ戻る",
         "footer.copyright": "Copyright © 2026 NDE Jordan L. · LaboGraphie Dev. All Rights Reserved.",
         "footer.terms": "利用規約",
         "footer.privacy": "プライバシーポリシー",
@@ -1372,6 +1452,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if (!['fr', 'en', 'ja'].includes(currentLang)) currentLang = 'fr';
   let currentProjectIdx = 0;
+  let dualLensReady = false;
 
   function applyLanguage(lang) {
     if (!translations[lang]) {
@@ -1470,6 +1551,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof renderArticleDetail === 'function') {
       try {
         renderArticleDetail(lang);
+      } catch (err) {}
+    }
+    if (dualLensReady && typeof syncDualLensLanguage === 'function') {
+      try {
+        syncDualLensLanguage();
       } catch (err) {}
     }
   }
@@ -2940,13 +3026,90 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================================================
-     12. DUAL-LENS CANVAS (CODE ↔ HYBRIDE ↔ DESIGN) & KINETIC MOTION
+     12. DUAL-LENS CANVAS (CODE & ERP ↔ VUE HYBRIDE ↔ DESIGN & 3D)
      ========================================================================= */
   const dualLensBtns = document.querySelectorAll('.dual-lens-btn[data-lens]');
+
+  function updateDualLensSlider() {
+    const bar = document.querySelector('.dual-lens-bar');
+    const slider = document.querySelector('.dual-lens-slider');
+    const activeBtn = document.querySelector('.dual-lens-btn.active');
+    if (!bar || !slider || !activeBtn) return;
+    if (activeBtn.offsetWidth > 0) {
+      slider.style.width = `${activeBtn.offsetWidth}px`;
+      slider.style.height = `${activeBtn.offsetHeight}px`;
+      slider.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
+      slider.classList.add('is-ready');
+      bar.classList.add('has-slider');
+    }
+  }
+
+  function syncDualLensLanguage() {
+    const lens = document.body.dataset.lens || 'hybrid';
+    const langDict = translations[currentLang] || translations.fr;
+    const taglineEl = document.querySelector('.hero-tagline');
+    const primaryCta = document.getElementById('heroPrimaryCta');
+    const primaryCtaText = document.getElementById('heroPrimaryCtaText');
+    const statusText = document.getElementById('dualLensStatusText');
+    const jumpLink = document.getElementById('dualLensJump');
+    const lensChip = document.getElementById('heroLensChip');
+    const isPortfolioPage = !!document.getElementById('portfolioHubGrid');
+
+    const taglineKey = lens === 'code' ? 'hero.taglineCode' : lens === 'design' ? 'hero.taglineDesign' : 'hero.tagline';
+    if (taglineEl && langDict[taglineKey]) {
+      taglineEl.setAttribute('data-i18n', taglineKey);
+      taglineEl.textContent = langDict[taglineKey];
+    }
+
+    const statusKey = lens === 'code' ? 'lens.statusCode' : lens === 'design' ? 'lens.statusDesign' : 'lens.statusHybrid';
+    if (statusText && langDict[statusKey]) {
+      statusText.setAttribute('data-i18n', statusKey);
+      statusText.textContent = langDict[statusKey];
+    }
+
+    const jumpKey = lens === 'code' ? 'lens.jumpCode' : lens === 'design' ? 'lens.jumpDesign' : 'lens.jumpHybrid';
+    if (jumpLink && langDict[jumpKey]) {
+      jumpLink.setAttribute('data-i18n', jumpKey);
+      jumpLink.textContent = langDict[jumpKey];
+      jumpLink.href = isPortfolioPage
+        ? (lens === 'design' ? '#designGallerySection' : '#portfolioHubGrid')
+        : '#portfolio';
+    }
+
+    if (primaryCtaText) {
+      const ctaKey = lens === 'code' ? 'lens.ctaCode' : lens === 'design' ? 'lens.ctaDesign' : 'hero.portfolioBtn';
+      if (langDict[ctaKey]) {
+        primaryCtaText.setAttribute('data-i18n', ctaKey);
+        primaryCtaText.textContent = langDict[ctaKey];
+      }
+    }
+    if (primaryCta) {
+      primaryCta.href = lens === 'code'
+        ? 'portfolio.html?filter=dev'
+        : lens === 'design'
+          ? 'portfolio.html?filter=infographie'
+          : 'portfolio.html';
+    }
+
+    if (lensChip) {
+      lensChip.textContent = lens === 'code'
+        ? '</> REACT · SQL 3NF · OFFLINE'
+        : lens === 'design'
+          ? '◈ 3D PACKAGING · BRANDING'
+          : '';
+    }
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(updateDualLensSlider);
+    } else {
+      updateDualLensSlider();
+    }
+  }
 
   function applyDualLens(lens, syncFilters = true) {
     const valid = ['code', 'hybrid', 'design'];
     const targetLens = valid.includes(lens) ? lens : 'hybrid';
+    const prevLens = document.body.dataset.lens;
 
     document.body.dataset.lens = targetLens;
     try { sessionStorage.setItem('portfolio_lens', targetLens); } catch (e) {}
@@ -2957,36 +3120,105 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
-    if (syncFilters) {
-      const filterMap = { code: 'dev', hybrid: 'all', design: 'infographie' };
-      const targetFilter = filterMap[targetLens];
-      const matchingPill = document.querySelector(`.tag-pill[data-filter="${targetFilter}"]`);
-      if (matchingPill) {
-        matchingPill.click();
+    // Mise en valeur contextuelle des services, compétences & pôles d'expertise
+    document.querySelectorAll('[data-lens-cat]').forEach(item => {
+      const cat = item.getAttribute('data-lens-cat');
+      if (targetLens === 'hybrid') {
+        item.classList.remove('is-lens-focus', 'is-lens-dimmed');
+      } else {
+        const match = (cat === targetLens || cat === 'both');
+        item.classList.toggle('is-lens-focus', match);
+        item.classList.toggle('is-lens-dimmed', !match);
       }
-      document.querySelectorAll('.portfolio-hub-card, .portfolio-card').forEach(el => {
-        if (el.style.display !== 'none') el.classList.add('kinetic-visible');
+    });
+
+    if (prevLens && prevLens !== targetLens) {
+      const taglineEl = document.querySelector('.hero-tagline');
+      if (taglineEl) {
+        taglineEl.classList.remove('lens-swap-anim');
+        void taglineEl.offsetWidth;
+        taglineEl.classList.add('lens-swap-anim');
+      }
+    }
+
+    syncDualLensLanguage();
+
+    if (syncFilters) {
+      const projectPills = document.querySelectorAll('.tag-pill[data-filter]');
+      const activePillFilter = targetLens === 'code' ? 'dev' : targetLens === 'design' ? 'infographie' : 'all';
+
+      projectPills.forEach(p => {
+        p.classList.toggle('active', p.getAttribute('data-filter') === activePillFilter);
       });
+
+      const matchCat = (cat) => {
+        if (targetLens === 'hybrid') return true;
+        if (targetLens === 'code') return cat === 'dev' || cat === 'systems';
+        return cat === 'infographie';
+      };
+
+      cards.forEach(card => {
+        card.style.display = matchCat(card.getAttribute('data-cat')) ? 'block' : 'none';
+      });
+
+      hubCards.forEach(card => {
+        const show = matchCat(card.getAttribute('data-cat'));
+        card.style.display = show ? 'flex' : 'none';
+        if (show) card.classList.add('kinetic-visible');
+      });
+
+      updatePortfolioEmptyStates();
+
+      if (portfolioTrack) portfolioTrack.scrollTo({ left: 0, behavior: 'smooth' });
+      const firstVisible = Array.from(cards).find(c => c.style.display !== 'none');
+      if (firstVisible) {
+        const idx = parseInt(firstVisible.getAttribute('data-index'), 10);
+        setProject(idx, false);
+      }
+
+      // Filtrage coordonné de la galerie d'infographie sur portfolio.html
+      if (galleryItems.length) {
+        if (targetLens === 'code') {
+          const infraBtn = document.querySelector('#galleryFilterRow .tag-pill[data-gfilter="infra"]');
+          if (infraBtn) infraBtn.click();
+        } else if (targetLens === 'design') {
+          galleryFilterPills.forEach(p => p.classList.toggle('active', p.getAttribute('data-gfilter') === 'all'));
+          galleryItems.forEach(item => {
+            const isDesignWork = item.getAttribute('data-gcat') !== 'infra';
+            item.style.display = isDesignWork ? 'block' : 'none';
+            if (isDesignWork) item.classList.add('kinetic-visible');
+          });
+        } else {
+          const allGalleryBtn = document.querySelector('#galleryFilterRow .tag-pill[data-gfilter="all"]');
+          if (allGalleryBtn) allGalleryBtn.click();
+        }
+      }
     }
   }
 
+  dualLensReady = true;
   if (dualLensBtns.length) {
     let savedLens = 'hybrid';
     try { savedLens = sessionStorage.getItem('portfolio_lens') || 'hybrid'; } catch (e) {}
-    applyDualLens(savedLens, savedLens !== 'hybrid');
+    const hasUrlFilter = !!new URLSearchParams(window.location.search).get('filter');
+    applyDualLens(savedLens, savedLens !== 'hybrid' && !hasUrlFilter);
 
     dualLensBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         applyDualLens(btn.getAttribute('data-lens'), true);
       });
     });
+
+    window.addEventListener('resize', updateDualLensSlider, { passive: true });
   }
 
-  // Révélations cinétiques au scroll (style Digital College, 0 dépendance externe)
+  /* =========================================================================
+     13. MICRO-ANIMATIONS DIGITAL COLLEGE (KINETIC REVEAL, SPOTLIGHT & TILT)
+     ========================================================================= */
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     const kineticTargets = document.querySelectorAll(
-      '.portfolio-hub-card, .service-card, .service-catalog-card, .why-metric, .timeline-item, .blog-card'
+      '.portfolio-hub-card, .service-card, .service-catalog-card, .why-card, .why-metric, .timeline-row, .timeline-item, .blog-card, .discuss-card'
     );
     const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
@@ -3019,19 +3251,75 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1500);
   }
 
-  // Effet magnétique subtil sur les CTA phares (desktop pointer: fine uniquement)
+  // Spotlight spéculaire + Micro-Tilt 3D (±2.5deg) + Boutons magnétiques (Desktop)
   if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.service-card, .portfolio-hub-card, .service-catalog-card, .blog-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const relX = e.clientX - rect.left;
+        const relY = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${relX.toFixed(1)}px`);
+        card.style.setProperty('--my', `${relY.toFixed(1)}px`);
+
+        const rotateY = ((relX / rect.width) - 0.5) * 4.5;
+        const rotateX = -((relY / rect.height) - 0.5) * 4.5;
+        card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
     document.querySelectorAll('.magnetic, .cta-pill-active, .service-arrow-btn').forEach(btn => {
       btn.addEventListener('mousemove', (e) => {
         const rect = btn.getBoundingClientRect();
         const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
         const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
-        btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       });
       btn.addEventListener('mouseleave', () => {
         btn.style.transform = '';
       });
     });
   }
+
+  /* =========================================================================
+     14. SYNCHRONISATION UNIVERSELLE DU FOOTER (7 PAGES)
+     ========================================================================= */
+  const currentPageFile = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.footer-links-list a').forEach(link => {
+    const href = (link.getAttribute('href') || '').split('?')[0].split('#')[0];
+    if (href && href === currentPageFile) {
+      link.classList.add('active-footer-link');
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+
+  document.querySelectorAll('form[data-footer-quote-form]').forEach(form => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector('.footer-email-input');
+      const email = input ? input.value.trim() : '';
+      const contactEmailInput = document.getElementById('contactEmail');
+      if (contactEmailInput) {
+        if (email) contactEmailInput.value = email;
+        const formPanel = document.getElementById('contactForm') || contactEmailInput;
+        formPanel.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+        const nameField = document.getElementById('contactName');
+        if (nameField) nameField.focus({ preventScroll: true });
+      } else {
+        const targetUrl = email ? `contact.html?email=${encodeURIComponent(email)}` : 'contact.html';
+        window.location.href = targetUrl;
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-back-to-top]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+  });
 
 });

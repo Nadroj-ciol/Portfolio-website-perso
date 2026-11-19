@@ -154,6 +154,7 @@
 
         <!-- Dual-Lens Canvas Switcher (Signature Interactive Code ↔ Design) -->
         <div class="dual-lens-bar" role="group" aria-label="Mode d'exploration du portfolio" data-i18n-aria-label="aria.dualLens">
+          <span class="dual-lens-slider" aria-hidden="true"></span>
           <button type="button" class="dual-lens-btn" data-lens="code" aria-pressed="false">
             <span class="lens-icon" aria-hidden="true">&lt;/&gt;</span>
             <span data-i18n="lens.code">Code &amp; ERP</span>
@@ -166,6 +167,12 @@
             <span class="lens-icon" aria-hidden="true">◈</span>
             <span data-i18n="lens.design">Design &amp; 3D</span>
           </button>
+        </div>
+
+        <div class="dual-lens-status" id="dualLensStatus" aria-live="polite">
+          <span class="lens-status-dot" aria-hidden="true"></span>
+          <span class="lens-status-text" id="dualLensStatusText" data-i18n="lens.statusHybrid">Vue complète — Ingénierie Full-Stack &amp; Direction Artistique 3D</span>
+          <a href="#portfolio" class="lens-status-jump" id="dualLensJump" data-i18n="lens.jumpHybrid">Explorer les réalisations ↓</a>
         </div>
 
         <!-- Doodles Memphis authentiques (Figma style, pure SVG) -->
@@ -195,12 +202,13 @@
           <!-- Centre : Dôme Orange + Photo détourée de Jordan -->
           <div class="hero-dome-wrapper">
             <div class="orange-dome"></div>
+            <div class="hero-lens-chip" id="heroLensChip" aria-hidden="true"></div>
             <img src="rsc/img/jordan_cutout.webp" alt="NDE Jordan Loïc — Développeur logiciel &amp; Infographe" class="hero-person-img" loading="eager" width="999" height="999" fetchpriority="high" decoding="async">
             
             <!-- Double bouton pilule flottant sur le dôme (Figma 1:1) -->
             <div class="hero-cta-pill">
-              <a href="portfolio.html" class="cta-pill-active">
-                <span data-i18n="hero.portfolioBtn">Portfolio</span>
+              <a href="portfolio.html" class="cta-pill-active magnetic" id="heroPrimaryCta">
+                <span id="heroPrimaryCtaText" data-i18n="hero.portfolioBtn">Portfolio</span>
                 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="7" y1="17" x2="17" y2="7"></line>
                   <polyline points="7 7 17 7 17 17"></polyline>
@@ -260,12 +268,12 @@
 
             <!-- Pôles de compétences réels du CV -->
             <div class="why-tags-row">
-              <span class="skill-pill" data-i18n="why.skillDB">Database &amp; SQL</span>
-              <span class="skill-pill" data-i18n="why.skillDesign">Infographie &amp; Flyers</span>
-              <span class="skill-pill" data-i18n="why.skillNetwork">Réseau &amp; Sécu</span>
-              <span class="skill-pill" data-i18n="why.skillMaint">Maintenance IT</span>
-              <span class="skill-pill" data-i18n="why.skillDev">Systèmes Embarqués</span>
-              <span class="skill-pill" data-i18n="why.skillLangs">Français · Anglais · Japonais</span>
+              <span class="skill-pill" data-lens-cat="code" data-i18n="why.skillDB">Database &amp; SQL</span>
+              <span class="skill-pill" data-lens-cat="design" data-i18n="why.skillDesign">Infographie &amp; Flyers</span>
+              <span class="skill-pill" data-lens-cat="code" data-i18n="why.skillNetwork">Réseau &amp; Sécu</span>
+              <span class="skill-pill" data-lens-cat="code" data-i18n="why.skillMaint">Maintenance IT</span>
+              <span class="skill-pill" data-lens-cat="code" data-i18n="why.skillDev">Systèmes Embarqués</span>
+              <span class="skill-pill" data-lens-cat="both" data-i18n="why.skillLangs">Français · Anglais · Japonais</span>
             </div>
 
             <!-- Bouton contour Figma 1:1 -->
@@ -328,7 +336,7 @@
           <div class="services-grid">
             
             <!-- Carte 1 : Génie Logiciel & ERP -->
-            <div class="service-card tilt-card">
+            <div class="service-card tilt-card" data-lens-cat="code">
               <h3 class="service-name" data-i18n="services.s1Title">Génie Logiciel &amp; Applications Web</h3>
               <div class="service-preview-stack">
                 <img src="rsc/img/projets/card_agroflow.webp" alt="AgroFlow ERP" class="service-screen-img" width="800" height="500" loading="lazy" decoding="async">
@@ -345,7 +353,7 @@
             </div>
 
             <!-- Carte 2 : Systèmes LIMS & Santé -->
-            <div class="service-card tilt-card">
+            <div class="service-card tilt-card" data-lens-cat="code">
               <h3 class="service-name" data-i18n="services.s2Title">Bases de Données &amp; Systèmes LIMS</h3>
               <div class="service-preview-stack">
                 <img src="rsc/img/projets/dev/SisterSholaErp.webp" alt="Sister Schola ERP" class="service-screen-img" width="1920" height="1200" loading="lazy" decoding="async">
@@ -362,7 +370,7 @@
             </div>
 
             <!-- Carte 3 : Infographie & Design -->
-            <div class="service-card tilt-card">
+            <div class="service-card tilt-card" data-lens-cat="design">
               <h3 class="service-name" data-i18n="services.s3Title">Infographie &amp; Direction Visuelle</h3>
               <div class="service-preview-stack">
                 <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" alt="Créations Infographie & Packaging" class="service-screen-img" width="1920" height="1344" loading="lazy" decoding="async">
@@ -472,7 +480,7 @@
 
         <!-- Bouton unique et naturel pour télécharger le CV en PDF -->
         <div class="timeline-cv-download-wrap">
-          <a href="rsc/CV_NDE_Jordan_Loic.pdf" download="CV_NDE_Jordan_Loic.pdf" class="btn-timeline-cv" data-i18n="exp.cvBtn">
+          <a href="rsc/CV_NDE_Jordan_Loic.pdf" download="CV_NDE_Jordan_Loic.pdf" class="btn-timeline-cv">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
@@ -1224,41 +1232,36 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         11. SECTION "CONNECTONS-NOUS" & FOOTER CARTE NOIRE FIGMA (Image 7)
-         ========================================================================= -->
-    <section class="connect-footer-section" id="contact">
-      <div class="container">
-        <div class="footer-dark-card">
-          
-          <!-- Haut de carte : Titre + Bouton Me Recruter -->
-          <div class="footer-top-header">
-            <h2 class="connect-title" data-i18n="footer.connectTitle">Connectons-nous ici</h2>
-            <a href="https://wa.me/237679279447" target="_blank" rel="noopener noreferrer" class="btn-hire-orange">
-              <span data-i18n="footer.hireBtn">Lancer un projet</span>
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER PARTAGÉ UNIFIÉ (Figma 1:1)
+       ========================================================================= -->
+  <footer class="connect-footer-section" id="contact">
+    <div class="container">
+      <div class="footer-dark-card">
+        <div class="footer-top-header">
+          <h2 class="connect-title" data-i18n="footer.connectTitle">Connectons-nous ici</h2>
+          <a href="contact.html" class="btn-hire-orange magnetic">
+            <span data-i18n="footer.hireBtn">Lancer un projet</span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="footer-card-divider"></div>
+
+        <div class="footer-columns-grid">
+          <div class="footer-col col-brand">
+            <a href="index.html" class="footer-logo" aria-label="Accueil NDE Jordan L.">
+              <div class="logo-mark-nj"><span class="logo-initials">NJ</span></div>
+              <span class="logo-text">
+                <span class="logo-nde">NDE</span>
+                <span class="logo-jordan">Jordan L</span><span class="logo-dot">.</span>
+              </span>
             </a>
-          </div>
-
-          <div class="footer-card-divider"></div>
-
-          <!-- Grille des colonnes du footer -->
-          <div class="footer-columns-grid">
-            
-            <!-- Col 1 : Logo + Bio réelle CV + Réseaux -->
-            <div class="footer-col col-brand">
-              <div class="footer-logo">
-                <div class="logo-mark-nj">
-                  <span class="logo-initials">NJ</span>
-                </div>
-                <span class="logo-text">
-                  <span class="logo-nde">NDE</span>
-                  <span class="logo-jordan">Jordan L</span><span class="logo-dot">.</span>
-                </span>
-              </div>
               <p class="footer-brand-desc" data-i18n="footer.bio">
                 Développeur logiciel &amp; Infographe, diplômé de l'IUT de Douala et certifié en marketing digital (Google). Fondateur de LaboGraphie, spécialisé dans la conception applicative, l'infrastructure et l'identité visuelle.
               </p>
@@ -1292,50 +1295,47 @@
               </ul>
             </div>
 
-            <!-- Col 3 : Contact réel du CV -->
-            <div class="footer-col col-contact">
-              <h4 class="footer-col-title" data-i18n="footer.contactTitle">Coordonnées</h4>
-              <ul class="footer-links-list contact-list">
-                <li><span>📞 +237 679 279 447</span></li>
-                <li><span>📞 +237 621 317 408</span></li>
-                <li><span>✉️ ndejordanloic@gmail.com</span></li>
-                <li><span>✉️ ndejordanloic@outlook.fr</span></li>
-                <li><span>📍 Yaoundé, Cameroun</span></li>
-              </ul>
-            </div>
-
-            <!-- Col 4 : Newsletter / Prise de contact -->
-            <div class="footer-col col-newsletter">
-              <h4 class="footer-col-title" data-i18n="footer.stayConnected">Restons connectés</h4>
-              <form class="footer-newsletter-form" onsubmit="event.preventDefault(); window.location.href='mailto:ndejordanloic@gmail.com?subject=Prise de contact';">
-                <input type="email" placeholder="Votre adresse email..." class="footer-email-input" required data-i18n-placeholder="footer.placeholder" aria-label="Votre adresse email" data-i18n-aria-label="aria.newsletterEmail">
-                <button type="submit" class="footer-email-btn" aria-label="Envoyer">
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </button>
-              </form>
-            </div>
-
+          <div class="footer-col col-contact">
+            <h4 class="footer-col-title" data-i18n="footer.contactTitle">Coordonnées</h4>
+            <ul class="footer-links-list contact-list">
+              <li><a href="tel:+237679279447">📞 +237 679 279 447</a></li>
+              <li><a href="tel:+237621317408">📞 +237 621 317 408</a></li>
+              <li><a href="mailto:ndejordanloic@gmail.com">✉️ ndejordanloic@gmail.com</a></li>
+              <li><a href="mailto:ndejordanloic@outlook.fr">✉️ ndejordanloic@outlook.fr</a></li>
+              <li data-i18n="footer.location"><span>📍 Yaoundé, Cameroun</span></li>
+            </ul>
           </div>
 
-          <div class="footer-card-divider subtle"></div>
-
-          <!-- Barre inférieure de copyright -->
-          <div class="footer-card-bottom">
-            <p class="footer-copyright" data-i18n="footer.copyright">Copyright &copy; 2026 NDE Jordan L. · LaboGraphie Dev. Tous droits réservés.</p>
-            <div class="footer-legal-links">
-              <a href="#hero" data-i18n="footer.terms">Conditions d'utilisation</a>
-              <span class="sep">|</span>
-              <a href="#hero" data-i18n="footer.privacy">Politique de confidentialité</a>
-            </div>
+          <div class="footer-col col-newsletter">
+            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Demande de Devis Rapide</h4>
+            <form class="footer-newsletter-form" data-footer-quote-form>
+              <input type="email" placeholder="Votre adresse email..." data-i18n-placeholder="footer.placeholder" class="footer-email-input" required aria-label="Votre adresse email" data-i18n-aria-label="aria.newsletterEmail">
+              <button type="submit" class="footer-email-btn" aria-label="Continuer" data-i18n-aria-label="footer.quickQuote">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </form>
           </div>
+        </div>
 
+        <div class="footer-card-divider subtle"></div>
+
+        <div class="footer-card-bottom">
+          <p class="footer-copyright" data-i18n="footer.copyright">Copyright &copy; 2026 NDE Jordan L. · LaboGraphie Dev. Tous droits réservés.</p>
+          <div class="footer-legal-links">
+            <a href="index.html" data-i18n="nav.home">Accueil</a>
+            <span class="sep">|</span>
+            <a href="services.html" data-i18n="nav.services">Services</a>
+            <span class="sep">|</span>
+            <a href="contact.html" data-i18n="nav.contact">Contact</a>
+            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page">↑</button>
+          </div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </footer>
 
   <!-- Modal Lightbox pour zoomer sur les flyers/logos/photos -->
   <div class="image-lightbox" id="imageLightbox" role="dialog" aria-hidden="true">
