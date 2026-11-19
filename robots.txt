@@ -5,5 +5,5 @@
 User-agent: *
 Allow: /
 
-# Fichier sitemap XML de référence (URL absolue de production à confirmer au Lot 7)
-Sitemap: sitemap.xml
+# Fichier sitemap XML de référence (URL de production GitHub Pages)
+Sitemap: https://nadroj-ciol.github.io/Portfolio-website-perso/sitemap.xml

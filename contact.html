@@ -26,8 +26,8 @@
   <meta name="twitter:description" content="Contactez NDE Jordan L. pour vos projets d'ingénierie logicielle, SaaS ERP, maintenance ou graphisme.">
   <meta name="twitter:image" content="rsc/img/jordan_portrait_pro.webp">
 
-  <!-- URL canonique (À confirmer lors du déploiement en production - Lot 7) -->
-  <!-- <link rel="canonical" href="https://ndejordanloic.com/contact.html"> -->
+  <!-- URL canonique de production -->
+  <link rel="canonical" href="https://nadroj-ciol.github.io/Portfolio-website-perso/contact.html">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -490,13 +490,69 @@
         alertSuccess.style.display = 'none';
       }
 
+      const activeLang = (document.documentElement.lang || localStorage.getItem('jordan_portfolio_lang') || 'fr').slice(0, 2).toLowerCase();
+      const formI18n = {
+        fr: {
+          errName: "Veuillez renseigner votre nom complet (au moins 2 caractères).",
+          errEmail: "Veuillez renseigner une adresse email valide (ex: nom@domaine.com).",
+          errService: "Veuillez sélectionner un domaine d'expertise souhaité.",
+          errMessage: "Veuillez décrire votre besoin ou cahier des charges (au moins 10 caractères).",
+          errFileSize: (mb) => `La pièce jointe (${mb} Mo) dépasse la limite autorisée de 15 Mo.`,
+          errFileExt: (ext) => `Le format de la pièce jointe (.${ext}) n'est pas autorisé. Formats acceptés : PDF, DOC, DOCX, PNG, JPG, ZIP.`,
+          errHeader: "Des informations requises sont manquantes ou incomplètes :",
+          loading: "Préparation du message en cours... ⏳",
+          notSpecified: "Non précisé",
+          tbd: "À déterminer ensemble",
+          successTitle: "✓ Votre brief a été préparé avec succès !",
+          successDesc: "Une fenêtre <strong>WhatsApp</strong> va s'ouvrir pour transmettre directement votre message. Vous pouvez également l'envoyer par <strong>email</strong>.",
+          fileNotice: (fname) => `📎 <strong>Pièce jointe (${fname}) :</strong> Par mesure de sécurité et en l'absence de serveur tiers, les navigateurs web ne peuvent pas attacher automatiquement un fichier local à un lien externe. Veuillez simplement glisser votre fichier dans la discussion WhatsApp ou l'ajouter à votre email.`,
+          btnWa: "💬 Ouvrir WhatsApp",
+          btnMail: "✉️ Envoyer par Email"
+        },
+        en: {
+          errName: "Please enter your full name (at least 2 characters).",
+          errEmail: "Please enter a valid email address (e.g., name@domain.com).",
+          errService: "Please select a desired area of expertise.",
+          errMessage: "Please describe your project requirements (at least 10 characters).",
+          errFileSize: (mb) => `The attachment (${mb} MB) exceeds the 15 MB limit.`,
+          errFileExt: (ext) => `The attachment format (.${ext}) is not allowed. Accepted formats: PDF, DOC, DOCX, PNG, JPG, ZIP.`,
+          errHeader: "Required information is missing or incomplete:",
+          loading: "Preparing your message... ⏳",
+          notSpecified: "Not specified",
+          tbd: "To be discussed together",
+          successTitle: "✓ Your project brief is ready!",
+          successDesc: "A <strong>WhatsApp</strong> window will open to send your message directly. You can also send it via <strong>email</strong>.",
+          fileNotice: (fname) => `📎 <strong>Attachment (${fname}):</strong> For security reasons on a static site without a third-party server, browsers cannot auto-attach local files to external links. Please drag your file into the WhatsApp chat or attach it to your email.`,
+          btnWa: "💬 Open WhatsApp",
+          btnMail: "✉️ Send by Email"
+        },
+        ja: {
+          errName: "お名前を入力してください（2文字以上）。",
+          errEmail: "有効なメールアドレスを入力してください（例：name@domain.com）。",
+          errService: "ご希望の専門分野を選択してください。",
+          errMessage: "ご要望やプロジェクト内容を入力してください（10文字以上）。",
+          errFileSize: (mb) => `添付ファイル（${mb} MB）は上限の15 MBを超えています。`,
+          errFileExt: (ext) => `添付ファイルの形式（.${ext}）は許可されていません。対応形式：PDF, DOC, DOCX, PNG, JPG, ZIP。`,
+          errHeader: "必須項目が未入力または不完全です：",
+          loading: "メッセージを準備中... ⏳",
+          notSpecified: "未記入",
+          tbd: "ご相談の上決定",
+          successTitle: "✓ ご相談内容の準備が完了しました！",
+          successDesc: "直接送信するための<strong>WhatsApp</strong>ウィンドウが開きます。<strong>メール</strong>での送信も可能です。",
+          fileNotice: (fname) => `📎 <strong>添付ファイル（${fname}）：</strong> セキュリティ仕様上、外部リンクへローカルファイルを自動添付することはできません。WhatsAppのチャット画面またはメール作成画面へファイルを添付してください。`,
+          btnWa: "💬 WhatsAppを開く",
+          btnMail: "✉️ メールで送信"
+        }
+      };
+      const t = formI18n[activeLang] || formI18n.fr;
+
       const errors = [];
       let firstInvalidEl = null;
 
       // 1. Validation Nom
       const nameVal = nameInput ? nameInput.value.trim() : '';
       if (!nameVal || nameVal.length < 2) {
-        errors.push("Veuillez renseigner votre nom complet (au moins 2 caractères).");
+        errors.push(t.errName);
         if (nameInput) {
           nameInput.classList.add('is-invalid');
           nameInput.setAttribute('aria-invalid', 'true');
@@ -508,7 +564,7 @@
       const emailVal = emailInput ? emailInput.value.trim() : '';
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailVal || !emailRegex.test(emailVal)) {
-        errors.push("Veuillez renseigner une adresse email valide (ex: nom@domaine.com).");
+        errors.push(t.errEmail);
         if (emailInput) {
           emailInput.classList.add('is-invalid');
           emailInput.setAttribute('aria-invalid', 'true');
@@ -519,7 +575,7 @@
       // 3. Validation Service
       const serviceVal = serviceSelect ? serviceSelect.value : '';
       if (!serviceVal) {
-        errors.push("Veuillez sélectionner un domaine d'expertise souhaité.");
+        errors.push(t.errService);
         if (serviceSelect) {
           serviceSelect.classList.add('is-invalid');
           serviceSelect.setAttribute('aria-invalid', 'true');
@@ -530,7 +586,7 @@
       // 4. Validation Message
       const messageVal = messageInput ? messageInput.value.trim() : '';
       if (!messageVal || messageVal.length < 10) {
-        errors.push("Veuillez décrire votre besoin ou cahier des charges (au moins 10 caractères).");
+        errors.push(t.errMessage);
         if (messageInput) {
           messageInput.classList.add('is-invalid');
           messageInput.setAttribute('aria-invalid', 'true');
@@ -545,17 +601,17 @@
         const allowedExts = ['pdf', 'doc', 'docx', 'png', 'jpg', 'jpeg', 'zip'];
         const ext = file.name.split('.').pop().toLowerCase();
         if (file.size > maxBytes) {
-          errors.push(`La pièce jointe (${(file.size / (1024 * 1024)).toFixed(1)} Mo) dépasse la limite autorisée de 15 Mo.`);
+          errors.push(t.errFileSize((file.size / (1024 * 1024)).toFixed(1)));
         }
         if (!allowedExts.includes(ext)) {
-          errors.push(`Le format de la pièce jointe (.${ext}) n'est pas autorisé. Formats acceptés : PDF, DOC, DOCX, PNG, JPG, ZIP.`);
+          errors.push(t.errFileExt(ext));
         }
       }
 
       if (errors.length > 0) {
         if (alertError) {
           alertError.innerHTML = `
-            <strong>Des informations requises sont manquantes ou incomplètes :</strong>
+            <strong>${t.errHeader}</strong>
             <ul>${errors.map(err => `<li>${err}</li>`).join('')}</ul>
           `;
           alertError.style.display = 'block';
@@ -568,16 +624,17 @@
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.setAttribute('data-original-html', submitBtn.innerHTML);
-        submitBtn.innerHTML = '<span>Préparation du message en cours... ⏳</span>';
+        submitBtn.innerHTML = `<span>${t.loading}</span>`;
       }
 
-      const phoneVal = phoneInput && phoneInput.value.trim() ? phoneInput.value.trim() : 'Non précisé';
+      const phoneVal = phoneInput && phoneInput.value.trim() ? phoneInput.value.trim() : t.notSpecified;
       const budgetVal = budgetSelect && budgetSelect.options[budgetSelect.selectedIndex]
         ? budgetSelect.options[budgetSelect.selectedIndex].text
-        : 'À déterminer ensemble';
+        : t.tbd;
       const serviceText = serviceSelect && serviceSelect.options[serviceSelect.selectedIndex]
         ? serviceSelect.options[serviceSelect.selectedIndex].text
         : serviceVal;
+      const safeFileName = file ? file.name.replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])) : '';
 
       // Construction du message structuré WhatsApp
       let waMessage = `*Demande de contact — Portfolio NDE Jordan L.*\n\n`;
@@ -612,22 +669,22 @@
       if (alertSuccess) {
         alertSuccess.innerHTML = `
           <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem;">
-            ✓ Votre brief a été préparé avec succès !
+            ${t.successTitle}
           </div>
           <p style="margin-bottom: 0.75rem; font-size: 0.92rem; line-height: 1.5;">
-            Une fenêtre <strong>WhatsApp</strong> va s'ouvrir pour transmettre directement votre message. Vous pouvez également l'envoyer par <strong>email</strong>.
+            ${t.successDesc}
           </p>
           ${file ? `
             <div style="background: rgba(253, 111, 0, 0.08); border-left: 3px solid var(--figma-orange); padding: 0.75rem; border-radius: 4px; font-size: 0.85rem; color: #333; margin: 0.75rem 0; text-align: left;">
-              📎 <strong>Pièce jointe (${file.name}) :</strong> Par mesure de sécurité et en l'absence de serveur tiers, les navigateurs web ne peuvent pas attacher automatiquement un fichier local à un lien externe. Veuillez simplement glisser votre fichier dans la discussion WhatsApp ou l'ajouter à votre email.
+              ${t.fileNotice(safeFileName)}
             </div>
           ` : ''}
           <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.25rem; font-size: 0.88rem; text-decoration: none; border-radius: 8px;">
-              💬 Ouvrir WhatsApp
+              ${t.btnWa}
             </a>
             <a href="${mailtoUrl}" class="btn-outline-white" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.25rem; font-size: 0.88rem; text-decoration: none; border-radius: 8px; color: #111; border-color: #CCC;">
-              ✉️ Envoyer par Email
+              ${t.btnMail}
             </a>
           </div>
         `;

@@ -4608,7 +4608,189 @@ h3, .company-name, .service-name, .hub-card-title, .footer-col-title {
   user-select: none;
 }
 
+/* ==========================================================================
+   16. VIEW TRANSITIONS API, DUAL-LENS CANVAS & KINETIC MOTION (JCREA × DIGITAL COLLEGE)
+   ========================================================================== */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: agyPageFadeOut 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+::view-transition-new(root) {
+  animation: agyPageFadeIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes agyPageFadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes agyPageFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Contraste WCAG 2.2 AA sur petits badges orange sur fond clair */
+.subpage-badge {
+  color: var(--color-primary-accessible, #C45500);
+}
+
+/* Promesse de valeur Hero (Variante 1 — Orientée Impact) */
+.hero-tagline {
+  max-width: 660px;
+  margin: 0.85rem auto 1.25rem auto;
+  font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+  line-height: 1.55;
+  color: var(--color-text-secondary, #555555);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+/* Dual-Lens Canvas Switcher (Code ↔ Hybride ↔ Design) */
+.dual-lens-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  margin: 0.25rem auto 1.5rem auto;
+  background: rgba(17, 17, 17, 0.05);
+  border: 1px solid rgba(17, 17, 17, 0.09);
+  border-radius: 999px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dual-lens-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.05rem;
+  min-height: 38px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #3A3A3F;
+  font-family: var(--font-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms ease, box-shadow 220ms ease, transform 90ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dual-lens-btn:hover {
+  color: #111111;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.dual-lens-btn.active {
+  background: #111111;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.18);
+}
+
+.dual-lens-btn[data-lens="code"].active {
+  background: #111111;
+  color: #FFFFFF;
+}
+
+.dual-lens-btn[data-lens="design"].active {
+  background: var(--figma-orange, #FD6F00);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(253, 111, 0, 0.28);
+}
+
+.dual-lens-btn:active {
+  transform: scale(0.96);
+}
+
+.dual-lens-btn .lens-icon {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+
+/* Ambiance Mode Code & ERP (Grille blueprint discrète + accent monospace) */
+body[data-lens="code"],
+body[data-lens="code"] .hero-section,
+body[data-lens="code"] .subpage-hero,
+body[data-lens="code"] .portfolio-section,
+body[data-lens="code"] .portfolio-hub-section {
+  background-color: #F8F9FB;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+body[data-lens="code"] .hub-tech-pill,
+body[data-lens="code"] .skill-pill,
+body[data-lens="code"] .subpage-badge {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: -0.02em;
+}
+
+body[data-lens="code"] .portfolio-hub-card[data-cat="dev"],
+body[data-lens="code"] .portfolio-hub-card[data-cat="systems"] {
+  border-color: rgba(17, 17, 17, 0.22);
+}
+
+/* Ambiance Mode Design & 3D (Papier éditorial chaleureux + mise en valeur visuelle) */
+body[data-lens="design"],
+body[data-lens="design"] .hero-section,
+body[data-lens="design"] .subpage-hero,
+body[data-lens="design"] .portfolio-section,
+body[data-lens="design"] .portfolio-hub-section {
+  background-color: #FDFBF7;
+  background-image: none;
+}
+
+body[data-lens="design"] .orange-dome,
+body[data-lens="design"] .why-dome {
+  box-shadow: 0 24px 60px rgba(253, 111, 0, 0.26);
+}
+
+body[data-lens="design"] .gallery-item-card {
+  border-color: rgba(253, 111, 0, 0.18);
+}
+
+/* Révélations cinétiques au scroll (Style Digital College) */
+.kinetic-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+              transform 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.kinetic-reveal.kinetic-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .dual-lens-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 20px;
+    padding: 0.4rem;
+  }
+  .dual-lens-btn {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+  .kinetic-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
   .lightbox-content {
     animation: none !important;
   }

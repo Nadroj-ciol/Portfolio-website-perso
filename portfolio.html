@@ -26,8 +26,8 @@
   <meta name="twitter:description" content="Découvrez le showroom des réalisations de NDE Jordan L. : ERP AgroFlow, Sister Schola LIMS, identités visuelles et réseaux.">
   <meta name="twitter:image" content="rsc/img/jordan_portrait_pro.webp">
 
-  <!-- URL canonique (À confirmer lors du déploiement en production - Lot 7) -->
-  <!-- <link rel="canonical" href="https://ndejordanloic.com/portfolio.html"> -->
+  <!-- URL canonique de production -->
+  <link rel="canonical" href="https://nadroj-ciol.github.io/Portfolio-website-perso/portfolio.html">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,6 +92,22 @@
         <p class="subpage-desc" data-i18n="portfolio.pageSubtitle">
           ERP en production, modélisation relationnelle stricte, identités vectorielles et modélisation de packaging industriel.
         </p>
+
+        <!-- Dual-Lens Canvas Switcher (Signature Interactive Code ↔ Design) -->
+        <div class="dual-lens-bar" role="group" aria-label="Mode d'exploration du portfolio" data-i18n-aria-label="aria.dualLens">
+          <button type="button" class="dual-lens-btn" data-lens="code" aria-pressed="false">
+            <span class="lens-icon" aria-hidden="true">&lt;/&gt;</span>
+            <span data-i18n="lens.code">Code &amp; ERP</span>
+          </button>
+          <button type="button" class="dual-lens-btn active" data-lens="hybrid" aria-pressed="true">
+            <span class="lens-icon" aria-hidden="true">✦</span>
+            <span data-i18n="lens.hybrid">Vue Hybride</span>
+          </button>
+          <button type="button" class="dual-lens-btn" data-lens="design" aria-pressed="false">
+            <span class="lens-icon" aria-hidden="true">◈</span>
+            <span data-i18n="lens.design">Design &amp; 3D</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -277,9 +293,9 @@
               </div>
               <div class="hub-card-actions">
                 <a href="projet-detail.html?id=sisterschola" class="btn-hub-detail" data-i18n="portfolio.btnCaseStudy">Étude de cas &rarr;</a>
-                <a href="https://sisterscholaerp.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-hub-demo" title="Démo en ligne" data-i18n="portfolio.btnDemo">
-                  Démo <span>↗</span>
-                </a>
+                <button type="button" class="btn-hub-demo btn-zoom-img" data-img="rsc/img/projets/dev/SisterSholaErp.webp">
+                  <span data-i18n="portfolio.btnPreview">Aperçu</span> <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+                </button>
               </div>
             </div>
           </div>

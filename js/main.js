@@ -136,16 +136,22 @@ document.addEventListener('DOMContentLoaded', () => {
         "hero.hello": "Bonjour !",
         "hero.intro": "Moi c'est",
         "hero.role": "Développeur logiciel & Infographe",
+        "hero.tagline": "Je conçois des logiciels qui tiennent en production, et des marques qui marquent les esprits.",
+        "aria.dualLens": "Mode d'exploration du portfolio",
+        "lens.code": "Code & ERP",
+        "lens.hybrid": "Vue Hybride",
+        "lens.design": "Design & 3D",
+        "portfolio.btnPreview": "Aperçu",
         "hero.quote": "« L'excellence technique et l'architecture logicielle de Jordan garantissent le succès de nos projets en production. Hautement recommandé ! »",
         "hero.portfolioBtn": "Portfolio",
         "hero.hireBtn": "Lancer un projet",
         "hero.expLabel": "30+ Réalisations & Projets Concrets",
-        "why.titlePre": "Pourquoi",
-        "why.titleOrange": "me choisir ?",
-        "why.text": "Polyvalent et rigoureux, je mets mes compétences au service du développement logiciel, de la création graphique et de l'infrastructure réseau. Certifié en marketing digital par Google, je conçois des systèmes d'information et des identités visuelles pensés pour durer.",
+        "why.titlePre": "Un pied dans le terminal,",
+        "why.titleOrange": "l'autre sur la table lumineuse.",
+        "why.text": "Je suis NDE Jordan Loïc, technologue en génie logiciel diplômé de l'IUT de Douala et fondateur de LaboGraphie. Là où la plupart des projets séparent l'ingénierie de l'esthétique, je réunis les deux : je modélise des architectures SQL résilientes en mode offline-first autant que je façonne des packagings 3D et des identités vectorielles. Certifié en marketing digital par Google et lauréat de la Palme d'Or (3e Prix National Tech).",
         "why.m1Label": "Projets & démos vérifiables en ligne",
         "why.m2Label": "3e Prix National Concours Tech",
-        "why.contactBtn": "Me contacter",
+        "why.contactBtn": "Parler de votre projet (réponse sous 24h) →",
         "why.skillDB": "Database & SQL",
         "why.skillDesign": "Infographie & Flyers",
         "why.skillNetwork": "Réseau & Sécu",
@@ -545,16 +551,22 @@ document.addEventListener('DOMContentLoaded', () => {
         "hero.hello": "Hello !",
         "hero.intro": "I'm",
         "hero.role": "Software Developer & Graphic Designer",
+        "hero.tagline": "I engineer software built for production, and craft brand identities that leave a mark.",
+        "aria.dualLens": "Portfolio exploration mode",
+        "lens.code": "Code & ERP",
+        "lens.hybrid": "Hybrid View",
+        "lens.design": "Design & 3D",
+        "portfolio.btnPreview": "Preview",
         "hero.quote": "“Jordan's technical excellence and software architecture ensure the success of our projects in production. Highly recommended!”",
         "hero.portfolioBtn": "Portfolio",
         "hero.hireBtn": "Start a project",
         "hero.expLabel": "30+ Delivered Projects & Works",
-        "why.titlePre": "Why",
-        "why.titleOrange": "hire me?",
-        "why.text": "Versatile and rigorous, I dedicate my expertise to software development, visual design, and network infrastructure. Certified in digital marketing by Google, I build robust systems and impactful brand identities.",
+        "why.titlePre": "One foot in the terminal,",
+        "why.titleOrange": "the other on the light table.",
+        "why.text": "I'm NDE Jordan Loïc, a Software Engineering Technologist graduated from IUT of Douala and founder of LaboGraphie. Where most projects split engineering from aesthetics, I unite both: designing resilient offline-first SQL architectures as seamlessly as 3D packaging and vector identities. Google-certified in Digital Marketing and Palme d'Or laureate (3rd National Tech Award).",
         "why.m1Label": "Verified projects & live demos",
         "why.m2Label": "3rd National Tech Award",
-        "why.contactBtn": "Contact Me",
+        "why.contactBtn": "Discuss your project (24h reply) →",
         "why.skillDB": "Database & SQL",
         "why.skillDesign": "Graphic Design & Flyers",
         "why.skillNetwork": "Networks & Security",
@@ -954,16 +966,22 @@ document.addEventListener('DOMContentLoaded', () => {
         "hero.hello": "こんにちは！",
         "hero.intro": "私は",
         "hero.role": "ソフトウェア開発者・グラフィックデザイナー",
+        "hero.tagline": "本番環境に耐えうる堅牢なソフトウェア設計と、記憶に残るブランドデザインを両立します。",
+        "aria.dualLens": "ポートフォリオ閲覧モード",
+        "lens.code": "コード & ERP",
+        "lens.hybrid": "ハイブリッド",
+        "lens.design": "デザイン & 3D",
+        "portfolio.btnPreview": "プレビュー",
         "hero.quote": "「Jordanの卓越した技術力とアーキテクチャ設計は、本番プロジェクトの成功を確実に支えてくれます。心から推薦します！」",
         "hero.portfolioBtn": "実績を見る",
         "hero.hireBtn": "プロジェクトを依頼",
         "hero.expLabel": "30件以上の納品実績・実案件",
-        "why.titlePre": "選ばれる",
-        "why.titleOrange": "理由",
-        "why.text": "多才さと論理的緻密さを兼ね備え、ソフトウェア開発、グラフィックデザイン、ネットワークインフラの領域で価値を提供します。Googleデジタルマーケティング認定を保有し、長期稼働に耐えうる情報システムと印象的なブランドアイデンティティを構築します。",
+        "why.titlePre": "ターミナルと",
+        "why.titleOrange": "デザインテーブルの交差点。",
+        "why.text": "ドゥアラ工科大学（IUT）ソフトウェア工学学士、LaboGraphie創設者のNDE Jordan Loïcです。多くのプロジェクトで分断されがちなエンジニアリングと美学を融合させ、オフライン対応の堅牢なSQLアーキテクチャから3Dパッケージ・ブランドアイデンティティまで一貫して設計します。Googleデジタルマーケティング認定、全国技術コンテスト第3位受賞。",
         "why.m1Label": "オンラインで検証可能な実績デモ",
         "why.m2Label": "全国技術コンテスト第3位受賞",
-        "why.contactBtn": "お問い合わせ",
+        "why.contactBtn": "プロジェクトを相談する（24時間以内返信）→",
         "why.skillDB": "データベース & SQL",
         "why.skillDesign": "グラフィック & DTP",
         "why.skillNetwork": "ネットワーク & セキュリティ",
@@ -1427,13 +1445,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     const ogDesc = document.querySelector('meta[property="og:description"]');
     const path = window.location.pathname.split('/').pop() || 'index.html';
-    let metaKey = 'meta.descHome';
-    if (path.includes('services')) metaKey = 'meta.descServices';
-    else if (path.includes('portfolio')) metaKey = 'meta.descPortfolio';
-    else if (path.includes('blog')) metaKey = 'meta.descBlog';
-    else if (path.includes('contact')) metaKey = 'meta.descContact';
-    else if (path.includes('projet-detail')) metaKey = 'meta.descProject';
-    else if (path.includes('article-detail')) metaKey = 'meta.descArticle';
+    let metaKey = 'meta.desc_index';
+    if (path.includes('services')) metaKey = 'meta.desc_services';
+    else if (path.includes('portfolio')) metaKey = 'meta.desc_portfolio';
+    else if (path.includes('blog')) metaKey = 'meta.desc_blog';
+    else if (path.includes('contact')) metaKey = 'meta.desc_contact';
+    else if (path.includes('projet-detail')) metaKey = 'meta.desc_project';
+    else if (path.includes('article-detail')) metaKey = 'meta.desc_article';
     if (translations[lang] && translations[lang][metaKey]) {
       if (metaDesc) metaDesc.setAttribute('content', translations[lang][metaKey]);
       if (ogDesc) ogDesc.setAttribute('content', translations[lang][metaKey]);
@@ -1463,8 +1481,6 @@ document.addEventListener('DOMContentLoaded', () => {
       applyLanguage(btn.getAttribute('data-lang'));
     });
   });
-
-  applyLanguage(currentLang);
 
 
   /* =========================================================================
@@ -1497,10 +1513,10 @@ document.addEventListener('DOMContentLoaded', () => {
       desc_fr: "Système de gestion et de suivi clinique complet pour centres de santé : centralisation des dossiers patients, admissions, consultations, prescription médicale, facturation et intégrité des flux cliniques.",
       desc_en: "Complete clinical records and health management system enabling patient history centralization, vital signs monitoring, and healthcare workflow orchestration.",
       desc_ja: "医療機関向け包括的診療管理システム：カルテ一元管理、受付、診療、処方、請求、生体検査の追跡性。",
-      live: "https://sisterscholaerp.vercel.app",
+      live: "projet-detail.html?id=sisterschola",
       github: "https://github.com/Nadroj-ciol",
       category: "dev",
-      type: "link",
+      type: "case",
       gallery: [
         { img: "rsc/img/projets/dev/SisterSholaErp.webp", label: "Portail Médical", title: "Sister Schola · Système Clinique" },
         { img: "rsc/img/projets/consultant IT/consultation-sisterShola.webp", label: "Audit & Consultation", title: "Sister Schola · Audit IT" }
@@ -1603,25 +1619,41 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeDesc) activeDesc.textContent = desc;
 
     if (p.type === 'image') {
-      if (activeLink) activeLink.href = p.live;
+      if (activeLink) {
+        activeLink.href = p.live;
+        activeLink.target = "_blank";
+      }
       if (btnLive) {
         btnLive.href = p.live;
         btnLive.target = "_blank";
         btnLive.innerHTML = (currentLang === 'ja') ? '全画面表示 ↗' : (currentLang === 'en') ? 'View Full Image ↗' : 'Aperçu plein écran ↗';
       }
-    } else {
-      if (activeLink) activeLink.href = p.live;
+    } else if (p.live && p.live.startsWith('http')) {
+      if (activeLink) {
+        activeLink.href = p.live;
+        activeLink.target = "_blank";
+      }
       if (btnLive) {
         btnLive.href = p.live;
         btnLive.target = "_blank";
         btnLive.innerHTML = (currentLang === 'ja') ? 'オンラインデモ →' : (currentLang === 'en') ? 'Live Demo →' : 'Démo en ligne →';
+      }
+    } else {
+      if (activeLink) {
+        activeLink.href = p.live;
+        activeLink.removeAttribute('target');
+      }
+      if (btnLive) {
+        btnLive.href = p.live;
+        btnLive.removeAttribute('target');
+        btnLive.innerHTML = (currentLang === 'ja') ? '事例を見る →' : (currentLang === 'en') ? 'View Case Study →' : "Voir l'étude de cas →";
       }
     }
     if (btnGit) btnGit.href = p.github;
     const btnCase = document.getElementById('btnDetailCase');
     if (btnCase) btnCase.href = `projet-detail.html?id=${p.id || 'agroflow'}`;
 
-    // Mise à jour dynamique de la galerie miniature
+    // Mise à jour dynamique de la galerie miniature (gérée par la délégation globale .btn-zoom-img)
     if (activeGallery && p.gallery) {
       activeGallery.innerHTML = p.gallery.map(item => `
         <div class="detail-thumb-item btn-zoom-img" data-img="${item.img}" title="${item.title}">
@@ -1629,13 +1661,6 @@ document.addEventListener('DOMContentLoaded', () => {
           <span class="detail-thumb-badge">${item.label}</span>
         </div>
       `).join('');
-
-      activeGallery.querySelectorAll('.btn-zoom-img').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const src = btn.getAttribute('data-img');
-          if (src) openLightbox(src);
-        });
-      });
     }
   }
 
@@ -1742,8 +1767,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Filtrage par onglets (Supporte à la fois index.html et portfolio.html)
-  const tagPills = document.querySelectorAll('.tag-pill');
+  // Filtrage par onglets (Supporte à la fois index.html et portfolio.html — isolé de la galerie #galleryFilterRow)
+  const tagPills = document.querySelectorAll('.tag-pill[data-filter]');
   const hubCards = document.querySelectorAll('.portfolio-hub-card');
 
   tagPills.forEach(pill => {
@@ -1768,6 +1793,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const cat = card.getAttribute('data-cat');
         if (filter === 'all' || cat === filter) {
           card.style.display = 'flex';
+          card.classList.add('kinetic-visible');
         } else {
           card.style.display = 'none';
         }
@@ -1782,6 +1808,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const idx = parseInt(firstVisible.getAttribute('data-index'), 10);
         setProject(idx, false);
       }
+    });
+  });
+
+  // Filtrage dédié de la galerie d'infographie (33 créations sur portfolio.html)
+  const galleryFilterPills = document.querySelectorAll('#galleryFilterRow .tag-pill[data-gfilter]');
+  const galleryItems = document.querySelectorAll('.gallery-item-card');
+
+  galleryFilterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      galleryFilterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+
+      const gfilter = pill.getAttribute('data-gfilter');
+      galleryItems.forEach((item) => {
+        const gcat = item.getAttribute('data-gcat');
+        if (gfilter === 'all' || gcat === gfilter) {
+          item.style.display = 'block';
+          item.classList.add('kinetic-visible');
+        } else {
+          item.style.display = 'none';
+        }
+      });
     });
   });
 
@@ -1822,6 +1870,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
       if (!q || text.includes(q) || keywords.includes(q)) {
         card.style.display = 'flex';
+        card.classList.add('kinetic-visible');
       } else {
         card.style.display = 'none';
       }
@@ -1990,7 +2039,7 @@ document.addEventListener('DOMContentLoaded', () => {
     testiTrack.addEventListener('mouseleave', startTestiAutoPlay);
   }
 
-  startTestiAutoPlay();
+  if (testiCards.length) startTestiAutoPlay();
 
 
   /* =========================================================================
@@ -2018,6 +2067,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     const zoomTarget = e.target.closest('.btn-zoom-img');
     if (zoomTarget) {
+      if (zoomTarget.tagName === 'A' && zoomTarget.getAttribute('href') === '#') {
+        e.preventDefault();
+      }
       e.stopPropagation();
       const imgPath = zoomTarget.getAttribute('data-img');
       if (imgPath) openLightbox(imgPath);
@@ -2134,7 +2186,7 @@ document.addEventListener('DOMContentLoaded', () => {
       summary_en: "Custom ERP platform for clinics, healthcare facilities, and biomedical testing laboratories. Complete handling of admissions, confidential electronic medical records, invoicing, and biological specimen traceability.",
       summary_ja: "クリニック・医療機関・検査ラボ向けカスタムERP基盤。患者受付、機密電子カルテ、診療報酬請求、検体トレーサビリティの完全統合管理。",
       mainBanner: "rsc/img/projets/dev/SisterSholaErp.webp",
-      liveUrl: "https://sisterscholaerp.vercel.app",
+      liveUrl: "",
       gitUrl: "https://github.com/Nadroj-ciol",
       waText: "Bonjour Jordan, j'ai consulté l'étude de cas Sister Schola et souhaite un projet similaire.",
       waText_en: "Hello Jordan, I read the Sister Schola case study and would like to discuss a similar project.",
@@ -2445,7 +2497,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   Projet non répertorié
                 </h1>
                 <p class="project-detail-summary" style="font-size: 1.05rem; color: #A0A0A0; line-height: 1.6; margin-bottom: 2.25rem;">
-                  ${(lang === 'ja') ? '指定されたプロジェクトは存在しないか移動された可能性があります。作品一覧をご覧ください。' : (lang === 'en') ? 'The requested project could not be found or has moved. Please browse our portfolio catalog.' : 'L\\'identifiant de projet demandé n\\'existe pas ou a été déplacé. Veuillez consulter notre catalogue complet pour découvrir toutes les réalisations disponibles.'}
+                  ${(lang === 'ja') ? '指定されたプロジェクトは存在しないか移動された可能性があります。作品一覧をご覧ください。' : (lang === 'en') ? 'The requested project could not be found or has moved. Please browse our portfolio catalog.' : "L'identifiant de projet demandé n'existe pas ou a été déplacé. Veuillez consulter notre catalogue complet pour découvrir toutes les réalisations disponibles."}
                 </p>
                 <div class="project-detail-links" style="justify-content: center;">
                   <a href="portfolio.html" class="btn-primary-orange" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; padding: 0.9rem 2rem; font-weight: 600;">
@@ -2555,11 +2607,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Initialisation projet-detail
-  if (document.getElementById('caseTitle')) {
-    renderCaseStudyDetail(currentLang);
-  }
-
   const articlesData = {
     "architecture-modulaire": {
       category: "✦ Génie Logiciel & Architecture",
@@ -2645,7 +2692,7 @@ document.addEventListener('DOMContentLoaded', () => {
       relatedDesc: "Système intégré hospitalier assurant la gestion des patients, admissions, facturations et traçabilité des analyses de laboratoire.",
       relatedDesc_en: "Integrated clinical management software streamlining patient care, admissions, billing, and biomedical test tracking.",
       relatedDesc_ja: "患者管理、受付、診療費請求、臨床検査追跡を円滑化する統合型病院管理システム。",
-      relatedLive: "https://sisterscholaerp.vercel.app",
+      relatedLive: "projet-detail.html?id=sisterschola",
       relatedCase: "projet-detail.html?id=sisterschola"
     }
   };
@@ -2672,7 +2719,7 @@ document.addEventListener('DOMContentLoaded', () => {
               Publication non répertoriée
             </h1>
             <p style="font-size: 1.05rem; color: #666; max-width: 600px; margin: 0 auto 2.5rem auto; line-height: 1.6;">
-              ${(lang === 'ja') ? 'リクエストされた記事は存在しないか移動された可能性があります。ブログ一覧より最新の技術記事をご覧ください。' : (lang === 'en') ? 'The requested publication could not be found or has moved. Please browse our blog space for articles and field notes.' : 'L\\'article technique demandé n\\'existe pas ou a été déplacé. Veuillez consulter notre espace blog pour découvrir l\\'ensemble de nos publications et retours d\\'expérience.'}
+              ${(lang === 'ja') ? 'リクエストされた記事は存在しないか移動された可能性があります。ブログ一覧より最新の技術記事をご覧ください。' : (lang === 'en') ? 'The requested publication could not be found or has moved. Please browse our blog space for articles and field notes.' : "L'article technique demandé n'existe pas ou a été déplacé. Veuillez consulter notre espace blog pour découvrir l'ensemble de nos publications et retours d'expérience."}
             </p>
             <div>
               <a href="blog.html" class="btn-primary-orange" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; padding: 0.9rem 2rem; font-weight: 600; border-radius: 999px;">
@@ -2718,10 +2765,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Initialisation article-detail
-  if (document.getElementById('articleTitle')) {
-    renderArticleDetail(currentLang);
-  }
+  // Initialisation unifiée après déclaration complète de projectsData, caseStudiesData et articlesData
+  applyLanguage(currentLang);
 
 
   /* =========================================================================
@@ -2829,26 +2874,36 @@ document.addEventListener('DOMContentLoaded', () => {
   // Direct Manipulation & Fluid Physics (Apple Design — Emil Kowalski)
   if (portfolioTrack) {
     let isDown = false;
+    let hasDragged = false;
     let startX = 0;
+    let startPageX = 0;
     let scrollLeft = 0;
     let lastX = 0;
     let velocity = 0;
     let lastTime = 0;
 
     portfolioTrack.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
       if (e.target.closest('a, button')) return;
       isDown = true;
-      portfolioTrack.classList.add('is-dragging');
+      hasDragged = false;
+      startPageX = e.pageX;
       startX = e.pageX - portfolioTrack.offsetLeft;
       scrollLeft = portfolioTrack.scrollLeft;
       lastX = e.pageX;
       lastTime = performance.now();
       velocity = 0;
-      try { portfolioTrack.setPointerCapture(e.pointerId); } catch (err) {}
     });
 
     portfolioTrack.addEventListener('pointermove', (e) => {
       if (!isDown) return;
+      if (!hasDragged && Math.abs(e.pageX - startPageX) > 6) {
+        hasDragged = true;
+        portfolioTrack.classList.add('is-dragging');
+        try { portfolioTrack.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (!hasDragged) return;
+
       e.preventDefault();
       const x = e.pageX - portfolioTrack.offsetLeft;
       const walk = (x - startX) * 1.15;
@@ -2865,17 +2920,118 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const stopDragging = (e) => {
       if (!isDown) return;
+      const wasDragged = hasDragged;
       isDown = false;
       portfolioTrack.classList.remove('is-dragging');
-      try { portfolioTrack.releasePointerCapture(e.pointerId); } catch (err) {}
-
-      if (Math.abs(velocity) > 0.3) {
-        portfolioTrack.scrollBy({ left: -velocity * 200, behavior: 'smooth' });
+      if (wasDragged) {
+        try { portfolioTrack.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (Math.abs(velocity) > 0.3) {
+          portfolioTrack.scrollBy({ left: -velocity * 200, behavior: 'smooth' });
+        }
+        portfolioTrack.addEventListener('click', (clickEvt) => {
+          clickEvt.stopPropagation();
+          clickEvt.preventDefault();
+        }, { capture: true, once: true });
       }
     };
 
     portfolioTrack.addEventListener('pointerup', stopDragging);
     portfolioTrack.addEventListener('pointercancel', stopDragging);
+  }
+
+  /* =========================================================================
+     12. DUAL-LENS CANVAS (CODE ↔ HYBRIDE ↔ DESIGN) & KINETIC MOTION
+     ========================================================================= */
+  const dualLensBtns = document.querySelectorAll('.dual-lens-btn[data-lens]');
+
+  function applyDualLens(lens, syncFilters = true) {
+    const valid = ['code', 'hybrid', 'design'];
+    const targetLens = valid.includes(lens) ? lens : 'hybrid';
+
+    document.body.dataset.lens = targetLens;
+    try { sessionStorage.setItem('portfolio_lens', targetLens); } catch (e) {}
+
+    dualLensBtns.forEach(btn => {
+      const isActive = btn.getAttribute('data-lens') === targetLens;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    if (syncFilters) {
+      const filterMap = { code: 'dev', hybrid: 'all', design: 'infographie' };
+      const targetFilter = filterMap[targetLens];
+      const matchingPill = document.querySelector(`.tag-pill[data-filter="${targetFilter}"]`);
+      if (matchingPill) {
+        matchingPill.click();
+      }
+      document.querySelectorAll('.portfolio-hub-card, .portfolio-card').forEach(el => {
+        if (el.style.display !== 'none') el.classList.add('kinetic-visible');
+      });
+    }
+  }
+
+  if (dualLensBtns.length) {
+    let savedLens = 'hybrid';
+    try { savedLens = sessionStorage.getItem('portfolio_lens') || 'hybrid'; } catch (e) {}
+    applyDualLens(savedLens, savedLens !== 'hybrid');
+
+    dualLensBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyDualLens(btn.getAttribute('data-lens'), true);
+      });
+    });
+  }
+
+  // Révélations cinétiques au scroll (style Digital College, 0 dépendance externe)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const kineticTargets = document.querySelectorAll(
+      '.portfolio-hub-card, .service-card, .service-catalog-card, .why-metric, .timeline-item, .blog-card'
+    );
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('kinetic-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '80px 0px 80px 0px' });
+
+    const viewportH = window.innerHeight || 900;
+    kineticTargets.forEach((el, idx) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > viewportH) {
+        el.classList.add('kinetic-reveal');
+        el.style.setProperty('--reveal-delay', `${(idx % 3) * 75}ms`);
+        revealObserver.observe(el);
+      }
+    });
+
+    // Garde-fou : aucun élément ne reste bloqué invisible après chargement ou changement de mise en page
+    setTimeout(() => {
+      const vh = window.innerHeight || 900;
+      document.querySelectorAll('.kinetic-reveal:not(.kinetic-visible)').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top <= vh + 120) {
+          el.classList.add('kinetic-visible');
+        }
+      });
+    }, 1500);
+  }
+
+  // Effet magnétique subtil sur les CTA phares (desktop pointer: fine uniquement)
+  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.magnetic, .cta-pill-active, .service-arrow-btn').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+        btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
   }
 
 });
