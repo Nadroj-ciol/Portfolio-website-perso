@@ -22,9 +22,60 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   const navActiveIndicator = document.getElementById('navActiveIndicator');
 
-  // Indicateur actif glissant (Sliding Pill) dans la navbar
+  // Indicateur actif glissant (Sliding Pill) + halo de survol magnétique + contexte mobile
+  let navHoverIndicator = null;
+  if (navbar) {
+    navHoverIndicator = document.createElement('span');
+    navHoverIndicator.className = 'nav-hover-indicator';
+    navHoverIndicator.setAttribute('aria-hidden', 'true');
+    navbar.prepend(navHoverIndicator);
+  }
+
+  // Fil contextuel de section active dans la pilule mobile
+  const mobileBrandPill = document.querySelector('.mobile-brand-pill');
+  let mobileContextTag = null;
+  if (mobileBrandPill) {
+    mobileContextTag = document.createElement('span');
+    mobileContextTag.className = 'mobile-context-tag';
+    mobileContextTag.setAttribute('aria-live', 'polite');
+    mobileBrandPill.appendChild(mobileContextTag);
+  }
+
+  function updateMobileContext(label, show) {
+    if (!mobileContextTag) return;
+    if (show && label) {
+      mobileContextTag.textContent = label;
+      mobileContextTag.classList.add('is-visible');
+    } else {
+      mobileContextTag.classList.remove('is-visible');
+    }
+  }
+
+  // Backdrop flouté pour le drawer mobile
+  let mobileBackdrop = document.querySelector('.mobile-nav-backdrop');
+  if (!mobileBackdrop && document.body) {
+    mobileBackdrop = document.createElement('div');
+    mobileBackdrop.className = 'mobile-nav-backdrop';
+    mobileBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(mobileBackdrop);
+  }
+
+  function setMobileDrawerState(isOpen) {
+    if (!navbar) return;
+    navbar.classList.toggle('open', isOpen);
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', String(isOpen));
+    if (mobileBackdrop) mobileBackdrop.classList.toggle('is-open', isOpen);
+    document.body.classList.toggle('nav-drawer-open', isOpen);
+  }
+
+  if (mobileBackdrop) {
+    mobileBackdrop.addEventListener('click', () => setMobileDrawerState(false));
+  }
+
   function moveNavIndicator(targetItem) {
     if (!navbar || !navActiveIndicator || !targetItem) return;
+    const isHomeAnchor = targetItem.getAttribute('href') === '#hero';
+    updateMobileContext(targetItem.textContent.trim(), !isHomeAnchor || window.scrollY > 180);
     if (window.innerWidth <= 960) {
       navActiveIndicator.style.opacity = '0';
       navbar.classList.remove('has-sliding-indicator');
@@ -38,6 +89,26 @@ document.addEventListener('DOMContentLoaded', () => {
     navActiveIndicator.style.width = `${itemRect.width}px`;
     navActiveIndicator.style.transform = `translate3d(${left}px, -50%, 0)`;
     navActiveIndicator.style.opacity = '1';
+  }
+
+  // Survol magnétique fluide sur desktop
+  if (navbar && navHoverIndicator) {
+    navItems.forEach((item) => {
+      item.addEventListener('mouseenter', () => {
+        if (window.innerWidth <= 960 || item.classList.contains('active')) {
+          navHoverIndicator.style.opacity = '0';
+          return;
+        }
+        const navRect = navbar.getBoundingClientRect();
+        const itemRect = item.getBoundingClientRect();
+        navHoverIndicator.style.width = `${itemRect.width}px`;
+        navHoverIndicator.style.transform = `translate3d(${itemRect.left - navRect.left}px, -50%, 0)`;
+        navHoverIndicator.style.opacity = '1';
+      });
+    });
+    navbar.addEventListener('mouseleave', () => {
+      navHoverIndicator.style.opacity = '0';
+    });
   }
 
   function syncNavIndicator() {
@@ -90,8 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
       moveNavIndicator(item);
 
       if (navbar && navbar.classList.contains('open')) {
-        navbar.classList.remove('open');
-        if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+        setMobileDrawerState(false);
       }
 
       // Débloquer le scrollspy après la fin du scroll fluide
@@ -105,16 +175,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Menu Mobile Toggle & Accessibilité Clavier / Clic Extérieur (WCAG 2.1.1 / 2.1.2)
   if (mobileToggle && navbar) {
     mobileToggle.addEventListener('click', () => {
-      navbar.classList.toggle('open');
-      const expanded = navbar.classList.contains('open');
-      mobileToggle.setAttribute('aria-expanded', String(expanded));
+      setMobileDrawerState(!navbar.classList.contains('open'));
     });
 
     // Fermeture ergonomique sur touche Échap
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navbar.classList.contains('open')) {
-        navbar.classList.remove('open');
-        mobileToggle.setAttribute('aria-expanded', 'false');
+        setMobileDrawerState(false);
         mobileToggle.focus();
       }
     });
@@ -123,8 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', (e) => {
       if (navbar.classList.contains('open')) {
         if (!navbar.contains(e.target) && !mobileToggle.contains(e.target)) {
-          navbar.classList.remove('open');
-          mobileToggle.setAttribute('aria-expanded', 'false');
+          setMobileDrawerState(false);
         }
       }
     });
@@ -184,7 +250,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (progressBar) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = docHeight > 0 ? Math.min(1, Math.max(0, sy / docHeight)) : 0;
+      progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
       progressBar.style.transform = `scaleX(${ratio})`;
+    }
+
+    // Remplissage progressif de la ligne de timeline au scroll (pur JS/CSS)
+    const timelineWrap = document.querySelector('.experience-timeline');
+    const timelineFill = document.querySelector('.timeline-line-fill');
+    if (timelineWrap && timelineFill) {
+      const tr = timelineWrap.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const progress = Math.min(1, Math.max(0, (vh * 0.72 - tr.top) / Math.max(1, tr.height)));
+      timelineFill.style.setProperty('--timeline-progress', progress.toFixed(4));
     }
 
     const canParallax = !reducedMotionMql.matches && finePointerMql.matches;
