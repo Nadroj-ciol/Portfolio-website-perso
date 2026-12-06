@@ -18,20 +18,38 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Étude de Cas — NDE Jordan L. · Portfolio &amp; Architecture Logicielle">
   <meta property="og:description" content="Étude de cas détaillée, architecture technique et résultats concrets des projets conçus et déployés par NDE Jordan L.">
-  <meta property="og:image" content="rsc/img/jordan_portrait_pro.webp">
+  <meta property="og:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Étude de Cas — NDE Jordan L. · Portfolio &amp; Architecture Logicielle">
   <meta name="twitter:description" content="Étude de cas détaillée, architecture technique et résultats concrets des projets conçus et déployés par NDE Jordan L.">
-  <meta name="twitter:image" content="rsc/img/jordan_portrait_pro.webp">
+  <meta name="twitter:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
-  <!-- URL canonique de production -->
+  <!-- URL canonique & alternatives multilingues -->
   <link rel="canonical" href="https://nadroj-ciol.github.io/Portfolio-website-perso/projet-detail.html">
-  
+  <link rel="alternate" hreflang="fr" href="https://nadroj-ciol.github.io/Portfolio-website-perso/projet-detail.html">
+  <link rel="alternate" hreflang="en" href="https://nadroj-ciol.github.io/Portfolio-website-perso/projet-detail.html?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://nadroj-ciol.github.io/Portfolio-website-perso/projet-detail.html?lang=ja">
+  <link rel="alternate" hreflang="x-default" href="https://nadroj-ciol.github.io/Portfolio-website-perso/projet-detail.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://nadroj-ciol.github.io/Portfolio-website-perso/" },
+      { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://nadroj-ciol.github.io/Portfolio-website-perso/portfolio.html" },
+      { "@type": "ListItem", "position": 3, "name": "Étude de Cas", "item": "https://nadroj-ciol.github.io/Portfolio-website-perso/projet-detail.html" }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page-project-detail">
@@ -39,15 +57,23 @@
   <a href="#main-content" class="skip-link" data-i18n="aria.skipToContent">Passer au contenu principal</a>
 
   <!-- =========================================================================
-       HEADER NAVIGATION PARTAGÉ (Figma 1:1)
+       BARRE DE NAVIGATION PARTAGÉE
        ========================================================================= -->
   <header class="header-wrapper">
     <div class="nav-pill-container">
+      <a href="index.html" class="mobile-brand-pill" aria-label="Accueil NDE Jordan L.">
+        <span class="logo-mark-nj"><span class="logo-initials">NJ</span></span>
+        <span class="logo-text">
+          <span class="logo-nde">NDE</span>
+          <span class="logo-jordan">Jordan L</span><span class="logo-dot">.</span>
+        </span>
+      </a>
       <nav class="nav-pill" id="navbar">
+        <span class="nav-active-indicator" id="navActiveIndicator" aria-hidden="true"></span>
         <a href="index.html" class="nav-item" data-i18n="nav.home">Accueil</a>
         <a href="services.html" class="nav-item" data-i18n="nav.services">Services</a>
         
-        <!-- Logo central JCREA Style avec monogramme NJ et nom bicolore -->
+        <!-- Monogramme NJ & signature NDE Jordan L. -->
         <a href="index.html" class="nav-logo" aria-label="Accueil NDE Jordan L.">
           <div class="logo-mark-nj">
             <span class="logo-initials">NJ</span>
@@ -86,8 +112,8 @@
     <section class="project-detail-hero">
       <div class="container">
         
-        <div style="margin-bottom: 1.5rem;">
-          <a href="portfolio.html" style="display: inline-flex; align-items: center; gap: 0.5rem; color: #666; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s ease;" data-i18n="project.backLink">
+        <div class="project-back-wrap">
+          <a href="portfolio.html" class="project-back-link" data-i18n="project.backLink">
             &larr; Retourner au Portfolio
           </a>
         </div>
@@ -96,7 +122,7 @@
           <span class="meta-pill highlight" id="caseCatPill">SaaS ERP &amp; AgriTech</span>
           <span class="meta-pill" id="caseYearPill">Année 2025 - 2026</span>
           <span class="meta-pill" id="caseRolePill">Rôle : Concepteur &amp; Développeur Full-Stack</span>
-          <span class="meta-pill" style="color: #25D366; border-color: rgba(37, 211, 102, 0.4);" id="caseStatusPill">● Prototype Opérationnel</span>
+          <span class="meta-pill meta-pill-status" id="caseStatusPill"><span class="status-dot-live" aria-hidden="true"></span> Prototype Opérationnel</span>
         </div>
 
         <h1 class="project-detail-title" id="caseTitle">
@@ -110,11 +136,11 @@
           <a href="https://agroflowsaas.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" id="caseLiveBtn">
             Tester la Démo en Ligne &rarr;
           </a>
-          <a href="https://github.com/Nadroj-ciol/AgroFlowErp-V1" target="_blank" rel="noopener noreferrer" class="btn-outline-white" style="border-color: #333; color: #111;" id="caseGitBtn">
-            Code Source GitHub 💻
+          <a href="https://github.com/Nadroj-ciol/AgroFlowErp-V1" target="_blank" rel="noopener noreferrer" class="btn-outline-white btn-outline-dark" id="caseGitBtn">
+            <i class="ph-duotone ph-github-logo ph-anim-tilt" aria-hidden="true"></i> Code Source GitHub
           </a>
-          <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20j'ai%20consult%C3%A9%20l'%C3%A9tude%20de%20cas%20AgroFlow%20et%20souhaite%20un%20projet%20similaire." target="_blank" rel="noopener noreferrer" class="btn-banner-whatsapp" style="padding: 0.8rem 1.5rem;" id="caseWaBtn">
-            Échanger sur ce projet 💬
+          <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20j'ai%20consult%C3%A9%20l'%C3%A9tude%20de%20cas%20AgroFlow%20et%20souhaite%20un%20projet%20similaire." target="_blank" rel="noopener noreferrer" class="btn-banner-whatsapp btn-wa-compact" id="caseWaBtn">
+            <i class="ph-duotone ph-whatsapp-logo ph-anim-tilt" aria-hidden="true"></i> Échanger sur ce projet
           </a>
         </div>
 
@@ -125,8 +151,8 @@
          2. BANNIÈRE VISUELLE PRINCIPALE
          ========================================================================= -->
     <section class="container project-showcase-visuals">
-      <div class="project-main-banner btn-zoom-img" id="caseMainBannerBox" data-img="rsc/img/projets/card_agroflow.webp" title="Cliquez pour agrandir">
-        <img src="rsc/img/projets/card_agroflow.webp" alt="Aperçu principal" id="caseMainBannerImg" width="800" height="500" loading="eager" decoding="async">
+      <div class="project-main-banner btn-zoom-img" tabindex="0" role="button" id="caseMainBannerBox" data-img="rsc/img/projets/card_agroflow.webp" title="Cliquez pour agrandir">
+        <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 768px) 94vw, 1140px" alt="Aperçu principal" id="caseMainBannerImg" width="800" height="500" loading="eager" decoding="async">
       </div>
     </section>
 
@@ -139,36 +165,36 @@
         <!-- Contenu Détaillé du Cas d'Étude -->
         <div class="project-story-content">
           
-          <h3 data-i18n="project.sectionContext">1. Contexte &amp; Problématique Métier</h3>
+          <h3 id="section-context" data-i18n="project.sectionContext">1. Contexte &amp; Problématique Métier</h3>
           <p id="caseProblem">
             Dans le secteur agro-pastoral, les exploitants et coopératives font face à des pertes considérables dues à une gestion manuelle sur registres papier, à l'absence de traçabilité des intrants et à une connectivité Internet très instable dans les zones de plantation. L'objectif était de développer un outil intuitif, accessible sur mobile et desktop, capable de fonctionner sans interruption même en zone blanche.
           </p>
 
-          <h3 data-i18n="project.sectionArch">2. Architecture Technique &amp; Choix Technologiques</h3>
+          <h3 id="section-architecture" data-i18n="project.sectionArch">2. Architecture Technique &amp; Choix Technologiques</h3>
           <p id="caseArchitecture">
             Pour répondre aux contraintes du terrain, j'ai mis en place une architecture modulaire basée sur React en frontend avec synchronisation locale IndexedDB, couplée à un backend REST en Node.js et une base relationnelle PostgreSQL hautement optimisée. La modélisation a suivi la méthode MERISE (MCD/MLD) garantissant une 3ème forme normale stricte.
           </p>
 
           <!-- Galerie de captures & schémas -->
-          <h3 data-i18n="project.sectionGallery">3. Galerie de Captures &amp; Schémas d'Architecture</h3>
-          <p style="font-size: 0.9rem; color: #888;" data-i18n="project.galleryHint">Cliquez sur n'importe quelle capture pour l'ouvrir en haute définition.</p>
+          <h3 id="section-gallery" data-i18n="project.sectionGallery">3. Galerie de Captures &amp; Schémas d'Architecture</h3>
+          <p class="project-gallery-hint" data-i18n="project.galleryHint">Cliquez sur n'importe quelle capture pour l'ouvrir en haute définition.</p>
           <div class="case-study-gallery-grid" id="caseGalleryGrid">
             <!-- Dynamically populated or default AgroFlow items -->
-            <div class="case-study-thumb btn-zoom-img" data-img="rsc/img/projets/card_agroflow.webp">
-              <img src="rsc/img/projets/card_agroflow.webp" alt="Dashboard AgroFlow" width="800" height="500" loading="lazy" decoding="async">
+            <div class="case-study-thumb btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/card_agroflow.webp">
+              <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 768px) 92vw, 760px" alt="Dashboard AgroFlow" width="800" height="500" loading="lazy" decoding="async">
               <div class="case-thumb-caption">Tableau de bord &amp; KPIs</div>
             </div>
-            <div class="case-study-thumb btn-zoom-img" data-img="rsc/img/projets/shot_agroflow.webp">
-              <img src="rsc/img/projets/shot_agroflow.webp" alt="Capture AgroFlow" width="1440" height="900" loading="lazy" decoding="async">
+            <div class="case-study-thumb btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/shot_agroflow.webp">
+              <img src="rsc/img/projets/shot_agroflow.webp" srcset="rsc/img/responsive/shot-agroflow-480w.webp 480w, rsc/img/responsive/shot-agroflow-768w.webp 768w, rsc/img/responsive/shot-agroflow-1200w.webp 1200w, rsc/img/responsive/shot-agroflow-1440w.webp 1440w" sizes="(max-width: 768px) 92vw, 760px" alt="Capture AgroFlow" width="1440" height="900" loading="lazy" decoding="async">
               <div class="case-thumb-caption">Interface d'exploitation</div>
             </div>
-            <div class="case-study-thumb btn-zoom-img" data-img="rsc/img/projets/dev/DC_Agroflow.webp">
-              <img src="rsc/img/projets/dev/DC_Agroflow.webp" alt="Diagramme de Classes UML" width="1920" height="1046" loading="lazy" decoding="async">
+            <div class="case-study-thumb btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/dev/DC_Agroflow.webp">
+              <img src="rsc/img/projets/dev/DC_Agroflow.webp" srcset="rsc/img/responsive/dc-agroflow-480w.webp 480w, rsc/img/responsive/dc-agroflow-768w.webp 768w, rsc/img/responsive/dc-agroflow-1200w.webp 1200w, rsc/img/responsive/dc-agroflow-1600w.webp 1600w" sizes="(max-width: 768px) 92vw, 760px" alt="Diagramme de Classes UML" width="1920" height="1046" loading="lazy" decoding="async">
               <div class="case-thumb-caption">Diagramme de Classes SQL</div>
             </div>
           </div>
 
-          <h3 data-i18n="project.sectionResults">4. Résultats Obtenus &amp; Impact Opérationnel</h3>
+          <h3 id="section-results" data-i18n="project.sectionResults">4. Résultats Obtenus &amp; Impact Opérationnel</h3>
           <p id="caseResults">
             L'architecture d'AgroFlow permet de supprimer les erreurs de double saisie manuelle, d'automatiser la consolidation des stocks et de fournir aux exploitants une visibilité directe sur la rentabilité de chaque parcelle cultivée. Le système de synchronisation hors-ligne traite les écritures locales et les synchronise de manière transparente dès le rétablissement du réseau.
           </p>
@@ -185,8 +211,16 @@
 
         </div>
 
-        <!-- Sidebar Données Métier & Spécifications -->
+        <!-- Sidebar Sticky : Sommaire & Spécifications Techniques -->
         <aside class="project-sidebar-card">
+          <nav class="case-toc-nav" aria-label="Sommaire de l'étude de cas">
+            <div class="case-toc-label" data-i18n="project.tocTitle">Sommaire</div>
+            <a href="#section-context" class="case-toc-link is-active" data-i18n="project.sectionContext">1. Contexte &amp; Problématique Métier</a>
+            <a href="#section-architecture" class="case-toc-link" data-i18n="project.sectionArch">2. Architecture Technique &amp; Choix Technologiques</a>
+            <a href="#section-gallery" class="case-toc-link" data-i18n="project.sectionGallery">3. Galerie de Captures &amp; Schémas d'Architecture</a>
+            <a href="#section-results" class="case-toc-link" data-i18n="project.sectionResults">4. Résultats Obtenus &amp; Impact Opérationnel</a>
+          </nav>
+
           <h4 data-i18n="project.specsTitle">Spécifications du Projet</h4>
           
           <div class="sidebar-data-row">
@@ -211,7 +245,7 @@
 
           <div class="sidebar-data-row">
             <div class="sidebar-data-label" data-i18n="project.techStackLabel">Stack Technologique</div>
-            <div class="hub-card-techs" id="caseTechStack" style="margin-top: 0.5rem;">
+            <div class="hub-card-techs case-tech-stack" id="caseTechStack">
               <span class="hub-tech-pill">React</span>
               <span class="hub-tech-pill">Node.js</span>
               <span class="hub-tech-pill">PostgreSQL</span>
@@ -225,8 +259,8 @@
             <div class="sidebar-data-val" data-i18n="project.methodologyVal">Agile Scrum · Modélisation MERISE / UML</div>
           </div>
 
-          <div style="margin-top: 2rem;">
-            <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20j'ai%20vu%20votre%20%C3%A9tude%20de%20cas%20et%20souhaite%20un%20devis%20pour%20un%20projet%20similaire." target="_blank" rel="noopener noreferrer" class="contact-whatsapp-banner" style="font-size: 0.85rem; padding: 0.75rem 1rem;">
+          <div class="sidebar-cta-wrap">
+            <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20j'ai%20vu%20votre%20%C3%A9tude%20de%20cas%20et%20souhaite%20un%20devis%20pour%20un%20projet%20similaire." target="_blank" rel="noopener noreferrer" class="contact-whatsapp-banner btn-sidebar-wa">
               <span data-i18n="project.requestQuoteBtn">Demander un devis similaire</span>
               <span>&rarr;</span>
             </a>
@@ -239,12 +273,12 @@
     <!-- =========================================================================
          4. BANNIÈRE DE NAVIGATION ENTRE PROJETS
          ========================================================================= -->
-    <section class="container" style="margin-bottom: 5rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #EBEBEB; padding-top: 2rem; flex-wrap: gap;">
-        <a href="portfolio.html" class="btn-discuss-white" style="border: 1px solid #CCC; color: #111; text-decoration: none;" data-i18n="project.bottomBackBtn">
+    <section class="container project-bottom-section">
+      <div class="project-bottom-nav">
+        <a href="portfolio.html" class="btn-discuss-white btn-outline-dark" data-i18n="project.bottomBackBtn">
           &larr; Voir tous les projets
         </a>
-        <a href="contact.html" class="btn-discuss-orange" style="text-decoration: none;" data-i18n="project.bottomContactBtn">
+        <a href="contact.html" class="btn-discuss-orange" data-i18n="project.bottomContactBtn">
           Initier un projet avec Jordan &rarr;
         </a>
       </div>
@@ -252,19 +286,16 @@
   </main>
 
   <!-- =========================================================================
-       FOOTER PARTAGÉ UNIFIÉ (Figma 1:1)
+       PIED DE PAGE UNIFIÉ
        ========================================================================= -->
   <footer class="connect-footer-section" id="footer">
     <div class="container">
       <div class="footer-dark-card">
         <div class="footer-top-header">
           <h2 class="connect-title" data-i18n="footer.connectTitle">Connectons-nous ici</h2>
-          <a href="contact.html" class="btn-hire-orange magnetic">
+          <a href="contact.html" class="btn-hire-orange">
             <span data-i18n="footer.hireBtn">Lancer un projet</span>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+            <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
           </a>
         </div>
 
@@ -284,16 +315,16 @@
             </p>
             <div class="footer-social-icons">
               <a href="https://github.com/Nadroj-ciol" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0 1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                <i class="ph-duotone ph-github-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="https://www.linkedin.com/in/jordan-lo%C3%AFc-nde-63b041427/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                <i class="ph-duotone ph-linkedin-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20j'ai%20consult%C3%A9%20votre%20portfolio%20et%20souhaite%20%C3%A9changer%20avec%20vous." target="_blank" rel="noopener noreferrer" class="social-circle social-whatsapp" aria-label="WhatsApp Jordan L.">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <i class="ph-duotone ph-whatsapp-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="mailto:ndejordanloic@gmail.com?subject=Prise%20de%20contact%20depuis%20le%20portfolio" class="social-circle" aria-label="Email Jordan L.">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                <i class="ph-duotone ph-envelope-simple ph-anim-tilt" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -312,23 +343,20 @@
           <div class="footer-col col-contact">
             <h4 class="footer-col-title" data-i18n="footer.contactTitle">Coordonnées</h4>
             <ul class="footer-links-list contact-list">
-              <li><a href="tel:+237679279447">📞 +237 679 279 447</a></li>
-              <li><a href="tel:+237621317408">📞 +237 621 317 408</a></li>
-              <li><a href="mailto:ndejordanloic@gmail.com">✉️ ndejordanloic@gmail.com</a></li>
-              <li><a href="mailto:ndejordanloic@outlook.fr">✉️ ndejordanloic@outlook.fr</a></li>
-              <li data-i18n="footer.location"><span>📍 Yaoundé, Cameroun</span></li>
+              <li><a href="tel:+237679279447"><i class="ph-duotone ph-phone" aria-hidden="true"></i> +237 679 279 447</a></li>
+              <li><a href="tel:+237621317408"><i class="ph-duotone ph-phone" aria-hidden="true"></i> +237 621 317 408</a></li>
+              <li><a href="mailto:ndejordanloic@gmail.com"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> ndejordanloic@gmail.com</a></li>
+              <li><a href="mailto:ndejordanloic@outlook.fr"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> ndejordanloic@outlook.fr</a></li>
+              <li data-i18n="footer.location"><span><i class="ph-duotone ph-map-pin" aria-hidden="true"></i> Yaoundé, Cameroun</span></li>
             </ul>
           </div>
 
           <div class="footer-col col-newsletter">
-            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Demande de Devis Rapide</h4>
+            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Contact Rapide</h4>
             <form class="footer-newsletter-form" data-footer-quote-form>
               <input type="email" placeholder="Votre adresse email..." data-i18n-placeholder="footer.placeholder" class="footer-email-input" required aria-label="Votre adresse email" data-i18n-aria-label="aria.newsletterEmail">
               <button type="submit" class="footer-email-btn" aria-label="Continuer" data-i18n-aria-label="footer.quickQuote">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
+                <i class="ph ph-arrow-right ph-anim-right" aria-hidden="true"></i>
               </button>
             </form>
           </div>
@@ -339,12 +367,8 @@
         <div class="footer-card-bottom">
           <p class="footer-copyright" data-i18n="footer.copyright">Copyright &copy; 2026 NDE Jordan L. · LaboGraphie Dev. Tous droits réservés.</p>
           <div class="footer-legal-links">
-            <a href="index.html" data-i18n="nav.home">Accueil</a>
-            <span class="sep">|</span>
-            <a href="services.html" data-i18n="nav.services">Services</a>
-            <span class="sep">|</span>
-            <a href="contact.html" data-i18n="nav.contact">Contact</a>
-            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page">↑</button>
+            <span class="footer-status-pill" data-i18n="footer.availability"><span class="status-dot-live" aria-hidden="true"></span> Disponible · Douala &amp; Yaoundé</span>
+            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page"><i class="ph ph-arrow-up ph-anim-lift" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
@@ -352,14 +376,23 @@
   </footer>
 
   <!-- VISIONNEUSE LIGHTBOX (ZOOM PLEIN ÉCRAN) -->
-  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Agrandissement image">
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Agrandissement image" aria-hidden="true">
     <div class="lightbox-overlay" id="lightboxOverlay"></div>
     <div class="lightbox-content">
-      <button class="lightbox-close" id="lightboxClose" aria-label="Fermer la visionneuse">&times;</button>
-      <img src="" alt="Agrandissement plein écran" id="lightboxImg">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer la visionneuse"><i class="ph ph-x" aria-hidden="true"></i></button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Image précédente"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+      <img src="" alt="Agrandissement plein écran" id="lightboxImg" class="lightbox-img">
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Image suivante"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+      <div class="lightbox-meta" id="lightboxMeta">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </div>
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 </html>

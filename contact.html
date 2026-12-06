@@ -18,20 +18,37 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Contact &amp; Devis — NDE Jordan L. · Technologue &amp; Développeur Full-Stack">
   <meta property="og:description" content="Contactez NDE Jordan L. pour vos projets d'ingénierie logicielle, SaaS ERP, maintenance d'infrastructures ou identité graphique. Réponse sous 24h.">
-  <meta property="og:image" content="rsc/img/jordan_portrait_pro.webp">
+  <meta property="og:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact &amp; Devis — NDE Jordan L. · Technologue &amp; Développeur Full-Stack">
   <meta name="twitter:description" content="Contactez NDE Jordan L. pour vos projets d'ingénierie logicielle, SaaS ERP, maintenance ou graphisme.">
-  <meta name="twitter:image" content="rsc/img/jordan_portrait_pro.webp">
+  <meta name="twitter:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
-  <!-- URL canonique de production -->
+  <!-- URL canonique & alternatives multilingues -->
   <link rel="canonical" href="https://nadroj-ciol.github.io/Portfolio-website-perso/contact.html">
-  
+  <link rel="alternate" hreflang="fr" href="https://nadroj-ciol.github.io/Portfolio-website-perso/contact.html">
+  <link rel="alternate" hreflang="en" href="https://nadroj-ciol.github.io/Portfolio-website-perso/contact.html?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://nadroj-ciol.github.io/Portfolio-website-perso/contact.html?lang=ja">
+  <link rel="alternate" hreflang="x-default" href="https://nadroj-ciol.github.io/Portfolio-website-perso/contact.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://nadroj-ciol.github.io/Portfolio-website-perso/" },
+      { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://nadroj-ciol.github.io/Portfolio-website-perso/contact.html" }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page-contact">
@@ -39,15 +56,23 @@
   <a href="#main-content" class="skip-link" data-i18n="aria.skipToContent">Passer au contenu principal</a>
 
   <!-- =========================================================================
-       HEADER NAVIGATION PARTAGÉ (Figma 1:1)
+       BARRE DE NAVIGATION PARTAGÉE
        ========================================================================= -->
   <header class="header-wrapper">
     <div class="nav-pill-container">
+      <a href="index.html" class="mobile-brand-pill" aria-label="Accueil NDE Jordan L.">
+        <span class="logo-mark-nj"><span class="logo-initials">NJ</span></span>
+        <span class="logo-text">
+          <span class="logo-nde">NDE</span>
+          <span class="logo-jordan">Jordan L</span><span class="logo-dot">.</span>
+        </span>
+      </a>
       <nav class="nav-pill" id="navbar">
+        <span class="nav-active-indicator" id="navActiveIndicator" aria-hidden="true"></span>
         <a href="index.html" class="nav-item" data-i18n="nav.home">Accueil</a>
         <a href="services.html" class="nav-item" data-i18n="nav.services">Services</a>
         
-        <!-- Logo central JCREA Style avec monogramme NJ et nom bicolore -->
+        <!-- Monogramme NJ & signature NDE Jordan L. -->
         <a href="index.html" class="nav-logo" aria-label="Accueil NDE Jordan L.">
           <div class="logo-mark-nj">
             <span class="logo-initials">NJ</span>
@@ -85,12 +110,12 @@
          ========================================================================= -->
     <section class="subpage-hero">
       <div class="container">
-        <span class="subpage-badge" data-i18n="contact.heroBadge">✦ Échange Direct &amp; Devis Gratuit</span>
+        <span class="subpage-badge" data-i18n="contact.heroBadge">Échange Direct &amp; Devis Gratuit</span>
         <h1 class="subpage-title">
           <span data-i18n="contact.pageTitlePre">Discutons de</span> <span class="text-orange" data-i18n="contact.pageTitleOrange">Votre Projet</span>
         </h1>
         <p class="subpage-desc" data-i18n="contact.pageSubtitle">
-          Une idée, un cahier des charges ou un besoin d'expertise en génie logiciel et design graphique ? Parlons-en concrètement.
+          Une idée, un cahier des charges ou un besoin en développement logiciel et design graphique ? Parlons-en concrètement.
         </p>
       </div>
     </section>
@@ -98,7 +123,7 @@
     <!-- =========================================================================
          2. GRILLE DE CONTACT & FORMULAIRE D'ESTIMATION
          ========================================================================= -->
-    <section class="contact-section" style="padding: 2rem 0 5rem 0;">
+    <section class="contact-section">
       <div class="container">
         
         <div class="contact-page-grid">
@@ -112,73 +137,71 @@
 
             <div class="contact-direct-items">
               <div class="contact-direct-item">
-                <div class="contact-direct-icon">📞</div>
+                <div class="contact-direct-icon"><i class="ph-duotone ph-phone" aria-hidden="true"></i></div>
                 <div>
                   <div class="contact-direct-label" data-i18n="contact.phoneLabel">Téléphone &amp; WhatsApp</div>
                   <a href="tel:+237679279447" class="contact-direct-val">+237 679 279 447</a> <br>
-                  <a href="tel:+237621317408" class="contact-direct-val" style="color: #A0A0A0; font-size: 0.9rem;">+237 621 317 408</a>
+                  <a href="tel:+237621317408" class="contact-direct-val contact-direct-secondary">+237 621 317 408</a>
                 </div>
               </div>
 
               <div class="contact-direct-item">
-                <div class="contact-direct-icon">✉️</div>
+                <div class="contact-direct-icon"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i></div>
                 <div>
                   <div class="contact-direct-label" data-i18n="contact.emailDirectLabel">Adresses Email</div>
                   <a href="mailto:ndejordanloic@gmail.com" class="contact-direct-val">ndejordanloic@gmail.com</a> <br>
-                  <a href="mailto:ndejordanloic@outlook.fr" class="contact-direct-val" style="color: #A0A0A0; font-size: 0.9rem;">ndejordanloic@outlook.fr</a>
+                  <a href="mailto:ndejordanloic@outlook.fr" class="contact-direct-val contact-direct-secondary">ndejordanloic@outlook.fr</a>
                 </div>
               </div>
 
               <div class="contact-direct-item">
-                <div class="contact-direct-icon">📍</div>
+                <div class="contact-direct-icon"><i class="ph-duotone ph-map-pin" aria-hidden="true"></i></div>
                 <div>
                   <div class="contact-direct-label" data-i18n="contact.locDirectLabel">Localisation &amp; Mobilité</div>
                   <div class="contact-direct-val">Yaoundé &amp; Douala, Cameroun</div>
-                  <span style="font-size: 0.82rem; color: #888;" data-i18n="contact.locDirectSub">Disponible en présentiel &amp; télétravail international</span>
+                  <span class="contact-direct-note" data-i18n="contact.locDirectSub">Disponible en présentiel &amp; télétravail international</span>
                 </div>
               </div>
 
               <div class="contact-direct-item">
-                <div class="contact-direct-icon">⏱️</div>
+                <div class="contact-direct-icon"><i class="ph-duotone ph-clock" aria-hidden="true"></i></div>
                 <div>
                   <div class="contact-direct-label" data-i18n="contact.availLabel">Disponibilité</div>
-                  <div class="contact-direct-val" style="color: #25D366;" data-i18n="contact.availVal">● Immédiate pour missions &amp; conseil</div>
+                  <div class="contact-direct-val contact-direct-available" data-i18n="contact.availVal"><span class="status-dot-live" aria-hidden="true"></span> Immédiate pour missions &amp; conseil</div>
                 </div>
               </div>
             </div>
 
             <!-- Bouton WhatsApp Officiel -->
             <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20j'ai%20consult%C3%A9%20votre%20portfolio%20et%20souhaite%20discuter%20d'un%20projet%20avec%20vous." target="_blank" rel="noopener noreferrer" class="contact-whatsapp-banner">
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-              </svg>
+              <i class="ph-duotone ph-whatsapp-logo ph-anim-tilt" aria-hidden="true"></i>
               <span data-i18n="contact.whatsappDirect">Démarrer un chat WhatsApp direct</span>
             </a>
 
-            <!-- Zone d'intervention & Localisation interactive (Sitemap Relume 1:1) -->
-            <div class="contact-map-card" style="background: #111111; color: #FFFFFF; border-radius: 16px; padding: 1.5rem; margin-top: 1.5rem; border: 1px solid #282828;">
-              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-                <span style="font-size: 1.5rem;">🌍</span>
+            <!-- Zone d'intervention & disponibilité géographique -->
+            <div class="contact-map-card">
+              <div class="contact-map-header">
+                <span class="contact-map-icon"><i class="ph-duotone ph-globe-hemisphere-west" aria-hidden="true"></i></span>
                 <div>
-                  <h4 style="font-size: 1rem; font-weight: 700; color: #FFF; margin: 0;" data-i18n="contact.zoneTitle">Zone d'Intervention</h4>
-                  <span style="font-size: 0.8rem; color: var(--figma-orange);" data-i18n="contact.zoneSub">Cameroun &amp; International</span>
+                  <h4 class="contact-map-title" data-i18n="contact.zoneTitle">Zone d'Intervention</h4>
+                  <span class="contact-map-sub" data-i18n="contact.zoneSub">Cameroun &amp; International</span>
                 </div>
               </div>
-              <div style="background: #1B1B1B; border-radius: 12px; padding: 1rem; border: 1px solid #333; margin-bottom: 0.75rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                  <span style="font-weight: 600; font-size: 0.85rem;">📍 Yaoundé</span>
-                  <span style="font-size: 0.75rem; color: #25D366; background: rgba(37,211,102,0.12); padding: 0.2rem 0.5rem; border-radius: 999px;" data-i18n="contact.zoneMain">Base Principale</span>
+              <div class="contact-zone-list">
+                <div class="contact-zone-row">
+                  <span class="contact-zone-city"><i class="ph-duotone ph-map-pin" aria-hidden="true"></i> Yaoundé</span>
+                  <span class="contact-zone-badge is-green" data-i18n="contact.zoneMain">Base Principale</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                  <span style="font-weight: 600; font-size: 0.85rem;">📍 Douala</span>
-                  <span style="font-size: 0.75rem; color: #FD6F00; background: rgba(253,111,0,0.12); padding: 0.2rem 0.5rem; border-radius: 999px;" data-i18n="contact.zoneHub">Pôle Économique &amp; IUT</span>
+                <div class="contact-zone-row">
+                  <span class="contact-zone-city"><i class="ph-duotone ph-map-pin" aria-hidden="true"></i> Douala</span>
+                  <span class="contact-zone-badge is-orange" data-i18n="contact.zoneHub">Pôle Économique &amp; IUT</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <span style="font-weight: 600; font-size: 0.85rem;">🌐 International Remote</span>
-                  <span style="font-size: 0.75rem; color: #FFF; background: #333; padding: 0.2rem 0.5rem; border-radius: 999px;" data-i18n="contact.zoneWorld">Monde Entier</span>
+                <div class="contact-zone-row">
+                  <span class="contact-zone-city"><i class="ph-duotone ph-globe" aria-hidden="true"></i> International Remote</span>
+                  <span class="contact-zone-badge is-neutral" data-i18n="contact.zoneWorld">Monde Entier</span>
                 </div>
               </div>
-              <p style="font-size: 0.78rem; color: #888; margin: 0; line-height: 1.5;" data-i18n="contact.zoneNote">
+              <p class="contact-map-note" data-i18n="contact.zoneNote">
                 Interventions sur site pour audit d'infrastructures et réunions stratégiques. Télétravail outillé (Slack, GitHub, Zoom, Jira) pour les missions longue durée.
               </p>
             </div>
@@ -186,12 +209,12 @@
 
           <!-- Colonne Droite : Formulaire de contact / Devis -->
           <div class="contact-form-panel">
-            <h2 style="font-size: 1.75rem; font-weight: 700; color: #1A1A1A; margin-bottom: 0.5rem;" data-i18n="contact.formTitle">Envoyez un message</h2>
-            <p style="font-size: 0.95rem; color: #666; margin-bottom: 2rem;" data-i18n="contact.formSub">
+            <h2 class="contact-form-title" data-i18n="contact.formTitle">Envoyez un message</h2>
+            <p class="contact-form-sub" data-i18n="contact.formSub">
               Précisez vos besoins pour recevoir une réponse adaptée et un devis préliminaire sous 24h.
             </p>
 
-            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+            <form id="contactForm">
               <div class="form-group-row">
                 <div class="form-group">
                   <label class="form-label" for="contactName" data-i18n="contact.nameLabel">Nom complet *</label>
@@ -237,33 +260,33 @@
                 <textarea id="contactMessage" class="form-textarea" placeholder="Décrivez les fonctionnalités attendues, les contraintes de délai et le contexte de votre projet..." data-i18n-placeholder="contact.messagePlaceholder" required></textarea>
               </div>
 
-              <!-- Pièce jointe / Cahier des charges (Sitemap Relume 1:1) -->
+              <!-- Pièce jointe / Cahier des charges -->
               <div class="form-group">
                 <label class="form-label" for="contactFile" data-i18n="contact.fileLabel">Pièce jointe / Cahier des charges (Optionnel)</label>
                 <div class="file-drop-zone" id="fileDropZone">
                   <input type="file" id="contactFile" name="project_brief" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip" class="file-input-hidden">
                   <div class="file-drop-content">
-                    <span class="file-drop-icon">📎</span>
-                    <span class="file-drop-text" id="fileDropText" data-i18n="contact.fileDropText">Glissez-déposez votre cahier des charges, brief ou maquette (PDF, DOCX, ZIP max 15 Mo) ou <strong style="color: var(--figma-orange); text-decoration: underline; cursor: pointer;">parcourir</strong></span>
+                    <span class="file-drop-icon"><i class="ph-duotone ph-paperclip" aria-hidden="true"></i></span>
+                    <span class="file-drop-text" id="fileDropText" data-i18n="contact.fileDropText">Glissez-déposez votre cahier des charges, brief ou maquette (PDF, DOCX, ZIP max 15 Mo) ou <strong class="file-browse-trigger">parcourir</strong></span>
                   </div>
                 </div>
               </div>
 
               <!-- Mention de confidentialité -->
-              <p class="form-privacy-note" style="font-size: 0.82rem; color: #777; margin: 1rem 0 1.25rem 0; line-height: 1.45;" data-i18n="contact.privacyNote">
-                🔒 <strong>Confidentialité &amp; Données :</strong> Vos coordonnées et documents transmis sont strictement confidentiels. Aucune donnée n'est cédée ni exploitée commercialement.
+              <p class="form-privacy-note" data-i18n="contact.privacyNote">
+                <i class="ph-duotone ph-lock-simple" aria-hidden="true"></i> <strong>Confidentialité &amp; Données :</strong> Vos coordonnées et documents transmis sont strictement confidentiels. Aucune donnée n'est cédée ni exploitée commercialement.
               </p>
 
               <!-- Bloc d'erreur accessible -->
-              <div class="form-alert-error" id="contactAlertError" role="alert" aria-live="assertive" style="display:none;"></div>
+              <div class="form-alert-error" id="contactAlertError" role="alert" aria-live="assertive"></div>
 
               <button type="submit" class="btn-form-submit" id="btnSubmitContact">
                 <span data-i18n="contact.submitBtn">Envoyer ma demande</span>
                 <span>&rarr;</span>
               </button>
 
-              <div class="form-alert-success" id="contactAlertSuccess" role="status" aria-live="polite" style="display:none;" data-i18n="contact.alertSuccess">
-                ✓ Merci ! Votre message a été préparé. Vous allez être redirigé vers WhatsApp ou votre messagerie pour confirmation instantanée.
+              <div class="form-alert-success" id="contactAlertSuccess" role="status" aria-live="polite" data-i18n="contact.alertSuccess">
+                <i class="ph-duotone ph-check-circle" aria-hidden="true"></i> Merci ! Votre message a été préparé. Vous allez être redirigé vers WhatsApp ou votre messagerie pour confirmation instantanée.
               </div>
             </form>
           </div>
@@ -273,10 +296,10 @@
         <!-- =========================================================================
              3. FAQ TECHNIQUE & COLLABORATION
              ========================================================================= -->
-        <div class="faq-section" style="margin-top: 4rem;">
+        <div class="faq-section contact-faq-section">
           <div class="faq-header">
-            <span class="subpage-badge" data-i18n="contact.faqBadge">✦ Foire Aux Questions</span>
-            <h2 class="subpage-title" style="font-size: 2.25rem;"><span data-i18n="contact.collabTitlePre">Modalités de</span> <span class="text-orange" data-i18n="contact.collabTitleOrange">Collaboration</span></h2>
+            <span class="subpage-badge" data-i18n="contact.faqBadge">Foire Aux Questions</span>
+            <h2 class="subpage-title contact-faq-title"><span data-i18n="contact.collabTitlePre">Modalités de</span> <span class="text-orange" data-i18n="contact.collabTitleOrange">Collaboration</span></h2>
           </div>
 
           <div class="faq-accordion">
@@ -327,19 +350,16 @@
   </main>
 
   <!-- =========================================================================
-       FOOTER PARTAGÉ UNIFIÉ (Figma 1:1)
+       PIED DE PAGE UNIFIÉ
        ========================================================================= -->
   <footer class="connect-footer-section" id="footer">
     <div class="container">
       <div class="footer-dark-card">
         <div class="footer-top-header">
           <h2 class="connect-title" data-i18n="footer.connectTitle">Connectons-nous ici</h2>
-          <a href="contact.html" class="btn-hire-orange magnetic">
+          <a href="contact.html" class="btn-hire-orange">
             <span data-i18n="footer.hireBtn">Lancer un projet</span>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+            <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
           </a>
         </div>
 
@@ -359,16 +379,16 @@
             </p>
             <div class="footer-social-icons">
               <a href="https://github.com/Nadroj-ciol" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0 1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                <i class="ph-duotone ph-github-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="https://www.linkedin.com/in/jordan-lo%C3%AFc-nde-63b041427/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                <i class="ph-duotone ph-linkedin-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20j'ai%20consult%C3%A9%20votre%20portfolio%20et%20souhaite%20%C3%A9changer%20avec%20vous." target="_blank" rel="noopener noreferrer" class="social-circle social-whatsapp" aria-label="WhatsApp Jordan L.">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <i class="ph-duotone ph-whatsapp-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="mailto:ndejordanloic@gmail.com?subject=Prise%20de%20contact%20depuis%20le%20portfolio" class="social-circle" aria-label="Email Jordan L.">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                <i class="ph-duotone ph-envelope-simple ph-anim-tilt" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -387,23 +407,20 @@
           <div class="footer-col col-contact">
             <h4 class="footer-col-title" data-i18n="footer.contactTitle">Coordonnées</h4>
             <ul class="footer-links-list contact-list">
-              <li><a href="tel:+237679279447">📞 +237 679 279 447</a></li>
-              <li><a href="tel:+237621317408">📞 +237 621 317 408</a></li>
-              <li><a href="mailto:ndejordanloic@gmail.com">✉️ ndejordanloic@gmail.com</a></li>
-              <li><a href="mailto:ndejordanloic@outlook.fr">✉️ ndejordanloic@outlook.fr</a></li>
-              <li data-i18n="footer.location"><span>📍 Yaoundé, Cameroun</span></li>
+              <li><a href="tel:+237679279447"><i class="ph-duotone ph-phone" aria-hidden="true"></i> +237 679 279 447</a></li>
+              <li><a href="tel:+237621317408"><i class="ph-duotone ph-phone" aria-hidden="true"></i> +237 621 317 408</a></li>
+              <li><a href="mailto:ndejordanloic@gmail.com"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> ndejordanloic@gmail.com</a></li>
+              <li><a href="mailto:ndejordanloic@outlook.fr"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> ndejordanloic@outlook.fr</a></li>
+              <li data-i18n="footer.location"><span><i class="ph-duotone ph-map-pin" aria-hidden="true"></i> Yaoundé, Cameroun</span></li>
             </ul>
           </div>
 
           <div class="footer-col col-newsletter">
-            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Demande de Devis Rapide</h4>
+            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Contact Rapide</h4>
             <form class="footer-newsletter-form" data-footer-quote-form>
               <input type="email" placeholder="Votre adresse email..." data-i18n-placeholder="footer.placeholder" class="footer-email-input" required aria-label="Votre adresse email" data-i18n-aria-label="aria.newsletterEmail">
               <button type="submit" class="footer-email-btn" aria-label="Continuer" data-i18n-aria-label="footer.quickQuote">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
+                <i class="ph ph-arrow-right ph-anim-right" aria-hidden="true"></i>
               </button>
             </form>
           </div>
@@ -414,19 +431,18 @@
         <div class="footer-card-bottom">
           <p class="footer-copyright" data-i18n="footer.copyright">Copyright &copy; 2026 NDE Jordan L. · LaboGraphie Dev. Tous droits réservés.</p>
           <div class="footer-legal-links">
-            <a href="index.html" data-i18n="nav.home">Accueil</a>
-            <span class="sep">|</span>
-            <a href="services.html" data-i18n="nav.services">Services</a>
-            <span class="sep">|</span>
-            <a href="contact.html" data-i18n="nav.contact">Contact</a>
-            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page">↑</button>
+            <span class="footer-status-pill" data-i18n="footer.availability"><span class="status-dot-live" aria-hidden="true"></span> Disponible · Douala &amp; Yaoundé</span>
+            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page"><i class="ph ph-arrow-up ph-anim-lift" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
   <script>
     // Pré-remplissage des champs selon les paramètres URL (?subject=, ?formule=, ?email=)
     function prefillContactFormFromUrl() {
@@ -439,6 +455,8 @@
         const emailInput = document.getElementById('contactEmail');
         if (emailInput && !emailInput.value) {
           emailInput.value = emailParam.trim();
+          const nameInput = document.getElementById('contactName');
+          if (nameInput) setTimeout(() => nameInput.focus({ preventScroll: true }), 120);
         }
       }
 
@@ -479,8 +497,11 @@
       }
     }
 
-    document.addEventListener('DOMContentLoaded', prefillContactFormFromUrl);
-    prefillContactFormFromUrl();
+    document.addEventListener('DOMContentLoaded', () => {
+      prefillContactFormFromUrl();
+      const cf = document.getElementById('contactForm');
+      if (cf) cf.addEventListener('submit', handleContactSubmit);
+    });
 
     function handleContactSubmit(e) {
       e.preventDefault();
@@ -522,14 +543,14 @@
           errFileSize: (mb) => `La pièce jointe (${mb} Mo) dépasse la limite autorisée de 15 Mo.`,
           errFileExt: (ext) => `Le format de la pièce jointe (.${ext}) n'est pas autorisé. Formats acceptés : PDF, DOC, DOCX, PNG, JPG, ZIP.`,
           errHeader: "Des informations requises sont manquantes ou incomplètes :",
-          loading: "Préparation du message en cours... ⏳",
+          loading: '<i class="ph ph-circle-notch ph-spin" aria-hidden="true"></i> Préparation du message en cours...',
           notSpecified: "Non précisé",
           tbd: "À déterminer ensemble",
-          successTitle: "✓ Votre brief a été préparé avec succès !",
+          successTitle: '<i class="ph-duotone ph-check-circle" aria-hidden="true"></i> Votre brief a été préparé avec succès !',
           successDesc: "Une fenêtre <strong>WhatsApp</strong> va s'ouvrir pour transmettre directement votre message. Vous pouvez également l'envoyer par <strong>email</strong>.",
-          fileNotice: (fname) => `📎 <strong>Pièce jointe (${fname}) :</strong> Par mesure de sécurité et en l'absence de serveur tiers, les navigateurs web ne peuvent pas attacher automatiquement un fichier local à un lien externe. Veuillez simplement glisser votre fichier dans la discussion WhatsApp ou l'ajouter à votre email.`,
-          btnWa: "💬 Ouvrir WhatsApp",
-          btnMail: "✉️ Envoyer par Email"
+          fileNotice: (fname) => `<i class="ph-duotone ph-paperclip" aria-hidden="true"></i> <strong>Pièce jointe (${fname}) :</strong> Par mesure de sécurité et en l'absence de serveur tiers, les navigateurs web ne peuvent pas attacher automatiquement un fichier local à un lien externe. Veuillez simplement glisser votre fichier dans la discussion WhatsApp ou l'ajouter à votre email.`,
+          btnWa: '<i class="ph-duotone ph-whatsapp-logo" aria-hidden="true"></i> Ouvrir WhatsApp',
+          btnMail: '<i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> Envoyer par Email'
         },
         en: {
           errName: "Please enter your full name (at least 2 characters).",
@@ -539,14 +560,14 @@
           errFileSize: (mb) => `The attachment (${mb} MB) exceeds the 15 MB limit.`,
           errFileExt: (ext) => `The attachment format (.${ext}) is not allowed. Accepted formats: PDF, DOC, DOCX, PNG, JPG, ZIP.`,
           errHeader: "Required information is missing or incomplete:",
-          loading: "Preparing your message... ⏳",
+          loading: '<i class="ph ph-circle-notch ph-spin" aria-hidden="true"></i> Preparing your message...',
           notSpecified: "Not specified",
           tbd: "To be discussed together",
-          successTitle: "✓ Your project brief is ready!",
+          successTitle: '<i class="ph-duotone ph-check-circle" aria-hidden="true"></i> Your project brief is ready!',
           successDesc: "A <strong>WhatsApp</strong> window will open to send your message directly. You can also send it via <strong>email</strong>.",
-          fileNotice: (fname) => `📎 <strong>Attachment (${fname}):</strong> For security reasons on a static site without a third-party server, browsers cannot auto-attach local files to external links. Please drag your file into the WhatsApp chat or attach it to your email.`,
-          btnWa: "💬 Open WhatsApp",
-          btnMail: "✉️ Send by Email"
+          fileNotice: (fname) => `<i class="ph-duotone ph-paperclip" aria-hidden="true"></i> <strong>Attachment (${fname}):</strong> For security reasons on a static site without a third-party server, browsers cannot auto-attach local files to external links. Please drag your file into the WhatsApp chat or attach it to your email.`,
+          btnWa: '<i class="ph-duotone ph-whatsapp-logo" aria-hidden="true"></i> Open WhatsApp',
+          btnMail: '<i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> Send by Email'
         },
         ja: {
           errName: "お名前を入力してください（2文字以上）。",
@@ -556,14 +577,14 @@
           errFileSize: (mb) => `添付ファイル（${mb} MB）は上限の15 MBを超えています。`,
           errFileExt: (ext) => `添付ファイルの形式（.${ext}）は許可されていません。対応形式：PDF, DOC, DOCX, PNG, JPG, ZIP。`,
           errHeader: "必須項目が未入力または不完全です：",
-          loading: "メッセージを準備中... ⏳",
+          loading: '<i class="ph ph-circle-notch ph-spin" aria-hidden="true"></i> メッセージを準備中...',
           notSpecified: "未記入",
           tbd: "ご相談の上決定",
-          successTitle: "✓ ご相談内容の準備が完了しました！",
+          successTitle: '<i class="ph-duotone ph-check-circle" aria-hidden="true"></i> ご相談内容の準備が完了しました！',
           successDesc: "直接送信するための<strong>WhatsApp</strong>ウィンドウが開きます。<strong>メール</strong>での送信も可能です。",
-          fileNotice: (fname) => `📎 <strong>添付ファイル（${fname}）：</strong> セキュリティ仕様上、外部リンクへローカルファイルを自動添付することはできません。WhatsAppのチャット画面またはメール作成画面へファイルを添付してください。`,
-          btnWa: "💬 WhatsAppを開く",
-          btnMail: "✉️ メールで送信"
+          fileNotice: (fname) => `<i class="ph-duotone ph-paperclip" aria-hidden="true"></i> <strong>添付ファイル（${fname}）：</strong> セキュリティ仕様上、外部リンクへローカルファイルを自動添付することはできません。WhatsAppのチャット画面またはメール作成画面へファイルを添付してください。`,
+          btnWa: '<i class="ph-duotone ph-whatsapp-logo" aria-hidden="true"></i> WhatsAppを開く',
+          btnMail: '<i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> メールで送信'
         }
       };
       const t = formI18n[activeLang] || formI18n.fr;
@@ -660,14 +681,14 @@
 
       // Construction du message structuré WhatsApp
       let waMessage = `*Demande de contact — Portfolio NDE Jordan L.*\n\n`;
-      waMessage += `👤 *Client :* ${nameVal}\n`;
-      waMessage += `✉️ *Email :* ${emailVal}\n`;
-      waMessage += `📞 *Téléphone :* ${phoneVal}\n`;
-      waMessage += `🎯 *Domaine :* ${serviceText}\n`;
-      waMessage += `💰 *Budget :* ${budgetVal}\n`;
-      waMessage += `📝 *Cahier des charges :*\n${messageVal}\n`;
+      waMessage += `*Client :* ${nameVal}\n`;
+      waMessage += `*Email :* ${emailVal}\n`;
+      waMessage += `*Téléphone :* ${phoneVal}\n`;
+      waMessage += `*Domaine :* ${serviceText}\n`;
+      waMessage += `*Budget :* ${budgetVal}\n`;
+      waMessage += `*Cahier des charges :*\n${messageVal}\n`;
       if (file) {
-        waMessage += `\n📎 *Pièce jointe signalée :* ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} Mo)`;
+        waMessage += `\n*Pièce jointe signalée :* ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} Mo)`;
       }
 
       const encodedWa = encodeURIComponent(waMessage);
@@ -690,22 +711,22 @@
       // Affichage du retour transparent dans alertSuccess
       if (alertSuccess) {
         alertSuccess.innerHTML = `
-          <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem;">
+          <div class="alert-success-heading">
             ${t.successTitle}
           </div>
-          <p style="margin-bottom: 0.75rem; font-size: 0.92rem; line-height: 1.5;">
+          <p class="alert-success-copy">
             ${t.successDesc}
           </p>
           ${file ? `
-            <div style="background: rgba(253, 111, 0, 0.08); border-left: 3px solid var(--figma-orange); padding: 0.75rem; border-radius: 4px; font-size: 0.85rem; color: #333; margin: 0.75rem 0; text-align: left;">
+            <div class="alert-file-notice">
               ${t.fileNotice(safeFileName)}
             </div>
           ` : ''}
-          <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary-orange" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.25rem; font-size: 0.88rem; text-decoration: none; border-radius: 8px;">
+          <div class="alert-success-actions">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary-orange btn-alert-action">
               ${t.btnWa}
             </a>
-            <a href="${mailtoUrl}" class="btn-outline-white" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.25rem; font-size: 0.88rem; text-decoration: none; border-radius: 8px; color: #111; border-color: #CCC;">
+            <a href="${mailtoUrl}" class="btn-outline-white btn-alert-action btn-alert-mail">
               ${t.btnMail}
             </a>
           </div>

@@ -1,6 +1,6 @@
 /**
- * MAIN.JS — Portfolio NDE Jordan L.
- * Reproduction Interactive 1:1 du Template Figma JCREA
+ * MAIN.JS — Portfolio Studio NDE Jordan Loïc
+ * Atelier Prépresse × Blueprint Dev · Architecture Vanilla ES6+
  * - Dynamic Active Navbar (Click & ScrollSpy haute précision)
  * - Vrai Carrousel Glissant Horizontal pour les Projets (avec boutons flèches et filtres)
  * - Barre de recherche dynamique avec autocomplétion
@@ -13,13 +13,62 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   /* =========================================================================
-     1. NAVIGATION DYNAMIQUE, SCROLL-SPY & BARRE DE PROGRESSION (DIGITAL COLLEGE)
+     1. NAVIGATION FLOTTANTE, SCROLL-SPY & BARRE DE PROGRESSION
      ========================================================================= */
   const headerWrapper = document.querySelector('.header-wrapper, .header-nav-wrapper');
   const navItems = document.querySelectorAll('.nav-item');
   const sections = document.querySelectorAll('main section[id], footer[id]');
   const mobileToggle = document.getElementById('mobileToggle');
   const navbar = document.getElementById('navbar');
+  const navActiveIndicator = document.getElementById('navActiveIndicator');
+
+  // Indicateur actif glissant (Sliding Pill) dans la navbar
+  function moveNavIndicator(targetItem) {
+    if (!navbar || !navActiveIndicator || !targetItem) return;
+    if (window.innerWidth <= 960) {
+      navActiveIndicator.style.opacity = '0';
+      navbar.classList.remove('has-sliding-indicator');
+      return;
+    }
+    const navRect = navbar.getBoundingClientRect();
+    const itemRect = targetItem.getBoundingClientRect();
+    if (!itemRect.width) return;
+    const left = itemRect.left - navRect.left;
+    navbar.classList.add('has-sliding-indicator');
+    navActiveIndicator.style.width = `${itemRect.width}px`;
+    navActiveIndicator.style.transform = `translate3d(${left}px, -50%, 0)`;
+    navActiveIndicator.style.opacity = '1';
+  }
+
+  function syncNavIndicator() {
+    const activeItem = navbar ? navbar.querySelector('.nav-item.active') : null;
+    if (activeItem) moveNavIndicator(activeItem);
+  }
+
+  window.addEventListener('resize', () => requestAnimationFrame(syncNavIndicator), { passive: true });
+  requestAnimationFrame(() => setTimeout(syncNavIndicator, 60));
+
+  // Transition douce entre pages internes (.html)
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (
+      link.target === '_blank' ||
+      link.hasAttribute('download') ||
+      e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+      href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('http')
+    ) return;
+    if (href.includes('.html')) {
+      e.preventDefault();
+      document.body.classList.add('is-page-leaving');
+      setTimeout(() => { window.location.href = href; }, 170);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-page-leaving');
+    syncNavIndicator();
+  });
 
   // Barre de progression de lecture globale en haut de fenêtre
   let progressBar = document.querySelector('.scroll-progress-bar');
@@ -38,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
       isClickScrolling = true;
       navItems.forEach(n => n.classList.remove('active'));
       item.classList.add('active');
+      moveNavIndicator(item);
 
       if (navbar && navbar.classList.contains('open')) {
         navbar.classList.remove('open');
@@ -89,6 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (heroLink && !heroLink.classList.contains('active')) {
         navItems.forEach(n => n.classList.remove('active'));
         heroLink.classList.add('active');
+        moveNavIndicator(heroLink);
       }
       return;
     }
@@ -108,14 +159,17 @@ document.addEventListener('DOMContentLoaded', () => {
       if (activeLink && !activeLink.classList.contains('active')) {
         navItems.forEach(n => n.classList.remove('active'));
         activeLink.classList.add('active');
+        moveNavIndicator(activeLink);
       }
     }
   }
 
-  // ScrollSpy + Navbar dynamique + Barre de progression + Parallax Hero (GPU 60fps)
-  const doodleLeft = document.querySelector('.hero-doodle-left');
-  const doodleRight = document.querySelector('.hero-doodle-right');
+  // ScrollSpy + Navbar dynamique + Barre de progression + Parallaxe GPU unifiée
+  const parallaxNodes = document.querySelectorAll('[data-parallax-speed]');
+  const heroPersonImg = document.querySelector('.hero-person-img');
   const heroDome = document.querySelector('.hero-dome-wrapper .orange-dome');
+  const reducedMotionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointerMql = window.matchMedia('(pointer: fine)');
   let scrollTicking = false;
 
   function updateScrollExperience() {
@@ -133,12 +187,36 @@ document.addEventListener('DOMContentLoaded', () => {
       progressBar.style.transform = `scaleX(${ratio})`;
     }
 
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-        window.matchMedia('(pointer: fine)').matches &&
-        sy < 900) {
-      if (doodleLeft) doodleLeft.style.transform = `translate3d(0, ${-(sy * 0.1).toFixed(1)}px, 0)`;
-      if (doodleRight) doodleRight.style.transform = `translate3d(0, ${(sy * 0.08).toFixed(1)}px, 0)`;
-      if (heroDome) heroDome.style.transform = `translate3d(0, ${(sy * 0.05).toFixed(1)}px, 0)`;
+    const canParallax = !reducedMotionMql.matches && finePointerMql.matches;
+    if (canParallax) {
+      const vh = window.innerHeight || 900;
+      if (sy < 950) {
+        if (heroPersonImg) heroPersonImg.style.transform = `translate3d(0, ${Math.min(48, sy * 0.05).toFixed(1)}px, 0)`;
+        if (heroDome) heroDome.style.transform = `translate3d(0, ${Math.min(48, sy * 0.11).toFixed(1)}px, 0)`;
+      } else {
+        if (heroPersonImg) heroPersonImg.style.transform = '';
+        if (heroDome) heroDome.style.transform = '';
+      }
+
+      if (typeof gsap === 'undefined') parallaxNodes.forEach(node => {
+        const speed = parseFloat(node.getAttribute('data-parallax-speed') || '0');
+        if (!speed) return;
+        const rect = node.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > vh + 200) return;
+        let offset;
+        if (node.closest('#hero')) {
+          offset = sy * speed;
+        } else {
+          const centerDelta = (rect.top + rect.height * 0.5) - vh * 0.5;
+          offset = centerDelta * speed;
+        }
+        const clamped = Math.max(-48, Math.min(48, offset));
+        node.style.transform = `translate3d(0, ${clamped.toFixed(1)}px, 0)`;
+      });
+    } else {
+      if (heroPersonImg) heroPersonImg.style.transform = '';
+      if (heroDome) heroDome.style.transform = '';
+      if (typeof gsap === 'undefined') parallaxNodes.forEach(node => { node.style.transform = ''; });
     }
   }
 
@@ -160,6 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const translations = {
     "fr": {
         "nav.home": "Accueil",
+        "nav.about": "À propos",
         "nav.about": "À propos",
         "nav.services": "Services",
         "nav.resume": "Parcours",
@@ -183,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "hero.hello": "Bonjour !",
         "hero.intro": "Moi c'est",
         "hero.role": "Développeur logiciel & Infographe",
-        "hero.tagline": "Je conçois des logiciels qui tiennent en production, et des marques qui marquent les esprits.",
+        "hero.tagline": "Je développe des applications web et métiers fiables, et je conçois des identités visuelles soignées.",
         "hero.taglineCode": "Architectures React/Node, modélisation SQL MERISE 3NF et ERP résilients en mode offline-first.",
         "hero.taglineDesign": "Direction artistique, modélisation packaging 3D photoréaliste et identités vectorielles à fort impact.",
         "aria.dualLens": "Mode d'exploration du portfolio",
@@ -198,14 +277,13 @@ document.addEventListener('DOMContentLoaded', () => {
         "lens.jumpDesign": "Explorer la galerie Design & 3D ↓",
         "lens.ctaCode": "Projets Dev & ERP",
         "lens.ctaDesign": "Galerie Design & 3D",
-        "portfolio.btnPreview": "Aperçu",
-        "hero.quote": "« L'excellence technique et l'architecture logicielle de Jordan garantissent le succès de nos projets en production. Hautement recommandé ! »",
+        "hero.quote": "Sérieux dans le code comme dans le design : chaque livrable est structuré, lisible et prêt à être utilisé.",
         "hero.portfolioBtn": "Portfolio",
         "hero.hireBtn": "Lancer un projet",
-        "hero.expLabel": "30+ Réalisations & Projets Concrets",
-        "why.titlePre": "Un pied dans le terminal,",
-        "why.titleOrange": "l'autre sur la table lumineuse.",
-        "why.text": "Je suis NDE Jordan Loïc, technologue en génie logiciel diplômé de l'IUT de Douala et fondateur de LaboGraphie. Là où la plupart des projets séparent l'ingénierie de l'esthétique, je réunis les deux : je modélise des architectures SQL résilientes en mode offline-first autant que je façonne des packagings 3D et des identités vectorielles. Certifié en marketing digital par Google et lauréat de la Palme d'Or (3e Prix National Tech).",
+        "hero.expLabel": "Projets web & design livrés",
+        "why.titlePre": "Génie logiciel & design graphique,",
+        "why.titleOrange": "sous un même toit.",
+        "why.text": "Je suis NDE Jordan Loïc, diplômé de l'IUT de Douala en Génie Logiciel et fondateur de LaboGraphie. Je conçois des applications web et bases de données SQL capables de fonctionner hors-ligne, tout en réalisant des identités visuelles et des packagings 3D. Certifié en marketing digital (Google) et lauréat du 3e Prix National Tech (Palme d'Or).",
         "why.m1Label": "Projets & démos vérifiables en ligne",
         "why.m2Label": "3e Prix National Concours Tech",
         "why.contactBtn": "Parler de votre projet (réponse sous 24h) →",
@@ -225,10 +303,10 @@ document.addEventListener('DOMContentLoaded', () => {
         "services.s3Title": "Infographie & Direction Visuelle",
         "services.s3Desc": "Direction artistique, conception de chartes graphiques, logos vectoriels scalables, flyers et affiches de communication à fort impact.",
         "services.allServicesBtn": "Consulter les 6 Domaines d'Expertise & Solutions Spécifiques &rarr;",
-        "services.heroBadge": "✦ Solutions & Prestations d'Ingénierie",
+        "services.heroBadge": "Solutions & Prestations d'Ingénierie",
         "services.pageTitlePre": "Solutions d'Ingénierie &",
         "services.pageTitleOrange": "Services Spécialisés",
-        "services.pageSubtitle": "De l'architecture logicielle critique à la création graphique percutante, découvrez l'ensemble de mes domaines d'intervention.",
+        "services.pageSubtitle": "Du développement d'applications web et bases SQL jusqu'à l'identité visuelle et au packaging 3D, voici mes domaines d'intervention.",
         "services.c1Badge": "AgroFlow ERP · Architecture Web",
         "services.c1Desc": "Conception et développement sur-mesure d'architectures SaaS, plateformes ERP modulaires et applications web complètes, pensées pour la résilience et le mode hors-ligne.",
         "services.c1F1": "Architectures SaaS & ERP modulaires",
@@ -250,7 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "services.c3F3": "Modélisation relationnelle haute cohérence (PostgreSQL / MySQL)",
         "services.c3F4": "Contrôle des accès basé sur les rôles (RBAC)",
         "services.c3Cta": "Étude de cas clinique &rarr;",
-        "services.c4Badge": "Illustration contextuelle · Baie de brassage",
+        "services.c4Badge": "Architecture Réseau · Schéma L2/L3",
         "services.c4Title": "Réseaux & Sécurité Applicative",
         "services.c4Desc": "Mise en œuvre d'infrastructures locales d'entreprise fiables, câblage structuré d'armoires et baies de brassage, segmentation VLAN et sécurisation des accès réseau.",
         "services.c4F1": "Câblage structuré, repérage et brassage d'armoires",
@@ -272,6 +350,11 @@ document.addEventListener('DOMContentLoaded', () => {
         "services.c6F3": "Mise en place de scripts et flux automatisés de traitement documentaire",
         "services.c6F4": "Formation pratique des équipes pour une appropriation rapide et autonome",
         "services.c6Cta": "Projet d'automatisation &rarr;",
+        "services.wallBadge": "Mur de Preuves Visuelles",
+        "services.wallTitlePre": "Ce que cela donne",
+        "services.wallTitleOrange": "en production",
+        "services.wallSub": "Aperçu direct de réalisations logicielles, identités 3D et systèmes embarqués livrés. Cliquez sur n'importe quelle tuile pour inspecter les détails.",
+        "services.wallCta": "Voir toutes les réalisations dans le Portfolio &rarr;",
         "services.processBadge": "Méthodologie Éprouvée",
         "services.processTitlePre": "Comment se déroule",
         "services.processTitleOrange": "notre collaboration ?",
@@ -350,11 +433,11 @@ document.addEventListener('DOMContentLoaded', () => {
         "portfolio.tabSystems": "Systèmes & Réseaux",
         "portfolio.liveBtn": "Démo en ligne →",
         "portfolio.sourceBtn": "Code Source GitHub",
-        "portfolio.detailsBtn": "Étude de cas 📖",
-        "portfolio.heroBadge": "✦ Projets Déployés & Travaux Graphiques",
+        "portfolio.detailsBtn": "Étude de cas <i class=\"ph-duotone ph-book-open-text ph-anim-tilt\" aria-hidden=\"true\"></i>",
+        "portfolio.heroBadge": "Projets Déployés & Travaux Graphiques",
         "portfolio.pageTitlePre": "Réalisations,",
         "portfolio.pageTitleOrange": "SaaS & Packaging 3D",
-        "portfolio.pageSubtitle": "ERP en production, modélisation relationnelle stricte, identités vectorielles et modélisation de packaging industriel.",
+        "portfolio.pageSubtitle": "Applications web, prototypes ERP hors-ligne, bases de données SQL, identités vectorielles et packagings 3D.",
         "portfolio.stat1Label": "Études de Cas & Démos Déployées",
         "portfolio.stat2Label": "Marques & 30+ Travaux Graphiques",
         "portfolio.stat3Label": "Résilience Hors-Ligne & Intégrité SQL",
@@ -364,29 +447,35 @@ document.addEventListener('DOMContentLoaded', () => {
         "portfolio.emptyTitle": "Aucun projet trouvé",
         "portfolio.emptyText": "Aucune réalisation ne correspond à votre filtre ou à votre recherche textuelle.",
         "portfolio.emptyReset": "Réinitialiser tous les filtres",
+        "portfolio.resultsCount": "6 projets affichés",
         "portfolio.galleryTitle": "Galerie Complète d'Infographie, Packaging 3D & Branding",
-        "portfolio.gallerySubtitle": "Explorez l'ensemble des 33 créations authentiques conçues pour des marques et institutions : modélisation de packagings produits 3D, identités de marque, chartes graphiques et affiches professionnelles.",
-        "portfolio.filterAll": "Tous les Visuels (33)",
+        "portfolio.gallerySubtitle": "Explorez les 30 créations sélectionnées conçues pour des marques et institutions : modélisation de packagings produits 3D, identités de marque, chartes graphiques et affiches professionnelles.",
+        "portfolio.filterAll": "Tous les Visuels (30)",
         "portfolio.filterPackaging": "Modélisation Packaging 3D",
         "portfolio.filterLogos": "Logos & Identités Vectorielles",
         "portfolio.filterAffiches": "Affiches, Rollups & Édition",
         "portfolio.filterInfra": "Réseaux & Infrastructures",
+        "portfolio.viewWall": "Mur Design",
+        "portfolio.viewGrid": "Grille",
+        "wall.badge": "Mur de Réalisations · Studio & Code",
+        "wall.title": "Galerie de créations & réalisations réelles",
+        "wall.sub": "Survolez pour mettre en pause · Cliquez pour agrandir en plein écran",
+        "wall.ctaAll": "Explorer les 30+ créations &rarr;",
         "testi.titlePre": "Ceux qui m'ont",
         "testi.titleOrange": "fait confiance",
         "testi.sub": "Retours et appréciations d'enseignants-chercheurs, d'inspecteurs, de collaborateurs tech et de dirigeants ayant validé ma rigueur d'ingénierie.",
-        "testi.autoScroll": "Auto-scroll actif",
         "testi.t1Role": "Professeur Réseaux & Sécurité",
-        "testi.t1Text": "« Jordan démontre une compréhension remarquable des architectures réseaux, de la sécurité applicative et du travail d'équipe. Un technologue méthodique, rigoureux et autonome dans l'exécution de ses projets. »",
+        "testi.t1Text": "Jordan maîtrise bien les bases réseau et la sécurité applicative. Sur les travaux pratiques comme en équipe, il reste méthodique et va au bout de ce qu'il entreprend.",
         "testi.t2Role": "IPN de Mathématiques · MINESEC",
-        "testi.t2Text": "« Une rigueur logique et un esprit d'analyse exceptionnels hérités de son parcours en mathématiques. Jordan sait traduire des abstractions complexes en solutions logicielles opérationnelles. »",
+        "testi.t2Text": "Son passage par les mathématiques se ressent dans sa façon de poser un problème avant de coder. Il structure clairement sa logique et livre des outils propres.",
         "testi.t3Role": "Fondateur · Petit Colis",
-        "testi.t3Text": "« Pour la communication visuelle et nos campagnes de recrutement chez Petit Colis, le travail infographique et l'écoute de Jordan ont été déterminants. Travail rapide, soigné et très professionnel. »",
+        "testi.t3Text": "Jordan a réalisé nos visuels de recrutement et de communication pour Petit Colis. Il a vite compris notre besoin, respecté les délais et proposé des supports propres.",
         "testi.t4Role": "Élève Ingénieur · Polytech Yaoundé",
-        "testi.t4Text": "« Collaborer avec Jordan est un véritable plaisir : sa capacité d'analyse, son souci du détail et sa rigueur mathématique font toute la différence sur des modélisations logicielles pointues. »",
+        "testi.t4Text": "On a travaillé ensemble sur plusieurs modélisations : Jordan est carré sur les détails, patient dans les revues et fiable quand il faut livrer une maquette ou un schéma.",
         "testi.t5Role": "Direction · Egesol SARL",
-        "testi.t5Text": "« Jordan allie créativité graphique percutante et précision technique. Les supports visuels et solutions conçus pour notre structure ont parfaitement répondu à nos exigences de professionnalisme. »",
+        "testi.t5Text": "Les supports visuels conçus pour notre entreprise correspondaient bien à l'image sobre que nous voulions renvoyer. Échanges fluides et retouches rapides.",
         "testi.t6Role": "Data Analyst · Systèmes de Données",
-        "testi.t6Text": "« La structuration des bases de données SQL et la modélisation de données réalisées par Jordan sur les plateformes ERP sont d'une clarté exemplaire. Travailler sur ses pipelines de données est un régal. »",
+        "testi.t6Text": "Ses schémas SQL et la structuration des tables sur ses prototypes ERP sont propres et bien normalisés, ce qui facilite vraiment l'exploitation des données derrière.",
         "discuss.headPre": "Vous avez une idée de projet ?",
         "discuss.headOrange": "Discutons de votre projet",
         "discuss.placeholder": "Entrez votre adresse email...",
@@ -397,7 +486,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "discuss.b3": "Marketing Digital (Google)",
         "blog.headPre": "Mes articles &",
         "blog.headOrange": "publications",
-        "blog.heroBadge": "✦ Retours d'Expérience &amp; Veille Technologique",
+        "blog.heroBadge": "Retours d'Expérience &amp; Veille Technologique",
         "blog.pageTitlePre": "Analyses Techniques &",
         "blog.pageTitleOrange": "Publications",
         "blog.pageSubtitle": "Retours d'expérience sur l'architecture logicielle, les bases de données résilientes et le génie logiciel en environnement contraint.",
@@ -421,7 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "blog.discussBoxDesc": "Besoin d'un regard extérieur sur vos schémas relationnels, vos choix de framework ou votre politique de sécurité ? Échangeons librement sur votre cas d'usage.",
         "blog.discussBoxBtn": "Prendre rendez-vous &rarr;",
         "blog.langNotice": "[Article rédigé en français · Retours d'expérience du terrain]",
-        "contact.heroBadge": "✦ Échange Direct & Devis Gratuit",
+        "contact.heroBadge": "Échange Direct &amp; Devis Gratuit",
         "contact.pageTitlePre": "Discutons de",
         "contact.pageTitleOrange": "Votre Projet",
         "contact.pageSubtitle": "Une idée, un cahier des charges ou un besoin d'expertise en génie logiciel et design graphique ? Parlons-en concrètement.",
@@ -456,10 +545,10 @@ document.addEventListener('DOMContentLoaded', () => {
         "contact.messageLabel": "Détails de votre besoin ou cahier des charges *",
         "contact.messagePlaceholder": "Décrivez les fonctionnalités attendues, les contraintes de délai et le contexte de votre projet...",
         "contact.fileLabel": "Pièce jointe / Cahier des charges (Optionnel)",
-        "contact.fileDropText": "Glissez-déposez votre cahier des charges, brief ou maquette (PDF, DOCX, ZIP max 15 Mo) ou <strong style=\"color: var(--figma-orange); text-decoration: underline; cursor: pointer;\">parcourir</strong>",
-        "contact.privacyNote": "🔒 <strong>Confidentialité & Données :</strong> Vos coordonnées et documents transmis sont strictement confidentiels. Aucune donnée n'est cédée ni exploitée commercialement.",
+        "contact.fileDropText": "Glissez-déposez votre cahier des charges, brief ou maquette (PDF, DOCX, ZIP max 15 Mo) ou <strong class=\"file-browse-trigger\">parcourir</strong>",
+        "contact.privacyNote": "<i class=\"ph-duotone ph-lock-simple\" aria-hidden=\"true\"></i> <strong>Confidentialité &amp; Données :</strong> Vos coordonnées et documents transmis sont strictement confidentiels. Aucune donnée n'est cédée ni exploitée commercialement.",
         "contact.submitBtn": "Envoyer ma demande",
-        "contact.faqBadge": "✦ Foire Aux Questions",
+        "contact.faqBadge": "Foire Aux Questions",
         "contact.collabTitlePre": "Modalités de",
         "contact.collabTitleOrange": "Collaboration",
         "contact.q1": "Comment se déroule le premier échange technique ?",
@@ -476,6 +565,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "project.sectionGallery": "3. Galerie de Captures & Schémas d'Architecture",
         "project.sectionResults": "4. Résultats Obtenus & Impact Opérationnel",
         "project.specsTitle": "Spécifications du Projet",
+        "project.tocTitle": "Sommaire",
         "project.clientLabel": "Organisation / Client",
         "project.industryLabel": "Domaine d'Activité",
         "project.durationLabel": "Durée de Réalisation",
@@ -485,10 +575,10 @@ document.addEventListener('DOMContentLoaded', () => {
         "project.notFoundSummary": "L'identifiant de projet demandé n'existe pas ou a été déplacé. Veuillez consulter notre catalogue complet pour découvrir toutes les réalisations disponibles.",
         "project.notFoundBtn": "&larr; Retourner au catalogue des projets",
         "article.authorRole": "Technologue en Génie Logiciel · IUT Douala",
-        "article.relatedTitle": "✦ Projet & Étude de cas liée",
+        "article.relatedTitle": "Projet &amp; Étude de cas liée",
         "article.demoBtn": "Tester la Démo en Ligne ↗",
         "article.caseBtn": "Lire l'Étude de Cas Complète &rarr;",
-        "article.whatsappDiscuss": "💬 En discuter sur WhatsApp",
+        "article.whatsappDiscuss": "<i class=\"ph-duotone ph-whatsapp-logo ph-anim-tilt\" aria-hidden=\"true\"></i> En discuter sur WhatsApp",
         "article.newsletterTitle": "Recevoir mes prochaines analyses techniques",
         "article.newsletterSub": "Inscrivez-vous pour recevoir directement par email mes retours d'expérience sur le génie logiciel, la sécurité réseau et l'architecture de systèmes.",
         "article.newsletterPlaceholder": "Votre email professionnel...",
@@ -501,10 +591,11 @@ document.addEventListener('DOMContentLoaded', () => {
         "footer.bio": "Développeur logiciel & Infographe, diplômé de l'IUT de Douala et certifié en marketing digital (Google). Fondateur de LaboGraphie, spécialisé dans la conception applicative, l'infrastructure et l'identité visuelle.",
         "footer.navTitle": "Navigation",
         "footer.contactTitle": "Coordonnées",
-        "footer.location": "<span>📍 Yaoundé, Cameroun</span>",
+        "footer.location": "<span><i class=\"ph-duotone ph-map-pin\" aria-hidden=\"true\"></i> Yaoundé, Cameroun</span>",
         "footer.stayConnected": "Restons connectés",
         "footer.placeholder": "Votre adresse email...",
-        "footer.quickQuote": "Demande de Devis Rapide",
+        "footer.quickQuote": "Contact Rapide",
+        "footer.availability": "<span class=\"status-dot-live\" aria-hidden=\"true\"></span> Disponible · Douala &amp; Yaoundé",
         "footer.backToTop": "Retour en haut de page",
         "footer.copyright": "Copyright © 2026 NDE Jordan L. · LaboGraphie Dev. Tous droits réservés.",
         "footer.terms": "Conditions d'utilisation",
@@ -544,22 +635,22 @@ document.addEventListener('DOMContentLoaded', () => {
         "portfolio.cardArduinoDesc": "Programmation de microcontrôleurs Arduino, interfaçage de capteurs environnementaux, câblage d'armoires réseau, configuration de routeurs et switchboards.",
         "portfolio.btnCaseStudy": "Étude de cas &rarr;",
         "portfolio.btnFullGallery": "Galerie complète &rarr;",
-        "portfolio.btnDemo": "Démo <span>↗</span>",
-        "portfolio.btnPreview": "Aperçu <span>🔍</span>",
+        "portfolio.btnDemo": "Démo <i class=\"ph ph-arrow-up-right ph-anim-arrow\" aria-hidden=\"true\"></i>",
+        "portfolio.btnPreview": "Aperçu",
         "contact.emailDirectLabel": "Adresses Email",
         "contact.locDirectLabel": "Localisation &amp; Mobilité",
         "contact.locDirectSub": "Disponible en présentiel &amp; télétravail international",
         "contact.availLabel": "Disponibilité",
-        "contact.availVal": "● Immédiate pour missions &amp; conseil",
+        "contact.availVal": "<span class=\"status-dot-live\" aria-hidden=\"true\"></span> Immédiate pour missions &amp; conseil",
         "contact.zoneMain": "Base Principale",
         "contact.zoneHub": "Pôle Économique &amp; IUT",
         "contact.zoneWorld": "Monde Entier",
         "contact.zoneNote": "Interventions sur site pour audit d'infrastructures et réunions stratégiques. Télétravail outillé (Slack, GitHub, Zoom, Jira) pour les missions longue durée.",
-        "blog.authorBy": "✍️ Par NDE Jordan L.",
+        "blog.authorBy": "<i class=\"ph-duotone ph-pen-nib\" aria-hidden=\"true\"></i> Par NDE Jordan L.",
         "blog.authorRole1": "Développeur Logiciel &amp; Fondateur LaboGraphie",
         "blog.authorRole2": "Concepteur &amp; Développeur Full-Stack",
         "blog.authorRole3": "Concepteur &amp; Intégrateur SI",
-        "blog.btnWhatsappDirect": "WhatsApp Direct 💬",
+        "blog.btnWhatsappDirect": "WhatsApp Direct <i class=\"ph-duotone ph-whatsapp-logo ph-anim-tilt\" aria-hidden=\"true\"></i>",
         "project.galleryHint": "Cliquez sur n'importe quelle capture pour l'ouvrir en haute définition.",
         "project.methodologyLabel": "Méthodologie",
         "project.methodologyVal": "Agile Scrum · Modélisation MERISE / UML",
@@ -568,7 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "project.bottomContactBtn": "Initier un projet avec Jordan &rarr;",
         "services.sch1Footer": "Support préventif &amp; curatif pour PME et structures",
         "services.sch2Footer": "Accompagnement pragmatique des professionnels",
-        "contact.alertSuccess": "✓ Merci ! Votre message a été préparé. Vous allez être redirigé vers WhatsApp ou votre messagerie pour confirmation instantanée.",
+        "contact.alertSuccess": "<i class=\"ph-duotone ph-check-circle\" aria-hidden=\"true\"></i> Merci ! Votre message a été préparé. Vous allez être redirigé vers WhatsApp ou votre messagerie pour confirmation instantanée.",
         "portfolio.stat3Val": "Local-First",
         "portfolio.stat4Val": "Depuis 2019",
         "portfolio.btnTechStudy": "Étude technique &rarr;",
@@ -582,10 +673,83 @@ document.addEventListener('DOMContentLoaded', () => {
         "aria.searchProjects": "Rechercher un projet",
         "aria.newsletterEmail": "Votre adresse email pour un devis",
         "exp.iutCompany": "Institut Universitaire de Technologie (IUT) de Douala",
-        "exp.siantouCompany": "Université Privée Siantou"
+        "exp.siantouCompany": "Université Privée Siantou",
+        "studio.coords": "3.848° N · YAOUNDÉ / CMJN · RGB",
+        "studio.idx01": "01 / PROFIL",
+        "studio.idx02": "02 / SERVICES",
+        "studio.idx03": "03 / PARCOURS",
+        "studio.idx04": "04 / RÉALISATIONS",
+        "studio.idx04b": "04.B / ATELIER VISUEL",
+        "studio.idx05": "05 / TÉMOIGNAGES",
+        "studio.idx06": "06 / JOURNAL",
+        "studio.subServices": "INGÉNIERIE &amp; STUDIO // 06 DOMAINES",
+        "studio.subPortfolio": "CATALOGUE &amp; ATELIER // CODE × DESIGN",
+        "studio.subBlog": "VEILLE &amp; TERRAIN // PUBLICATIONS",
+        "studio.subContact": "BRIEF &amp; DEVIS // RÉPONSE &lt; 24H",
+        "wall.t1Cat": "Branding · Logistique",
+        "wall.t1Title": "Petit Colis · Flyer Recrutement",
+        "wall.t2Cat": "Packaging 3D",
+        "wall.t2Title": "Candace Distribution · Cosmétique",
+        "wall.t3Cat": "Affiche Commerciale",
+        "wall.t3Title": "Golden Pressing · Identité",
+        "wall.t4Cat": "Éducation &amp; Print",
+        "wall.t4Title": "Fosa'a Academy · Éducation",
+        "wall.t5Cat": "Architecture SI",
+        "wall.t5Title": "Baobab Biobank (RSD) · En cours",
+        "wall.t6Cat": "Événementiel",
+        "wall.t6Title": "GMC · Café Scientifique",
+        "wall.t7Cat": "Systèmes Embarqués",
+        "wall.t7Title": "Arduino IoT · Prototypage",
+        "wall.t8Cat": "Signalétique 3D",
+        "wall.t8Title": "LaboGraphie · Roll-up 3D",
+        "wall.t9Cat": "Réseaux &amp; Infra",
+        "wall.t9Title": "Topologie L2/L3 · VLAN",
+        "wall.t10Cat": "SaaS ERP",
+        "wall.t10Title": "AgroFlow · ERP Dashboard",
+        "wall.t11Cat": "Santé &amp; LIMS",
+        "wall.t11Title": "Sister Schola · ERP Clinique",
+        "wall.t12Cat": "Portail Biomédical",
+        "wall.t12Title": "Acuvera · Laboratoire LIMS",
+        "wall.t13Cat": "Collectif Tech",
+        "wall.t13Title": "LaboGraphie · Plateforme Web",
+        "wall.t14Cat": "Affiche Produit",
+        "wall.t14Title": "Candace Lait · Packaging",
+        "wall.t15Cat": "Logotype",
+        "wall.t15Title": "Golden Pressing · Logo",
+        "wall.t16Cat": "Social &amp; Print",
+        "wall.t16Title": "AllôKev · Campagne Commerciale",
+        "wall.t17Cat": "Scénographie 3D",
+        "wall.t17Title": "LaboGraphie · Stand 3D",
+        "wall.t18Cat": "Collectif &amp; Terrain",
+        "wall.t18Title": "LaboGraphie Dev · Esprit d'Équipe",
+        "bento.t1Cat": "Génie Logiciel &amp; SaaS",
+        "bento.t1Title": "AgroFlow SaaS ERP",
+        "bento.t2Cat": "Packaging 3D",
+        "bento.t2Title": "Candace Distribution",
+        "bento.t3Cat": "Direction Artistique",
+        "bento.t3Title": "Petit Colis · Campagne",
+        "bento.t4Cat": "Systèmes Médicaux",
+        "bento.t4Title": "Sister Schola ERP",
+        "bento.t5Cat": "Scénographie 3D",
+        "bento.t5Title": "LaboGraphie · Stand Expo",
+        "bento.t6Cat": "IoT &amp; Hardware",
+        "bento.t6Title": "Arduino · Systèmes Embarqués",
+        "bento.t7Cat": "Identité &amp; Print",
+        "bento.t7Title": "Fosa'a Academy",
+        "portfolio.galleryBadge": "Direction Artistique &amp; Modélisation",
+        "portfolio.infra1Badge": "Architecture Cluster",
+        "portfolio.infra1Title": "Serveurs NGINX &amp; Réplication SQL",
+        "portfolio.infra1Desc": "Load balancing, réplication PostgreSQL WAL et supervision continue",
+        "portfolio.infra2Badge": "Cybersécurité",
+        "portfolio.infra2Title": "Pare-feu ACL &amp; Tunnel WireGuard",
+        "portfolio.infra2Desc": "Segmentation DMZ, bastion SSH et audit applicatif OWASP",
+        "portfolio.infra3Badge": "Maintenance &amp; IoT",
+        "portfolio.infra3Title": "Diagnostic Matériel &amp; Télémétrie",
+        "portfolio.infra3Desc": "Audits S.M.A.R.T., cartes PCB Arduino et plans de reprise préventive"
     },
     "en": {
         "nav.home": "Home",
+        "nav.about": "About",
         "nav.about": "About",
         "nav.services": "Services",
         "nav.resume": "Resume",
@@ -609,7 +773,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "hero.hello": "Hello !",
         "hero.intro": "I'm",
         "hero.role": "Software Developer & Graphic Designer",
-        "hero.tagline": "I engineer software built for production, and craft brand identities that leave a mark.",
+        "hero.tagline": "I build reliable web & business applications and design clean brand identities.",
         "hero.taglineCode": "React/Node architectures, strict SQL MERISE 3NF modeling, and resilient offline-first ERPs.",
         "hero.taglineDesign": "Art direction, photorealistic 3D packaging modeling, and high-impact vector brand identities.",
         "aria.dualLens": "Portfolio exploration mode",
@@ -624,13 +788,12 @@ document.addEventListener('DOMContentLoaded', () => {
         "lens.jumpDesign": "Explore Design & 3D gallery ↓",
         "lens.ctaCode": "Dev & ERP Projects",
         "lens.ctaDesign": "Design & 3D Gallery",
-        "portfolio.btnPreview": "Preview",
-        "hero.quote": "“Jordan's technical excellence and software architecture ensure the success of our projects in production. Highly recommended!”",
+        "hero.quote": "Disciplined in code and in design: every deliverable is structured, readable, and ready to use.",
         "hero.portfolioBtn": "Portfolio",
         "hero.hireBtn": "Start a project",
-        "hero.expLabel": "30+ Delivered Projects & Works",
-        "why.titlePre": "One foot in the terminal,",
-        "why.titleOrange": "the other on the light table.",
+        "hero.expLabel": "Web & design projects delivered",
+        "why.titlePre": "Software engineering & graphic design,",
+        "why.titleOrange": "under one roof.",
         "why.text": "I'm NDE Jordan Loïc, a Software Engineering Technologist graduated from IUT of Douala and founder of LaboGraphie. Where most projects split engineering from aesthetics, I unite both: designing resilient offline-first SQL architectures as seamlessly as 3D packaging and vector identities. Google-certified in Digital Marketing and Palme d'Or laureate (3rd National Tech Award).",
         "why.m1Label": "Verified projects & live demos",
         "why.m2Label": "3rd National Tech Award",
@@ -651,7 +814,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "services.s3Title": "Graphic Design & Art Direction",
         "services.s3Desc": "Art direction, design system development, scalable vector logos, event flyers, and high-impact digital marketing assets.",
         "services.allServicesBtn": "Explore All 6 Engineering Domains & Specialized Solutions &rarr;",
-        "services.heroBadge": "✦ Engineering Solutions & Services",
+        "services.heroBadge": "Engineering Solutions &amp; Services",
         "services.pageTitlePre": "Engineering Solutions &",
         "services.pageTitleOrange": "Specialized Services",
         "services.pageSubtitle": "From mission-critical software engineering to high-impact graphic design, explore my core domains of expertise.",
@@ -676,7 +839,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "services.c3F3": "High-consistency relational modeling (PostgreSQL/MySQL)",
         "services.c3F4": "Role-Based Access Control (RBAC)",
         "services.c3Cta": "Clinical Case Study &rarr;",
-        "services.c4Badge": "Contextual illustration · Server rack",
+        "services.c4Badge": "Network Architecture · L2/L3 Blueprint",
         "services.c4Title": "Networks & Application Security",
         "services.c4Desc": "Deployment of reliable local enterprise networks, structured server rack cabling and patch panels, VLAN segmentation, and firewall access control.",
         "services.c4F1": "Structured cabling, labeling, and rack patching",
@@ -698,6 +861,11 @@ document.addEventListener('DOMContentLoaded', () => {
         "services.c6F3": "Automated scripts and document processing pipelines",
         "services.c6F4": "Hands-on team training for fast and autonomous adoption",
         "services.c6Cta": "Automation Project &rarr;",
+        "services.wallBadge": "Visual Proof Wall",
+        "services.wallTitlePre": "What this delivers",
+        "services.wallTitleOrange": "in production",
+        "services.wallSub": "Direct glimpse of shipped software systems, 3D brand packaging, and embedded hardware builds. Click any tile to inspect details.",
+        "services.wallCta": "Explore all work in the Portfolio &rarr;",
         "services.processBadge": "Proven Methodology",
         "services.processTitlePre": "How our collaboration",
         "services.processTitleOrange": "works",
@@ -776,8 +944,8 @@ document.addEventListener('DOMContentLoaded', () => {
         "portfolio.tabSystems": "Systems & Networks",
         "portfolio.liveBtn": "Live Demo →",
         "portfolio.sourceBtn": "GitHub Source Code",
-        "portfolio.detailsBtn": "Case Study 📖",
-        "portfolio.heroBadge": "✦ Deployed Projects & Creative Works",
+        "portfolio.detailsBtn": "Case Study <i class=\"ph-duotone ph-book-open-text ph-anim-tilt\" aria-hidden=\"true\"></i>",
+        "portfolio.heroBadge": "Deployed Projects &amp; Creative Works",
         "portfolio.pageTitlePre": "Selected Works,",
         "portfolio.pageTitleOrange": "SaaS & 3D Packaging",
         "portfolio.pageSubtitle": "Production ERPs, strict relational databases, vector brand identities, and industrial packaging 3D modeling.",
@@ -790,17 +958,23 @@ document.addEventListener('DOMContentLoaded', () => {
         "portfolio.emptyTitle": "No project found",
         "portfolio.emptyText": "No projects match your filter criteria or search keyword.",
         "portfolio.emptyReset": "Reset all filters",
+        "portfolio.resultsCount": "6 projects displayed",
         "portfolio.galleryTitle": "Full Graphic Design, 3D Packaging & Branding Gallery",
-        "portfolio.gallerySubtitle": "Explore all 33 authentic design assets produced for businesses and institutions: 3D product packaging mockups, corporate brand identities, and professional print materials.",
-        "portfolio.filterAll": "All Visuals (33)",
+        "portfolio.gallerySubtitle": "Explore all 30 authentic design assets produced for businesses and institutions: 3D product packaging mockups, corporate brand identities, and professional print materials.",
+        "portfolio.filterAll": "All Visuals (30)",
         "portfolio.filterPackaging": "3D Packaging Modeling",
         "portfolio.filterLogos": "Logos & Vector Identities",
         "portfolio.filterAffiches": "Posters, Roll-ups & Print",
         "portfolio.filterInfra": "Networks & Infrastructure",
+        "portfolio.viewWall": "Wall Design",
+        "portfolio.viewGrid": "Grid",
+        "wall.badge": "Visual Wall · Studio &amp; Engineering",
+        "wall.title": "Showcase of Live Software & Design Works",
+        "wall.sub": "Hover to pause · Click any work to open full-screen view",
+        "wall.ctaAll": "Explore all 30+ works &rarr;",
         "testi.titlePre": "Those Who",
         "testi.titleOrange": "Trusted My Work",
         "testi.sub": "Endorsements from research professors, education inspectors, tech teammates, and founders who validated my engineering precision.",
-        "testi.autoScroll": "Auto-scroll active",
         "testi.t1Role": "Professor of Networks & Security",
         "testi.t1Text": "“Jordan demonstrates remarkable mastery of network architectures, application security, and engineering collaboration. A methodical, autonomous technologist.”",
         "testi.t2Role": "National Inspector of Mathematics · MINESEC",
@@ -823,7 +997,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "discuss.b3": "Digital Marketing (Google)",
         "blog.headPre": "From my",
         "blog.headOrange": "blog & publications",
-        "blog.heroBadge": "✦ Field Notes &amp; Tech Insights",
+        "blog.heroBadge": "Field Notes &amp; Tech Insights",
         "blog.pageTitlePre": "Technical Insights &",
         "blog.pageTitleOrange": "Publications",
         "blog.pageSubtitle": "Field-tested architectural notes, resilient databases, and software engineering in constrained connectivity.",
@@ -847,7 +1021,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "blog.discussBoxDesc": "Need an external review of your relational schemas, framework selection, or security policies? Let's discuss your specific use case.",
         "blog.discussBoxBtn": "Book a Consultation &rarr;",
         "blog.langNotice": "[Article written in French · Practical field insights]",
-        "contact.heroBadge": "✦ Direct Consultation & Free Estimate",
+        "contact.heroBadge": "Direct Consultation &amp; Free Estimate",
         "contact.pageTitlePre": "Let's Discuss",
         "contact.pageTitleOrange": "Your Project",
         "contact.pageSubtitle": "An idea, specifications, or need for software engineering and graphic design expertise? Let's discuss practically.",
@@ -882,10 +1056,10 @@ document.addEventListener('DOMContentLoaded', () => {
         "contact.messageLabel": "Project Details or Specifications *",
         "contact.messagePlaceholder": "Describe your expected features, timeline constraints, and project context...",
         "contact.fileLabel": "Attachment / Specifications (Optional)",
-        "contact.fileDropText": "Drag & drop your brief, specs or mockups (PDF, DOCX, ZIP max 15 MB) or <strong style=\"color: var(--figma-orange); text-decoration: underline; cursor: pointer;\">browse</strong>",
-        "contact.privacyNote": "🔒 <strong>Privacy & Security:</strong> Your contact details and submitted files remain strictly confidential and will never be shared with third parties.",
+        "contact.fileDropText": "Drag &amp; drop your brief, specs or mockups (PDF, DOCX, ZIP max 15 MB) or <strong class=\"file-browse-trigger\">browse</strong>",
+        "contact.privacyNote": "<i class=\"ph-duotone ph-lock-simple\" aria-hidden=\"true\"></i> <strong>Privacy &amp; Security:</strong> Your contact details and submitted files remain strictly confidential and will never be shared with third parties.",
         "contact.submitBtn": "Send my request",
-        "contact.faqBadge": "✦ Frequently Asked Questions",
+        "contact.faqBadge": "Frequently Asked Questions",
         "contact.collabTitlePre": "Collaboration",
         "contact.collabTitleOrange": "Modalities",
         "contact.q1": "How does the first technical consultation work?",
@@ -902,6 +1076,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "project.sectionGallery": "3. Screenshots & Architecture Schematics",
         "project.sectionResults": "4. Measured Results & Operational Impact",
         "project.specsTitle": "Project Specifications",
+        "project.tocTitle": "Contents",
         "project.clientLabel": "Organization / Client",
         "project.industryLabel": "Industry Domain",
         "project.durationLabel": "Execution Duration",
@@ -911,10 +1086,10 @@ document.addEventListener('DOMContentLoaded', () => {
         "project.notFoundSummary": "The requested project ID does not exist or has been moved. Please browse our portfolio catalog to discover all delivered projects.",
         "project.notFoundBtn": "&larr; Return to project catalog",
         "article.authorRole": "Software Engineering Technologist · IUT Douala",
-        "article.relatedTitle": "✦ Related Project & Case Study",
+        "article.relatedTitle": "Related Project &amp; Case Study",
         "article.demoBtn": "Test Live Demo ↗",
         "article.caseBtn": "Read Full Case Study &rarr;",
-        "article.whatsappDiscuss": "💬 Discuss on WhatsApp",
+        "article.whatsappDiscuss": "<i class=\"ph-duotone ph-whatsapp-logo ph-anim-tilt\" aria-hidden=\"true\"></i> Discuss on WhatsApp",
         "article.newsletterTitle": "Receive my upcoming technical publications",
         "article.newsletterSub": "Subscribe to receive directly via email my field notes on software engineering, network security, and systems architecture.",
         "article.newsletterPlaceholder": "Your professional email...",
@@ -927,10 +1102,11 @@ document.addEventListener('DOMContentLoaded', () => {
         "footer.bio": "Software Developer & Graphic Designer, graduate from IUT Douala and certified in digital marketing (Google). Founder of LaboGraphie, specialized in application design, infrastructure, and visual branding.",
         "footer.navTitle": "Navigation",
         "footer.contactTitle": "Contact Info",
-        "footer.location": "<span>📍 Yaoundé, Cameroon</span>",
+        "footer.location": "<span><i class=\"ph-duotone ph-map-pin\" aria-hidden=\"true\"></i> Yaoundé, Cameroon</span>",
         "footer.stayConnected": "Stay Connected",
         "footer.placeholder": "Your email address...",
-        "footer.quickQuote": "Quick Estimate Request",
+        "footer.quickQuote": "Quick Contact",
+        "footer.availability": "<span class=\"status-dot-live\" aria-hidden=\"true\"></span> Available · Douala &amp; Yaoundé",
         "footer.backToTop": "Back to top",
         "footer.copyright": "Copyright © 2026 NDE Jordan L. · LaboGraphie Dev. All Rights Reserved.",
         "footer.terms": "Terms of Use",
@@ -970,22 +1146,22 @@ document.addEventListener('DOMContentLoaded', () => {
         "portfolio.cardArduinoDesc": "Arduino microcontroller programming, environmental sensor interfacing, server rack cabling, router and switchboard configuration.",
         "portfolio.btnCaseStudy": "Case study &rarr;",
         "portfolio.btnFullGallery": "Full gallery &rarr;",
-        "portfolio.btnDemo": "Demo <span>↗</span>",
-        "portfolio.btnPreview": "Preview <span>🔍</span>",
+        "portfolio.btnDemo": "Demo <i class=\"ph ph-arrow-up-right ph-anim-arrow\" aria-hidden=\"true\"></i>",
+        "portfolio.btnPreview": "Preview",
         "contact.emailDirectLabel": "Email Addresses",
         "contact.locDirectLabel": "Location &amp; Mobility",
         "contact.locDirectSub": "Available on-site &amp; international remote",
         "contact.availLabel": "Availability",
-        "contact.availVal": "● Immediate for consulting &amp; projects",
+        "contact.availVal": "<span class=\"status-dot-live\" aria-hidden=\"true\"></span> Immediate for consulting &amp; projects",
         "contact.zoneMain": "Main Base",
         "contact.zoneHub": "Economic Hub &amp; IUT",
         "contact.zoneWorld": "Worldwide",
         "contact.zoneNote": "On-site visits for infrastructure audits and technical planning. Tool-assisted remote work (Slack, GitHub, Zoom, Jira) for ongoing contracts.",
-        "blog.authorBy": "✍️ By NDE Jordan L.",
+        "blog.authorBy": "<i class=\"ph-duotone ph-pen-nib\" aria-hidden=\"true\"></i> By NDE Jordan L.",
         "blog.authorRole1": "Software Developer &amp; Founder LaboGraphie",
         "blog.authorRole2": "Lead Designer &amp; Full-Stack Developer",
         "blog.authorRole3": "IS Architect &amp; Systems Integrator",
-        "blog.btnWhatsappDirect": "Direct WhatsApp 💬",
+        "blog.btnWhatsappDirect": "Direct WhatsApp <i class=\"ph-duotone ph-whatsapp-logo ph-anim-tilt\" aria-hidden=\"true\"></i>",
         "project.galleryHint": "Click on any screenshot to view in high definition.",
         "project.methodologyLabel": "Methodology",
         "project.methodologyVal": "Agile Scrum · MERISE / UML Modeling",
@@ -994,7 +1170,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "project.bottomContactBtn": "Start a project with Jordan &rarr;",
         "services.sch1Footer": "Preventive &amp; corrective support for businesses",
         "services.sch2Footer": "Pragmatic support for business teams",
-        "contact.alertSuccess": "✓ Thank you! Your message has been prepared. You will be redirected to WhatsApp or email for instant confirmation.",
+        "contact.alertSuccess": "<i class=\"ph-duotone ph-check-circle\" aria-hidden=\"true\"></i> Thank you! Your message has been prepared. You will be redirected to WhatsApp or email for instant confirmation.",
         "portfolio.stat3Val": "Local-First",
         "portfolio.stat4Val": "Since 2019",
         "portfolio.btnTechStudy": "Technical study &rarr;",
@@ -1008,10 +1184,83 @@ document.addEventListener('DOMContentLoaded', () => {
         "aria.searchProjects": "Search projects",
         "aria.newsletterEmail": "Your email address for a quote",
         "exp.iutCompany": "University Institute of Technology (IUT) of Douala",
-        "exp.siantouCompany": "Université Privée Siantou"
+        "exp.siantouCompany": "Université Privée Siantou",
+        "studio.coords": "3.848° N · YAOUNDÉ / CMYK · RGB",
+        "studio.idx01": "01 / PROFILE",
+        "studio.idx02": "02 / SERVICES",
+        "studio.idx03": "03 / BACKGROUND",
+        "studio.idx04": "04 / SELECTED WORK",
+        "studio.idx04b": "04.B / VISUAL STUDIO",
+        "studio.idx05": "05 / ENDORSEMENTS",
+        "studio.idx06": "06 / JOURNAL",
+        "studio.subServices": "ENGINEERING &amp; STUDIO // 06 DOMAINS",
+        "studio.subPortfolio": "CATALOG &amp; STUDIO // CODE × DESIGN",
+        "studio.subBlog": "FIELD NOTES // TECHNICAL ARTICLES",
+        "studio.subContact": "PROJECT BRIEF // REPLY &lt; 24H",
+        "wall.t1Cat": "Branding · Logistics",
+        "wall.t1Title": "Petit Colis · Recruitment Flyer",
+        "wall.t2Cat": "3D Packaging",
+        "wall.t2Title": "Candace Distribution · Cosmetics",
+        "wall.t3Cat": "Commercial Poster",
+        "wall.t3Title": "Golden Pressing · Identity",
+        "wall.t4Cat": "Education &amp; Print",
+        "wall.t4Title": "Fosa'a Academy · Education",
+        "wall.t5Cat": "IS Architecture",
+        "wall.t5Title": "Baobab Biobank (RSD) · In Progress",
+        "wall.t6Cat": "Events",
+        "wall.t6Title": "GMC · Scientific Forum",
+        "wall.t7Cat": "Embedded Systems",
+        "wall.t7Title": "Arduino IoT · Prototyping",
+        "wall.t8Cat": "3D Signage",
+        "wall.t8Title": "LaboGraphie · 3D Roll-up",
+        "wall.t9Cat": "Networks &amp; Infra",
+        "wall.t9Title": "L2/L3 Topology · VLAN",
+        "wall.t10Cat": "SaaS ERP",
+        "wall.t10Title": "AgroFlow · ERP Dashboard",
+        "wall.t11Cat": "Health &amp; LIMS",
+        "wall.t11Title": "Sister Schola · Clinical ERP",
+        "wall.t12Cat": "Biomedical Portal",
+        "wall.t12Title": "Acuvera · LIMS Laboratory",
+        "wall.t13Cat": "Tech Collective",
+        "wall.t13Title": "LaboGraphie · Web Platform",
+        "wall.t14Cat": "Product Poster",
+        "wall.t14Title": "Candace Body Milk · Packaging",
+        "wall.t15Cat": "Logotype",
+        "wall.t15Title": "Golden Pressing · Logo",
+        "wall.t16Cat": "Social &amp; Print",
+        "wall.t16Title": "AllôKev · Retail Campaign",
+        "wall.t17Cat": "3D Exhibition",
+        "wall.t17Title": "LaboGraphie · 3D Booth",
+        "wall.t18Cat": "Collective &amp; Field",
+        "wall.t18Title": "LaboGraphie Dev · Team Synergy",
+        "bento.t1Cat": "Software &amp; SaaS",
+        "bento.t1Title": "AgroFlow SaaS ERP",
+        "bento.t2Cat": "3D Packaging",
+        "bento.t2Title": "Candace Distribution",
+        "bento.t3Cat": "Art Direction",
+        "bento.t3Title": "Petit Colis · Campaign",
+        "bento.t4Cat": "Clinical Systems",
+        "bento.t4Title": "Sister Schola ERP",
+        "bento.t5Cat": "3D Scenography",
+        "bento.t5Title": "LaboGraphie · Expo Booth",
+        "bento.t6Cat": "IoT &amp; Hardware",
+        "bento.t6Title": "Arduino · Embedded Systems",
+        "bento.t7Cat": "Identity &amp; Print",
+        "bento.t7Title": "Fosa'a Academy",
+        "portfolio.galleryBadge": "Art Direction &amp; 3D Mockups",
+        "portfolio.infra1Badge": "Cluster Architecture",
+        "portfolio.infra1Title": "NGINX Servers &amp; SQL Replication",
+        "portfolio.infra1Desc": "Load balancing, PostgreSQL WAL replication and continuous monitoring",
+        "portfolio.infra2Badge": "Cybersecurity",
+        "portfolio.infra2Title": "ACL Firewall &amp; WireGuard VPN",
+        "portfolio.infra2Desc": "DMZ segmentation, SSH bastion and OWASP security audits",
+        "portfolio.infra3Badge": "Hardware &amp; IoT",
+        "portfolio.infra3Title": "Hardware Diagnostics &amp; Telemetry",
+        "portfolio.infra3Desc": "S.M.A.R.T. audits, Arduino PCB probes and preventive failover"
     },
     "ja": {
         "nav.home": "ホーム",
+        "nav.about": "プロフィール",
         "nav.about": "プロフィール",
         "nav.services": "サービス",
         "nav.resume": "経歴・学歴",
@@ -1035,7 +1284,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "hero.hello": "こんにちは！",
         "hero.intro": "私は",
         "hero.role": "ソフトウェア開発者・グラフィックデザイナー",
-        "hero.tagline": "本番環境に耐えうる堅牢なソフトウェア設計と、記憶に残るブランドデザインを両立します。",
+        "hero.tagline": "実用的なWeb・業務アプリ開発と、丁寧なブランドデザインを手掛けています。",
         "hero.taglineCode": "React/Node設計、厳格なSQL正規化（MERISE 3NF）、オフライン対応ERPを構築します。",
         "hero.taglineDesign": "アートディレクション、フォトリアル3Dパッケージ、印象的なブランドデザインを手掛けます。",
         "aria.dualLens": "ポートフォリオ閲覧モード",
@@ -1050,13 +1299,12 @@ document.addEventListener('DOMContentLoaded', () => {
         "lens.jumpDesign": "デザイン＆3Dギャラリーを見る ↓",
         "lens.ctaCode": "開発・ERP実績",
         "lens.ctaDesign": "デザイン＆3D作品",
-        "portfolio.btnPreview": "プレビュー",
-        "hero.quote": "「Jordanの卓越した技術力とアーキテクチャ設計は、本番プロジェクトの成功を確実に支えてくれます。心から推薦します！」",
+        "hero.quote": "コードもデザインも丁寧に。わかりやすく、現場でそのまま使える成果物に仕上げます。",
         "hero.portfolioBtn": "実績を見る",
         "hero.hireBtn": "プロジェクトを依頼",
-        "hero.expLabel": "30件以上の納品実績・実案件",
-        "why.titlePre": "ターミナルと",
-        "why.titleOrange": "デザインテーブルの交差点。",
+        "hero.expLabel": "Web・デザイン制作実績",
+        "why.titlePre": "ソフトウェア開発とデザインを、",
+        "why.titleOrange": "一貫して手がける。",
         "why.text": "ドゥアラ工科大学（IUT）ソフトウェア工学学士、LaboGraphie創設者のNDE Jordan Loïcです。多くのプロジェクトで分断されがちなエンジニアリングと美学を融合させ、オフライン対応の堅牢なSQLアーキテクチャから3Dパッケージ・ブランドアイデンティティまで一貫して設計します。Googleデジタルマーケティング認定、全国技術コンテスト第3位受賞。",
         "why.m1Label": "オンラインで検証可能な実績デモ",
         "why.m2Label": "全国技術コンテスト第3位受賞",
@@ -1077,7 +1325,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "services.s3Title": "グラフィックデザイン・アートディレクション",
         "services.s3Desc": "アートディレクション、ブランドガイドライン策定、ベクターロゴ作成、イベントポスターおよび販促用印刷物デザイン。",
         "services.allServicesBtn": "全6領域の専門ソリューションを見る &rarr;",
-        "services.heroBadge": "✦ エンジニアリングソリューション & 専門サービス",
+        "services.heroBadge": "エンジニアリングソリューション &amp; 専門サービス",
         "services.pageTitlePre": "エンジニアリング &",
         "services.pageTitleOrange": "専門ソリューション",
         "services.pageSubtitle": "基幹ソフトウェアの設計から印象的なビジュアル制作まで、対応可能な専門領域をご紹介します。",
@@ -1102,7 +1350,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "services.c3F3": "高一貫性リレーショナルモデリング（PostgreSQL/MySQL）",
         "services.c3F4": "ロール別アクセス制御（RBAC）",
         "services.c3Cta": "臨床ケーススタディ &rarr;",
-        "services.c4Badge": "イメージ写真 · サーバーラック",
+        "services.c4Badge": "ネットワーク構成 · L2/L3図解",
         "services.c4Title": "ネットワーク & アプリケーションセキュリティ",
         "services.c4Desc": "信頼性の高い社内ネットワーク構築、サーバーラック配線・パッチパネル施工、VLANセグメンテーション、ファイアウォール設定。",
         "services.c4F1": "構造化配線・識別ラベリング・パッチ作業",
@@ -1124,6 +1372,11 @@ document.addEventListener('DOMContentLoaded', () => {
         "services.c6F3": "文書処理自動化スクリプト・パイプライン構築",
         "services.c6F4": "現場スタッフ向けの実践トレーニング",
         "services.c6Cta": "自動化の相談をする &rarr;",
+        "services.wallBadge": "制作実績ビジュアルウォール",
+        "services.wallTitlePre": "実稼働プロジェクトと",
+        "services.wallTitleOrange": "デザインの融合",
+        "services.wallSub": "納品済みソフトウェア、3Dパッケージ、組込みシステムの抜粋一覧。各タイルをクリックして詳細を確認できます。",
+        "services.wallCta": "ポートフォリオで全実績を見る &rarr;",
         "services.processBadge": "実績ある開発プロセス",
         "services.processTitlePre": "開発・制作の",
         "services.processTitleOrange": "進め方",
@@ -1202,8 +1455,8 @@ document.addEventListener('DOMContentLoaded', () => {
         "portfolio.tabSystems": "システム & ネットワーク",
         "portfolio.liveBtn": "オンラインデモ →",
         "portfolio.sourceBtn": "GitHubソースコード",
-        "portfolio.detailsBtn": "ケーススタディ 📖",
-        "portfolio.heroBadge": "✦ 稼働中プロジェクト & 制作実績",
+        "portfolio.detailsBtn": "ケーススタディ <i class=\"ph-duotone ph-book-open-text ph-anim-tilt\" aria-hidden=\"true\"></i>",
+        "portfolio.heroBadge": "稼働中プロジェクト &amp; 制作実績",
         "portfolio.pageTitlePre": "開発実績・",
         "portfolio.pageTitleOrange": "SaaS & 3Dパッケージ",
         "portfolio.pageSubtitle": "本番稼働ERP、厳密なリレーショナルSQL、ベクターブランド設計、および工業3Dパッケージモデリング。",
@@ -1216,17 +1469,23 @@ document.addEventListener('DOMContentLoaded', () => {
         "portfolio.emptyTitle": "該当するプロジェクトが見つかりません",
         "portfolio.emptyText": "指定されたフィルターまたは検索キーワードに一致する実績はありません。",
         "portfolio.emptyReset": "すべてのフィルターをリセット",
+        "portfolio.resultsCount": "6件のプロジェクトを表示",
         "portfolio.galleryTitle": "グラフィックデザイン・3Dパッケージ・ブランディング ギャラリー",
-        "portfolio.gallerySubtitle": "企業や各種機関向けに制作された33点の実績をご覧ください。3Dボトルパッケージ、CI/VIブランド設計、イベントポスター、各種印刷物。",
-        "portfolio.filterAll": "全作品 (33)",
+        "portfolio.gallerySubtitle": "企業や各種機関向けに制作された30点の厳選実績をご覧ください。3Dボトルパッケージ、CI/VIブランド設計、イベントポスター、各種印刷物。",
+        "portfolio.filterAll": "全作品 (30)",
         "portfolio.filterPackaging": "3Dパッケージモデリング",
         "portfolio.filterLogos": "ロゴ & ベクターアイデンティティ",
         "portfolio.filterAffiches": "ポスター・ロールアップ・印刷物",
         "portfolio.filterInfra": "ネットワーク & インフラ",
+        "portfolio.viewWall": "ウォール表示",
+        "portfolio.viewGrid": "グリッド",
+        "wall.badge": "クリエイティブ＆開発ウォール",
+        "wall.title": "実務制作・デザイン＆システム実績ギャラリー",
+        "wall.sub": "ホバーで一時停止 · クリックで全画面拡大プレビュー",
+        "wall.ctaAll": "30点以上の実績をすべて見る &rarr;",
         "testi.titlePre": "推薦の",
         "testi.titleOrange": "声",
         "testi.sub": "大学教授、教育指導主事、エンジニア仲間、企業経営者から寄せられた評価の声。",
-        "testi.autoScroll": "自動スクロール中",
         "testi.t1Role": "ネットワーク・セキュリティ担当教授",
         "testi.t1Text": "「Jordanはネットワークアーキテクチャ、アプリケーションセキュリティ、チーム協調において卓越した理解を示しています。極めて論理的で自走力のある技術者です。」",
         "testi.t2Role": "国家数学指導主事 · カメルーン中等教育省",
@@ -1249,7 +1508,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "discuss.b3": "デジタルマーケティング（Google）",
         "blog.headPre": "最新の",
         "blog.headOrange": "技術記事・出版物",
-        "blog.heroBadge": "✦ 実務現場の知見＆技術動向",
+        "blog.heroBadge": "実務現場の知見＆技術動向",
         "blog.pageTitlePre": "技術レポート &",
         "blog.pageTitleOrange": "技術記事",
         "blog.pageSubtitle": "通信制約下でのソフトウェアアーキテクチャ、高可用性データベース設計、実務エンジニアリングの考察。",
@@ -1273,7 +1532,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "blog.discussBoxDesc": "データベース設計、フレームワーク選定、セキュリティ対策について客観的な技術的助言が必要な場合は、お気軽にご相談ください。",
         "blog.discussBoxBtn": "相談を予約する &rarr;",
         "blog.langNotice": "[本記事はフランス語で執筆されています · 実務現場からの技術レポート]",
-        "contact.heroBadge": "✦ 直接相談 & 無料見積",
+        "contact.heroBadge": "直接相談 &amp; 無料見積",
         "contact.pageTitlePre": "あなたのプロジェクトを",
         "contact.pageTitleOrange": "形にしましょう",
         "contact.pageSubtitle": "アイデアの具体化、要件定義、ソフトウェア開発やデザインの専門知識が必要な際は、お気軽にご相談ください。",
@@ -1308,10 +1567,10 @@ document.addEventListener('DOMContentLoaded', () => {
         "contact.messageLabel": "ご相談内容・要件概要 *",
         "contact.messagePlaceholder": "希望される機能、開発納期、プロジェクトの背景などを具体的にお書きください...",
         "contact.fileLabel": "添付ファイル / 仕様書（任意）",
-        "contact.fileDropText": "仕様書・ブリーフ・デザイン案をドラッグ＆ドロップ（PDF, DOCX, ZIP 最大15MB）または<strong style=\"color: var(--figma-orange); text-decoration: underline; cursor: pointer;\">ファイルを選択</strong>",
-        "contact.privacyNote": "🔒 <strong>プライバシー保護：</strong>ご送信いただいた情報および添付資料は厳重に管理され、第三者へ開示・共有されることは一切ありません。",
+        "contact.fileDropText": "仕様書・ブリーフ・デザイン案をドラッグ＆ドロップ（PDF, DOCX, ZIP 最大15MB）または<strong class=\"file-browse-trigger\">ファイルを選択</strong>",
+        "contact.privacyNote": "<i class=\"ph-duotone ph-lock-simple\" aria-hidden=\"true\"></i> <strong>プライバシー保護：</strong>ご送信いただいた情報および添付資料は厳重に管理され、第三者へ開示・共有されることは一切ありません。",
         "contact.submitBtn": "送信する",
-        "contact.faqBadge": "✦ よくあるご質問",
+        "contact.faqBadge": "よくあるご質問",
         "contact.collabTitlePre": "お取引・開発の",
         "contact.collabTitleOrange": "進め方",
         "contact.q1": "最初のご相談はどのように行われますか？",
@@ -1328,6 +1587,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "project.sectionGallery": "3. 画面キャプチャ & アーキテクチャ図",
         "project.sectionResults": "4. 導入成果 & 運用効果",
         "project.specsTitle": "プロジェクト基本情報",
+        "project.tocTitle": "目次",
         "project.clientLabel": "クライアント / 発注元",
         "project.industryLabel": "業種・事業領域",
         "project.durationLabel": "開発期間",
@@ -1337,10 +1597,10 @@ document.addEventListener('DOMContentLoaded', () => {
         "project.notFoundSummary": "指定されたプロジェクトIDは存在しないか、移動した可能性があります。ポートフォリオ一覧より他の実績をご覧ください。",
         "project.notFoundBtn": "&larr; 実績カタログへ戻る",
         "article.authorRole": "ソフトウェア工学技術者 · ドゥアラ大学IUT",
-        "article.relatedTitle": "✦ 関連プロジェクト・ケーススタディ",
+        "article.relatedTitle": "関連プロジェクト・ケーススタディ",
         "article.demoBtn": "オンラインデモを試す ↗",
         "article.caseBtn": "詳細ケーススタディを読む &rarr;",
-        "article.whatsappDiscuss": "💬 WhatsAppで相談する",
+        "article.whatsappDiscuss": "<i class=\"ph-duotone ph-whatsapp-logo ph-anim-tilt\" aria-hidden=\"true\"></i> WhatsAppで相談する",
         "article.newsletterTitle": "最新の技術分析記事を受け取る",
         "article.newsletterSub": "ソフトウェア工学、ネットワークセキュリティ、システムアーキテクチャに関する最新の技術ノートをお届けします。",
         "article.newsletterPlaceholder": "メールアドレスを入力...",
@@ -1353,10 +1613,11 @@ document.addEventListener('DOMContentLoaded', () => {
         "footer.bio": "ソフトウェア開発者・グラフィックデザイナー。ドゥアラ大学IUT卒業、Googleデジタルマーケティング認定。LaboGraphie創設者として、アプリ開発、ITインフラ、ブランドデザインを手掛ける。",
         "footer.navTitle": "ナビゲーション",
         "footer.contactTitle": "連絡先",
-        "footer.location": "<span>📍 カメルーン、ヤウンデ</span>",
+        "footer.location": "<span><i class=\"ph-duotone ph-map-pin\" aria-hidden=\"true\"></i> カメルーン、ヤウンデ</span>",
         "footer.stayConnected": "最新情報を受け取る",
         "footer.placeholder": "メールアドレス...",
-        "footer.quickQuote": "クイック見積依頼",
+        "footer.quickQuote": "クイック連絡",
+        "footer.availability": "<span class=\"status-dot-live\" aria-hidden=\"true\"></span> 稼働可能 · ドゥアラ＆ヤウンデ",
         "footer.backToTop": "ページ上部へ戻る",
         "footer.copyright": "Copyright © 2026 NDE Jordan L. · LaboGraphie Dev. All Rights Reserved.",
         "footer.terms": "利用規約",
@@ -1396,22 +1657,22 @@ document.addEventListener('DOMContentLoaded', () => {
         "portfolio.cardArduinoDesc": "Arduinoマイコン開発、環境センサー連携、サーバー配線、ルーター/スイッチ設定、学生生体認証システムの検証実験。",
         "portfolio.btnCaseStudy": "事例詳細 &rarr;",
         "portfolio.btnFullGallery": "ギャラリーを見る &rarr;",
-        "portfolio.btnDemo": "デモ <span>↗</span>",
-        "portfolio.btnPreview": "プレビュー <span>🔍</span>",
+        "portfolio.btnDemo": "デモ <i class=\"ph ph-arrow-up-right ph-anim-arrow\" aria-hidden=\"true\"></i>",
+        "portfolio.btnPreview": "プレビュー",
         "contact.emailDirectLabel": "メールアドレス",
         "contact.locDirectLabel": "所在地・対応地域",
         "contact.locDirectSub": "対面対応および海外リモートワーク可能",
         "contact.availLabel": "稼働状況",
-        "contact.availVal": "● プロジェクト・技術顧問 即時対応可能",
+        "contact.availVal": "<span class=\"status-dot-live\" aria-hidden=\"true\"></span> プロジェクト・技術顧問 即時対応可能",
         "contact.zoneMain": "主要拠点",
         "contact.zoneHub": "経済拠点・IUT",
         "contact.zoneWorld": "グローバル対応",
         "contact.zoneNote": "インフラ監査や戦略会議のためのオンサイト訪問対応。長期プロジェクト向けツール完備のリモートワーク（Slack、GitHub、Zoom、Jira）。",
-        "blog.authorBy": "✍️ 執筆：NDE Jordan L.",
+        "blog.authorBy": "<i class=\"ph-duotone ph-pen-nib\" aria-hidden=\"true\"></i> 執筆：NDE Jordan L.",
         "blog.authorRole1": "ソフトウェア開発者・LaboGraphie創設者",
         "blog.authorRole2": "設計責任者・フルスタック開発者",
         "blog.authorRole3": "SIアーキテクト・システム統合者",
-        "blog.btnWhatsappDirect": "WhatsAppで直接相談 💬",
+        "blog.btnWhatsappDirect": "WhatsAppで直接相談 <i class=\"ph-duotone ph-whatsapp-logo ph-anim-tilt\" aria-hidden=\"true\"></i>",
         "project.galleryHint": "画像をクリックすると高解像度で拡大表示されます。",
         "project.methodologyLabel": "開発手法",
         "project.methodologyVal": "アジャイル・スクラム ／ MERISE・UMLモデリング",
@@ -1420,7 +1681,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "project.bottomContactBtn": "Jordanとプロジェクトを開始 &rarr;",
         "services.sch1Footer": "企業・組織向け予防保守および障害復旧支援",
         "services.sch2Footer": "実務チームへの実践的なAI導入伴走支援",
-        "contact.alertSuccess": "✓ ありがとうございます！メッセージが準備されました。確認のためWhatsAppまたはメールへ移動します。",
+        "contact.alertSuccess": "<i class=\"ph-duotone ph-check-circle\" aria-hidden=\"true\"></i> ありがとうございます！メッセージが準備されました。確認のためWhatsAppまたはメールへ移動します。",
         "portfolio.stat3Val": "ローカルファースト",
         "portfolio.stat4Val": "2019年より",
         "portfolio.btnTechStudy": "技術詳細 &rarr;",
@@ -1434,7 +1695,79 @@ document.addEventListener('DOMContentLoaded', () => {
         "aria.searchProjects": "プロジェクトを検索",
         "aria.newsletterEmail": "お見積り用のメールアドレス",
         "exp.iutCompany": "ドゥアラ大学技術研究所（IUT de Douala）",
-        "exp.siantouCompany": "私立シァントゥ大学（Université Privée Siantou）"
+        "exp.siantouCompany": "私立シァントゥ大学（Université Privée Siantou）",
+        "studio.coords": "北緯 3.848° · ヤウンデ / CMYK · RGB",
+        "studio.idx01": "01 / プロフィール",
+        "studio.idx02": "02 / サービス",
+        "studio.idx03": "03 / 経歴・学歴",
+        "studio.idx04": "04 / 制作実績",
+        "studio.idx04b": "04.B / ビジュアルスタジオ",
+        "studio.idx05": "05 / 推薦の声",
+        "studio.idx06": "06 / 技術記事",
+        "studio.subServices": "工学＆デザイン // 6つの専門領域",
+        "studio.subPortfolio": "実績一覧 // 開発 × グラフィック",
+        "studio.subBlog": "現場知見 // 技術レポート",
+        "studio.subContact": "ご相談・お見積 // 24時間以内返信",
+        "wall.t1Cat": "ブランド・物流",
+        "wall.t1Title": "Petit Colis · 採用チラシ",
+        "wall.t2Cat": "3Dパッケージ",
+        "wall.t2Title": "Candace · コスメボトル",
+        "wall.t3Cat": "商業ポスター",
+        "wall.t3Title": "Golden Pressing · 広告",
+        "wall.t4Cat": "教育・印刷物",
+        "wall.t4Title": "Fosa'a Academy · ブランド",
+        "wall.t5Cat": "情報システム設計",
+        "wall.t5Title": "Baobab Biobank (RSD)",
+        "wall.t6Cat": "イベント企画",
+        "wall.t6Title": "GMC · 学術カフェポスター",
+        "wall.t7Cat": "組込みシステム",
+        "wall.t7Title": "Arduino IoT · プロトタイプ",
+        "wall.t8Cat": "3Dサイネージ",
+        "wall.t8Title": "LaboGraphie · ロールアップ",
+        "wall.t9Cat": "ネットワーク構成",
+        "wall.t9Title": "L2/L3 トポロジ · VLAN",
+        "wall.t10Cat": "SaaS ERP",
+        "wall.t10Title": "AgroFlow · 管理画面",
+        "wall.t11Cat": "医療・LIMS",
+        "wall.t11Title": "Sister Schola · 病院ERP",
+        "wall.t12Cat": "臨床検査ポータル",
+        "wall.t12Title": "Acuvera · LIMSシステム",
+        "wall.t13Cat": "テック集団",
+        "wall.t13Title": "LaboGraphie · Web基盤",
+        "wall.t14Cat": "製品ビジュアル",
+        "wall.t14Title": "Candace ミルク · パッケージ",
+        "wall.t15Cat": "ロゴデザイン",
+        "wall.t15Title": "Golden Pressing · ロゴ",
+        "wall.t16Cat": "SNS・広告印刷",
+        "wall.t16Title": "AllôKev · キャンペーン",
+        "wall.t17Cat": "3D展示空間",
+        "wall.t17Title": "LaboGraphie · 展示ブース",
+        "wall.t18Cat": "チーム連携",
+        "wall.t18Title": "LaboGraphie Dev · 共同開発",
+        "bento.t1Cat": "ソフトウェア＆SaaS",
+        "bento.t1Title": "AgroFlow SaaS ERP",
+        "bento.t2Cat": "3Dパッケージ",
+        "bento.t2Title": "Candace Distribution",
+        "bento.t3Cat": "アートディレクション",
+        "bento.t3Title": "Petit Colis · 広報制作",
+        "bento.t4Cat": "医療情報システム",
+        "bento.t4Title": "Sister Schola ERP",
+        "bento.t5Cat": "3D展示デザイン",
+        "bento.t5Title": "LaboGraphie · 展示ブース",
+        "bento.t6Cat": "IoT・ハードウェア",
+        "bento.t6Title": "Arduino · 組込み開発",
+        "bento.t7Cat": "VI・印刷デザイン",
+        "bento.t7Title": "Fosa'a Academy",
+        "portfolio.galleryBadge": "アートディレクション＆3D表現",
+        "portfolio.infra1Badge": "クラスター設計",
+        "portfolio.infra1Title": "NGINXサーバー＆SQLレプリケーション",
+        "portfolio.infra1Desc": "負荷分散、PostgreSQL WAL同期および継続的監視",
+        "portfolio.infra2Badge": "サイバーセキュリティ",
+        "portfolio.infra2Title": "ACLファイアウォール＆WireGuard VPN",
+        "portfolio.infra2Desc": "DMZ分離、SSH踏み台サーバーおよびOWASP監査",
+        "portfolio.infra3Badge": "保守・IoT",
+        "portfolio.infra3Title": "ハードウェア診断＆テレメトリ",
+        "portfolio.infra3Desc": "S.M.A.R.T.診断、Arduino基板計測および予防保守"
     }
 };
 
@@ -1558,6 +1891,16 @@ document.addEventListener('DOMContentLoaded', () => {
         syncDualLensLanguage();
       } catch (err) {}
     }
+    if (typeof updatePortfolioResultCount === 'function') {
+      try {
+        updatePortfolioResultCount();
+      } catch (err) {}
+    }
+    if (typeof updateGalleryResultCount === 'function') {
+      try {
+        updateGalleryResultCount();
+      } catch (err) {}
+    }
   }
 
   const langBtns = document.querySelectorAll('.lang-btn');
@@ -1565,6 +1908,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       applyLanguage(btn.getAttribute('data-lang'));
+      requestAnimationFrame(syncNavIndicator);
     });
   });
 
@@ -1578,8 +1922,8 @@ document.addEventListener('DOMContentLoaded', () => {
       title_fr: "AgroFlow SaaS — Plateforme ERP & Gestion Agricole Intelligente",
       title_en: "AgroFlow SaaS — Integrated Agricultural ERP Platform",
       title_ja: "AgroFlow SaaS — 農業統合ERP・スマート管理プラットフォーム",
-      desc_fr: "ERP agricole de pointe digitalisant la gestion des parcelles, le suivi financier des récoltes, les stocks et la traçabilité en temps réel, conçu pour les exploitants avec mode hors-ligne résilient.",
-      desc_en: "Cutting-edge AgriTech ERP platform digitizing plot management, harvest financial accounting, inventory, and real-time traceability, built with resilient offline sync.",
+      desc_fr: "ERP agricole complet digitalisant la gestion des parcelles, le suivi financier des récoltes, les stocks et la traçabilité en temps réel, conçu pour les exploitants avec mode hors-ligne résilient.",
+      desc_en: "Full-featured AgriTech ERP platform digitizing plot management, harvest financial accounting, inventory, and real-time traceability, built with resilient offline sync.",
       desc_ja: "農業生産者・農協向けモジュール型ERP：圃場管理、収穫分析会計、在庫管理、オフライン同期対応。",
       live: "https://agroflowsaas.vercel.app",
       github: "https://github.com/Nadroj-ciol/AgroFlowErp-V1",
@@ -1675,7 +2019,7 @@ document.addEventListener('DOMContentLoaded', () => {
       type: "image",
       gallery: [
         { img: "rsc/img/projets/maintenance/tp arduino.webp", label: "Arduino IoT", title: "Prototypage Arduino · Systèmes Embarqués" },
-        { img: "rsc/img/projets/Reseau & Sécu/pexels-brett-sayles-4716292.webp", label: "Baies de Brassage", title: "Infrastructures Réseaux & Switchboards" }
+        { img: "rsc/img/illustrations/network-topology.svg", label: "Topologie L2/L3", title: "Topologie Réseau & Commutation VLAN" }
       ]
     }
   ];
@@ -1742,7 +2086,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mise à jour dynamique de la galerie miniature (gérée par la délégation globale .btn-zoom-img)
     if (activeGallery && p.gallery) {
       activeGallery.innerHTML = p.gallery.map(item => `
-        <div class="detail-thumb-item btn-zoom-img" data-img="${item.img}" title="${item.title}">
+        <div class="detail-thumb-item btn-zoom-img" tabindex="0" role="button" data-img="${item.img}" title="${item.title}">
           <img src="${item.img}" alt="${item.label}">
           <span class="detail-thumb-badge">${item.label}</span>
         </div>
@@ -1790,6 +2134,32 @@ document.addEventListener('DOMContentLoaded', () => {
     return getVisibleProjectCards().map(c => parseInt(c.getAttribute('data-index'), 10));
   }
 
+  function updatePortfolioResultCount() {
+    const countEl = document.getElementById('portfolioResultCount');
+    if (!countEl || !hubCards.length) return;
+    const count = Array.from(hubCards).filter(c => c.style.display !== 'none').length;
+    if (currentLang === 'ja') {
+      countEl.textContent = `${count}件のプロジェクトを表示`;
+    } else if (currentLang === 'en') {
+      countEl.textContent = `${count} ${count <= 1 ? 'project displayed' : 'projects displayed'}`;
+    } else {
+      countEl.textContent = `${count} ${count <= 1 ? 'projet affiché' : 'projets affichés'}`;
+    }
+  }
+
+  function updateGalleryResultCount() {
+    const countEl = document.getElementById('galleryResultCount');
+    if (!countEl || !galleryItems.length) return;
+    const count = Array.from(galleryItems).filter(c => c.style.display !== 'none').length;
+    if (currentLang === 'ja') {
+      countEl.textContent = `${count}件の作品を表示中`;
+    } else if (currentLang === 'en') {
+      countEl.textContent = `${count} ${count <= 1 ? 'visual displayed' : 'visuals displayed'}`;
+    } else {
+      countEl.textContent = `${count} ${count <= 1 ? 'visuel affiché' : 'visuels affichés'}`;
+    }
+  }
+
   function updatePortfolioEmptyStates() {
     const visibleCards = getVisibleProjectCards();
     const emptyStateCarousel = document.getElementById('portfolioEmptyState');
@@ -1802,6 +2172,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (emptyStateHub) {
       emptyStateHub.style.display = (hubCards.length > 0 && visibleHub.length === 0) ? 'block' : 'none';
     }
+    updatePortfolioResultCount();
   }
 
   // Boutons flèches de défilement horizontal du carrousel (navigation parmi les cartes visibles uniquement)
@@ -1897,9 +2268,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Filtrage dédié de la galerie d'infographie (33 créations sur portfolio.html)
+  // Filtrage dédié de la galerie d'infographie (30 créations sur portfolio.html) & switch Mur Design / Grille
   const galleryFilterPills = document.querySelectorAll('#galleryFilterRow .tag-pill[data-gfilter]');
   const galleryItems = document.querySelectorAll('.gallery-item-card');
+  const galleryRealGrid = document.getElementById('galleryRealGrid');
+  const galleryViewBtns = document.querySelectorAll('.gview-btn[data-gview]');
+
+  function setGalleryViewMode(mode) {
+    const viewMode = (mode === 'grid') ? 'grid' : 'wall';
+    if (galleryRealGrid) {
+      galleryRealGrid.classList.toggle('is-wall-mode', viewMode === 'wall');
+    }
+    galleryViewBtns.forEach(btn => {
+      const active = btn.getAttribute('data-gview') === viewMode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    try { sessionStorage.setItem('portfolio_gallery_view', viewMode); } catch (e) {}
+  }
+
+  if (galleryViewBtns.length && galleryRealGrid) {
+    let savedView = 'wall';
+    try { savedView = sessionStorage.getItem('portfolio_gallery_view') || 'wall'; } catch (e) {}
+    setGalleryViewMode(savedView);
+    galleryViewBtns.forEach(btn => {
+      btn.addEventListener('click', () => setGalleryViewMode(btn.getAttribute('data-gview')));
+    });
+  }
 
   galleryFilterPills.forEach(pill => {
     pill.addEventListener('click', () => {
@@ -1907,17 +2302,24 @@ document.addEventListener('DOMContentLoaded', () => {
       pill.classList.add('active');
 
       const gfilter = pill.getAttribute('data-gfilter');
+      if (galleryRealGrid) {
+        galleryRealGrid.classList.toggle('is-filtered', gfilter !== 'all');
+      }
       galleryItems.forEach((item) => {
         const gcat = item.getAttribute('data-gcat');
         if (gfilter === 'all' || gcat === gfilter) {
-          item.style.display = 'block';
+          item.style.display = '';
           item.classList.add('kinetic-visible');
         } else {
           item.style.display = 'none';
         }
       });
+      updateGalleryResultCount();
     });
   });
+
+  updatePortfolioResultCount();
+  updateGalleryResultCount();
 
   const btnToggleAllProjects = document.getElementById('btnToggleAllProjects');
   if (btnToggleAllProjects) {
@@ -2035,7 +2437,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnTestiNext = document.getElementById('btnTestiNext');
   const testiTrack = document.getElementById('testiTrack');
   const testiViewport = document.getElementById('testiViewport');
-  const testiAutoplayStatus = document.getElementById('testiAutoplayStatus');
+  const testiCounter = document.getElementById('testiCounter');
+  const testiProgressFill = document.getElementById('testiProgressFill');
 
   let currentTesti = 0;
   let testiInterval = null;
@@ -2072,6 +2475,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (i === idx) d.className = 'dot-bar active';
       else d.className = 'dot-circle';
     });
+    if (testiCounter) {
+      testiCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(testiCards.length).padStart(2, '0')}`;
+    }
+    if (testiProgressFill && testiCards.length) {
+      testiProgressFill.style.width = `${(((idx + 1) / testiCards.length) * 100).toFixed(2)}%`;
+    }
   }
 
   function startTestiAutoPlay() {
@@ -2079,7 +2488,6 @@ document.addEventListener('DOMContentLoaded', () => {
     testiInterval = setInterval(() => {
       showTestimonial(currentTesti + 1);
     }, TESTI_INTERVAL_MS);
-    if (testiAutoplayStatus) testiAutoplayStatus.classList.remove('paused');
   }
 
   function stopTestiAutoPlay() {
@@ -2087,7 +2495,6 @@ document.addEventListener('DOMContentLoaded', () => {
       clearInterval(testiInterval);
       testiInterval = null;
     }
-    if (testiAutoplayStatus) testiAutoplayStatus.classList.add('paused');
   }
 
   if (testiViewport) {
@@ -2125,31 +2532,124 @@ document.addEventListener('DOMContentLoaded', () => {
     testiTrack.addEventListener('mouseleave', startTestiAutoPlay);
   }
 
-  if (testiCards.length) startTestiAutoPlay();
+  if (testiCards.length) {
+    showTestimonial(0);
+    if (!reducedMotionMql.matches) startTestiAutoPlay();
+  }
 
 
   /* =========================================================================
-     5. VISIONNEUSE LIGHTBOX (ZOOM PLEIN ÉCRAN UNIVERSEL DÉLÉGUÉ)
+     5. VISIONNEUSE LIGHTBOX NAVIGABLE AU CLAVIER & PRÉCHARGEMENT
      ========================================================================= */
   const lightbox = document.getElementById('imageLightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxClose = document.getElementById('lightboxClose');
   const lightboxOverlay = document.getElementById('lightboxOverlay');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCounter = document.getElementById('lightboxCounter');
 
-  function openLightbox(src) {
+  let lightboxItems = [];
+  let lightboxIndex = 0;
+  let studioLenis = null;
+  let lastFocusedTrigger = null;
+
+  function extractZoomCaption(el) {
+    if (!el) return '';
+    const heading = el.querySelector('.gallery-card-meta h4, .case-thumb-caption, .showcase-overlay span, .detail-thumb-badge, .wall-tile-title, .bento-tile-overlay h3');
+    if (heading && heading.textContent.trim()) return heading.textContent.trim();
+    const titleAttr = el.getAttribute('title');
+    if (titleAttr && !titleAttr.toLowerCase().includes('cliqu')) return titleAttr.trim();
+    const imgEl = el.querySelector('img');
+    return (imgEl && imgEl.getAttribute('alt')) ? imgEl.getAttribute('alt').trim() : '';
+  }
+
+  function preloadLightboxNeighbors(idx) {
+    if (!lightboxItems.length || lightboxItems.length < 2 || typeof Image === 'undefined') return;
+    const len = lightboxItems.length;
+    [lightboxItems[(idx + 1) % len], lightboxItems[(idx - 1 + len) % len]].forEach(item => {
+      if (item && item.src) {
+        const pre = new Image();
+        pre.src = item.src;
+      }
+    });
+  }
+
+  function showLightboxAt(idx) {
+    if (!lightboxImg || !lightboxItems.length) return;
+    const len = lightboxItems.length;
+    lightboxIndex = ((idx % len) + len) % len;
+    const current = lightboxItems[lightboxIndex];
+
+    lightboxImg.src = current.src;
+    if (current.caption) lightboxImg.alt = current.caption;
+    if (lightboxCaption) lightboxCaption.textContent = current.caption || '';
+    if (lightboxCounter) lightboxCounter.textContent = len > 1 ? `${lightboxIndex + 1} / ${len}` : '';
+
+    const hideNav = len <= 1;
+    if (lightboxPrev) lightboxPrev.hidden = hideNav;
+    if (lightboxNext) lightboxNext.hidden = hideNav;
+    preloadLightboxNeighbors(lightboxIndex);
+  }
+
+  function collectLightboxGroup(trigger) {
+    const scope = trigger.closest(
+      '.gallery-real-grid, .visual-wall-stage, .bento-wall-grid, .showcase-track:not([aria-hidden="true"]), .case-study-gallery-grid, .detail-gallery-preview, .portfolio-grid-view, .portfolio-carousel-track'
+    );
+    const candidates = scope
+      ? Array.from(scope.querySelectorAll('.btn-zoom-img[data-img]')).filter(el => el.style.display !== 'none' && !el.closest('[aria-hidden="true"]'))
+      : [trigger];
+
+    const list = [];
+    const seen = new Set();
+    let initialIdx = 0;
+
+    candidates.forEach(el => {
+      const src = el.getAttribute('data-img');
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      if (el === trigger || src === trigger.getAttribute('data-img')) {
+        initialIdx = list.length;
+      }
+      list.push({ src, caption: extractZoomCaption(el) });
+    });
+
+    return list.length ? { list, initialIdx } : { list: [{ src: trigger.getAttribute('data-img'), caption: extractZoomCaption(trigger) }], initialIdx: 0 };
+  }
+
+  function openLightbox(src, triggerEl = null) {
     if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = src;
+    lastFocusedTrigger = triggerEl || document.activeElement;
+    if (triggerEl) {
+      const group = collectLightboxGroup(triggerEl);
+      lightboxItems = group.list;
+      showLightboxAt(group.initialIdx);
+    } else {
+      lightboxItems = [{ src, caption: '' }];
+      showLightboxAt(0);
+    }
+
     lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (studioLenis && typeof studioLenis.stop === 'function') studioLenis.stop();
+    if (lightboxClose) setTimeout(() => lightboxClose.focus({ preventScroll: true }), 40);
   }
 
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (studioLenis && typeof studioLenis.start === 'function') studioLenis.start();
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus({ preventScroll: true });
+      lastFocusedTrigger = null;
+    }
   }
 
-  // Délégation d'événement universelle pour tout élément avec la classe .btn-zoom-img
+  // Délégation d'événement universelle (clic + clavier Enter/Space) pour .btn-zoom-img
   document.addEventListener('click', (e) => {
     const zoomTarget = e.target.closest('.btn-zoom-img');
     if (zoomTarget) {
@@ -2158,17 +2658,41 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       e.stopPropagation();
       const imgPath = zoomTarget.getAttribute('data-img');
-      if (imgPath) openLightbox(imgPath);
+      if (imgPath) openLightbox(imgPath, zoomTarget);
     }
   });
 
-  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-  if (lightboxOverlay) lightboxOverlay.addEventListener('click', closeLightbox);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
-      closeLightbox();
+    if (lightbox && lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLightbox();
+      } else if (e.key === 'ArrowRight' && lightboxItems.length > 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        showLightboxAt(lightboxIndex + 1);
+      } else if (e.key === 'ArrowLeft' && lightboxItems.length > 1) {
+        e.preventDefault();
+        e.stopPropagation();
+        showLightboxAt(lightboxIndex - 1);
+      }
+      return;
+    }
+
+    if (e.key === 'Enter' || e.key === ' ') {
+      const zoomTarget = document.activeElement && document.activeElement.closest('.btn-zoom-img');
+      if (zoomTarget && zoomTarget.tagName !== 'BUTTON' && zoomTarget.tagName !== 'A') {
+        e.preventDefault();
+        const imgPath = zoomTarget.getAttribute('data-img');
+        if (imgPath) openLightbox(imgPath, zoomTarget);
+      }
     }
   });
+
+  if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); showLightboxAt(lightboxIndex - 1); });
+  if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); showLightboxAt(lightboxIndex + 1); });
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxOverlay) lightboxOverlay.addEventListener('click', closeLightbox);
 
 
   /* =========================================================================
@@ -2544,7 +3068,7 @@ document.addEventListener('DOMContentLoaded', () => {
       gallery: [
         { img: "rsc/img/projets/maintenance/tp arduino.webp", caption: "Prototypage Microcontrôleur Arduino" },
         { img: "rsc/img/projets/card_edii.webp", caption: "Topologie Réseau & Sécurité" },
-        { img: "rsc/img/projets/maintenance/pexels-field-engineer-147254-442154.webp", caption: "Maintenance Baie Serveur" }
+        { img: "rsc/img/illustrations/hardware-maintenance.svg", caption: "Diagnostic Matériel & Télémétrie" }
       ]
     }
   };
@@ -2572,21 +3096,21 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mainEl) {
         document.title = "Projet non répertorié — NDE Jordan L.";
         mainEl.innerHTML = `
-          <section class="project-detail-hero" style="min-height: 60vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4rem 1.5rem;">
-            <div class="container" style="max-width: 680px; margin: 0 auto;">
-              <div style="background: var(--figma-dark-card, #1B1B1B); border: 1px solid #333; border-radius: 24px; padding: 3.5rem 2rem; color: #FFF; box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
-                <div style="font-size: 3.5rem; margin-bottom: 1.25rem;">🔍</div>
-                <div class="project-meta-pills" style="justify-content: center; margin-bottom: 1.25rem;">
-                  <span class="meta-pill highlight" style="color: var(--figma-orange, #FD6F00); border-color: rgba(253, 111, 0, 0.4);">${(lang === 'ja') ? '該当なし' : (lang === 'en') ? 'Route Not Found' : 'Routage Introuvable'}</span>
+          <section class="project-detail-hero empty-case-section">
+            <div class="container empty-case-container">
+              <div class="empty-case-card">
+                <div class="empty-case-icon" aria-hidden="true"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i></div>
+                <div class="project-meta-pills empty-case-pills">
+                  <span class="meta-pill highlight">${(lang === 'ja') ? '該当なし' : (lang === 'en') ? 'Route Not Found' : 'Routage Introuvable'}</span>
                 </div>
-                <h1 class="project-detail-title" style="font-size: 2.25rem; font-weight: 700; margin-bottom: 1rem; color: #FFF;">
+                <h1 class="project-detail-title">
                   Projet non répertorié
                 </h1>
-                <p class="project-detail-summary" style="font-size: 1.05rem; color: #A0A0A0; line-height: 1.6; margin-bottom: 2.25rem;">
+                <p class="project-detail-summary empty-case-summary">
                   ${(lang === 'ja') ? '指定されたプロジェクトは存在しないか移動された可能性があります。作品一覧をご覧ください。' : (lang === 'en') ? 'The requested project could not be found or has moved. Please browse our portfolio catalog.' : "L'identifiant de projet demandé n'existe pas ou a été déplacé. Veuillez consulter notre catalogue complet pour découvrir toutes les réalisations disponibles."}
                 </p>
-                <div class="project-detail-links" style="justify-content: center;">
-                  <a href="portfolio.html" class="btn-primary-orange" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; padding: 0.9rem 2rem; font-weight: 600;">
+                <div class="project-detail-links empty-case-links">
+                  <a href="portfolio.html" class="btn-primary-orange">
                     &larr; ${(lang === 'ja') ? 'プロジェクト一覧に戻る' : (lang === 'en') ? 'Back to Portfolio Catalog' : 'Retourner au catalogue des projets'}
                   </a>
                 </div>
@@ -2633,12 +3157,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (d.liveUrl.startsWith('http')) {
           caseLiveBtn.href = d.liveUrl;
           caseLiveBtn.style.display = 'inline-flex';
-          caseLiveBtn.innerHTML = (lang === 'ja') ? 'オンラインデモを試す ↗' : (lang === 'en') ? 'Test Live Demo ↗' : 'Tester la Démo en Ligne ↗';
+          caseLiveBtn.innerHTML = ((lang === 'ja') ? 'オンラインデモを試す' : (lang === 'en') ? 'Test Live Demo' : 'Tester la Démo en Ligne') + ' <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>';
         } else {
           caseLiveBtn.href = '#';
           caseLiveBtn.className = 'btn-primary-orange btn-zoom-img';
           caseLiveBtn.setAttribute('data-img', d.mainBanner);
-          caseLiveBtn.innerHTML = (lang === 'ja') ? '全画面プレビュー 🔍' : (lang === 'en') ? 'Full Screen Preview 🔍' : 'Aperçu Plein Écran 🔍';
+          caseLiveBtn.innerHTML = ((lang === 'ja') ? '全画面プレビュー' : (lang === 'en') ? 'Full Screen Preview' : 'Aperçu Plein Écran') + ' <i class="ph-duotone ph-magnifying-glass ph-anim-tilt" aria-hidden="true"></i>';
         }
       }
 
@@ -2684,7 +3208,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const caseGalleryGrid = document.getElementById('caseGalleryGrid');
       if (caseGalleryGrid) {
         caseGalleryGrid.innerHTML = d.gallery.map(item => `
-          <div class="case-study-thumb btn-zoom-img" data-img="${item.img}">
+          <div class="case-study-thumb btn-zoom-img" tabindex="0" role="button" data-img="${item.img}">
             <img src="${item.img}" alt="${item.caption}">
             <div class="case-thumb-caption">${item.caption}</div>
           </div>
@@ -2695,9 +3219,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const articlesData = {
     "architecture-modulaire": {
-      category: "✦ Génie Logiciel & Architecture",
-      category_en: "✦ Software Engineering & Architecture",
-      category_ja: "✦ ソフトウェア工学＆アーキテクチャ",
+      category: "Génie Logiciel & Architecture",
+      category_en: "Software Engineering & Architecture",
+      category_ja: "ソフトウェア工学＆アーキテクチャ",
       title: "Concevoir une architecture logicielle modulaire et résiliente en milieu à connectivité intermittente",
       title_en: "Designing modular and resilient software architectures in intermittent connectivity environments",
       title_ja: "断続的接続環境におけるモジュール型高耐障害性ソフトウェアアーキテクチャの設計",
@@ -2724,9 +3248,9 @@ document.addEventListener('DOMContentLoaded', () => {
       relatedCase: "projet-detail.html?id=agroflow"
     },
     "agroflow-erp": {
-      category: "✦ AgriTech & SaaS ERP",
-      category_en: "✦ AgriTech & SaaS ERP",
-      category_ja: "✦ アグリテック＆SaaS ERP",
+      category: "AgriTech & SaaS ERP",
+      category_en: "AgriTech & SaaS ERP",
+      category_ja: "アグリテック＆SaaS ERP",
       title: "AgroFlow : De la modélisation UML/SQL à un ERP SaaS agricole haute disponibilité",
       title_en: "AgroFlow: From UML/SQL data modeling to a high-availability agricultural SaaS ERP",
       title_ja: "AgroFlow：UML/SQLモデリングから高可用性農業SaaS ERPの実現まで",
@@ -2753,9 +3277,9 @@ document.addEventListener('DOMContentLoaded', () => {
       relatedCase: "projet-detail.html?id=agroflow"
     },
     "sister-schola": {
-      category: "✦ Clinique & Santé LIMS",
-      category_en: "✦ Clinical & Healthcare LIMS",
-      category_ja: "✦ 臨床医療＆LIMS",
+      category: "Clinique & Santé LIMS",
+      category_en: "Clinical & Healthcare LIMS",
+      category_ja: "臨床医療＆LIMS",
       title: "Sister Schola & Traçabilité LIMS : Garantir le secret médical et la cohérence des flux hospitaliers",
       title_en: "Sister Schola & LIMS Traceability: Guaranteeing medical confidentiality and clinical workflow integrity",
       title_ja: "Sister ScholaとLIMSトレーサビリティ：守秘義務と臨床データ整合性の両立",
@@ -2797,18 +3321,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const articleContainer = document.querySelector('.article-container');
       if (articleContainer) {
         articleContainer.innerHTML = `
-          <div style="text-align: center; padding: 5rem 1rem;">
-            <div style="display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 50%; background: rgba(253, 111, 0, 0.1); color: var(--figma-orange); font-size: 2.5rem; margin-bottom: 1.5rem;">
-              📑
+          <div class="empty-article-wrap">
+            <div class="empty-article-badge" aria-hidden="true">
+              <i class="ph-duotone ph-article" aria-hidden="true"></i>
             </div>
-            <h1 style="font-size: 2.25rem; font-weight: 800; color: #111; margin-bottom: 1rem;">
+            <h1 class="article-main-title">
               Publication non répertoriée
             </h1>
-            <p style="font-size: 1.05rem; color: #666; max-width: 600px; margin: 0 auto 2.5rem auto; line-height: 1.6;">
+            <p class="empty-article-desc">
               ${(lang === 'ja') ? 'リクエストされた記事は存在しないか移動された可能性があります。ブログ一覧より最新の技術記事をご覧ください。' : (lang === 'en') ? 'The requested publication could not be found or has moved. Please browse our blog space for articles and field notes.' : "L'article technique demandé n'existe pas ou a été déplacé. Veuillez consulter notre espace blog pour découvrir l'ensemble de nos publications et retours d'expérience."}
             </p>
             <div>
-              <a href="blog.html" class="btn-primary-orange" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; padding: 0.9rem 2rem; font-weight: 600; border-radius: 999px;">
+              <a href="blog.html" class="btn-primary-orange">
                 &larr; ${(lang === 'ja') ? '記事一覧に戻る' : (lang === 'en') ? 'Back to Blog' : 'Retourner aux publications'}
               </a>
             </div>
@@ -2917,7 +3441,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!fileDropText || !file) return;
     const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
     fileDropText.textContent = '';
-    fileDropText.appendChild(document.createTextNode('📄 '));
+    const iconEl = document.createElement('i');
+    iconEl.className = 'ph-duotone ph-file-text file-drop-selected-icon';
+    iconEl.setAttribute('aria-hidden', 'true');
+    fileDropText.appendChild(iconEl);
     const strongEl = document.createElement('strong');
     strongEl.textContent = file.name;
     fileDropText.appendChild(strongEl);
@@ -2930,14 +3457,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (contactFileInput.files && contactFileInput.files[0]) {
         const file = contactFileInput.files[0];
         updateFileDropDisplay(file);
-        fileDropZone.style.borderColor = 'var(--figma-orange)';
+        fileDropZone.style.borderColor = 'var(--color-primary)';
         fileDropZone.style.background = 'rgba(253, 111, 0, 0.05)';
       }
     });
     ['dragenter', 'dragover'].forEach(evt => {
       fileDropZone.addEventListener(evt, (e) => {
         e.preventDefault();
-        fileDropZone.style.borderColor = 'var(--figma-orange)';
+        fileDropZone.style.borderColor = 'var(--color-primary)';
         fileDropZone.style.background = 'rgba(253, 111, 0, 0.08)';
       });
     });
@@ -2950,14 +3477,14 @@ document.addEventListener('DOMContentLoaded', () => {
           contactFileInput.files = e.dataTransfer.files;
           const file = e.dataTransfer.files[0];
           updateFileDropDisplay(file);
-          fileDropZone.style.borderColor = 'var(--figma-orange)';
+          fileDropZone.style.borderColor = 'var(--color-primary)';
           fileDropZone.style.background = 'rgba(253, 111, 0, 0.05)';
         }
       });
     });
   }
 
-  // Direct Manipulation & Fluid Physics (Apple Design — Emil Kowalski)
+  // Manipulation directe & inertie horizontale du carrousel
   if (portfolioTrack) {
     let isDown = false;
     let hasDragged = false;
@@ -3093,9 +3620,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (lensChip) {
       lensChip.textContent = lens === 'code'
-        ? '</> REACT · SQL 3NF · OFFLINE'
+        ? 'SYS // REACT · SQL 3NF · OFFLINE'
         : lens === 'design'
-          ? '◈ 3D PACKAGING · BRANDING'
+          ? 'ATELIER // 3D PACKAGING · BRANDING'
           : '';
     }
 
@@ -3182,12 +3709,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const infraBtn = document.querySelector('#galleryFilterRow .tag-pill[data-gfilter="infra"]');
           if (infraBtn) infraBtn.click();
         } else if (targetLens === 'design') {
+          if (galleryRealGrid) galleryRealGrid.classList.add('is-filtered');
           galleryFilterPills.forEach(p => p.classList.toggle('active', p.getAttribute('data-gfilter') === 'all'));
           galleryItems.forEach(item => {
             const isDesignWork = item.getAttribute('data-gcat') !== 'infra';
-            item.style.display = isDesignWork ? 'block' : 'none';
+            item.style.display = isDesignWork ? '' : 'none';
             if (isDesignWork) item.classList.add('kinetic-visible');
           });
+          updateGalleryResultCount();
         } else {
           const allGalleryBtn = document.querySelector('#galleryFilterRow .tag-pill[data-gfilter="all"]');
           if (allGalleryBtn) allGalleryBtn.click();
@@ -3213,18 +3742,38 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================================================
-     13. MICRO-ANIMATIONS DIGITAL COLLEGE (KINETIC REVEAL, SPOTLIGHT & TILT)
+     13. MOTION STUDIO (LENIS + GSAP SCROLLTRIGGER), SOMMAIRE & FORMULAIRES
      ========================================================================= */
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = reducedMotionMql.matches;
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    const kineticTargets = document.querySelectorAll(
-      '.portfolio-hub-card, .service-card, .service-catalog-card, .why-card, .why-metric, .timeline-row, .timeline-item, .blog-card, .discuss-card'
-    );
+    const kineticTargets = Array.from(document.querySelectorAll(
+      '[data-reveal], .portfolio-hub-card, .service-card, .service-catalog-card, .why-card, .why-metric, .timeline-row, .timeline-item, .blog-card, .discuss-card'
+    ));
+    let remainingToReveal = 0;
+
+    function sweepVisibleReveals() {
+      const vh = window.innerHeight || 900;
+      document.querySelectorAll('.kinetic-reveal:not(.kinetic-visible)').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top <= vh + 90) {
+          el.classList.add('kinetic-visible');
+          remainingToReveal = Math.max(0, remainingToReveal - 1);
+          revealObserver.unobserve(el);
+        }
+      });
+    }
+
     const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('kinetic-visible');
+          if (!entry.target.classList.contains('kinetic-visible')) {
+            entry.target.classList.add('kinetic-visible');
+            remainingToReveal = Math.max(0, remainingToReveal - 1);
+          }
           obs.unobserve(entry.target);
+          if (remainingToReveal === 0) {
+            obs.disconnect();
+          }
         }
       });
     }, { threshold: 0.01, rootMargin: '80px 0px 80px 0px' });
@@ -3232,58 +3781,195 @@ document.addEventListener('DOMContentLoaded', () => {
     const viewportH = window.innerHeight || 900;
     kineticTargets.forEach((el, idx) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top > viewportH) {
+      if (rect.top > viewportH + 40) {
         el.classList.add('kinetic-reveal');
-        el.style.setProperty('--reveal-delay', `${(idx % 3) * 75}ms`);
+        el.style.setProperty('--reveal-delay', `${(idx % 3) * 65}ms`);
+        remainingToReveal++;
         revealObserver.observe(el);
       }
     });
 
-    // Garde-fou : aucun élément ne reste bloqué invisible après chargement ou changement de mise en page
-    setTimeout(() => {
-      const vh = window.innerHeight || 900;
-      document.querySelectorAll('.kinetic-reveal:not(.kinetic-visible)').forEach(el => {
-        const r = el.getBoundingClientRect();
-        if (r.top <= vh + 120) {
-          el.classList.add('kinetic-visible');
-        }
-      });
-    }, 1500);
+    // Balayage continu au scroll : garantit 0 élément bloqué invisible même en scroll rapide
+    window.addEventListener('scroll', sweepVisibleReveals, { passive: true });
+    setTimeout(sweepVisibleReveals, 600);
+    setTimeout(sweepVisibleReveals, 1600);
   }
 
-  // Spotlight spéculaire + Micro-Tilt 3D (±2.5deg) + Boutons magnétiques (Desktop)
-  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('.service-card, .portfolio-hub-card, .service-catalog-card, .blog-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const relX = e.clientX - rect.left;
-        const relY = e.clientY - rect.top;
-        card.style.setProperty('--mx', `${relX.toFixed(1)}px`);
-        card.style.setProperty('--my', `${relY.toFixed(1)}px`);
+  // Sommaire Sticky synchronisé au scroll (projet-detail.html)
+  const caseTocLinks = document.querySelectorAll('.case-toc-link[href^="#"]');
+  if (caseTocLinks.length && 'IntersectionObserver' in window) {
+    const tocSections = Array.from(caseTocLinks)
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
 
-        const rotateY = ((relX / rect.width) - 0.5) * 4.5;
-        const rotateX = -((relY / rect.height) - 0.5) * 4.5;
-        card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
-      });
+    if (tocSections.length) {
+      const tocObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            caseTocLinks.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === id));
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
 
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
+      tocSections.forEach(sec => tocObserver.observe(sec));
+    }
+  }
 
-    document.querySelectorAll('.magnetic, .cta-pill-active, .service-arrow-btn').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
-        btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
+  // Form Discuss Pill (index.html -> redirection avec email vers contact.html)
+  const discussPillForm = document.getElementById('discussPillForm');
+  if (discussPillForm) {
+    discussPillForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('discussEmailInput');
+      const email = input ? input.value.trim() : '';
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (input) input.focus();
+        return;
+      }
+      window.location.href = `contact.html?email=${encodeURIComponent(email)}&subject=projet#contactForm`;
     });
   }
+
+  // Formulaire Veille / Contact éditorial (article-detail.html — sans alert() natif)
+  const articleNewsletterForm = document.getElementById('articleNewsletterForm');
+  if (articleNewsletterForm) {
+    articleNewsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('articleNewsletterEmail');
+      const feedback = document.getElementById('articleNewsletterFeedback');
+      const email = input ? input.value.trim() : '';
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!feedback) return;
+
+      feedback.textContent = '';
+      feedback.classList.remove('is-error', 'is-visible');
+
+      if (!valid) {
+        feedback.classList.add('is-error', 'is-visible');
+        feedback.textContent = currentLang === 'ja'
+          ? '有効なメールアドレスを入力してください。'
+          : currentLang === 'en'
+            ? 'Please enter a valid email address.'
+            : 'Veuillez saisir une adresse email valide.';
+        if (input) input.focus();
+        return;
+      }
+
+      const msg = document.createElement('p');
+      msg.textContent = currentLang === 'ja'
+        ? `${email} を登録リクエストとして受け付けました。直接のご相談はこちら：`
+        : currentLang === 'en'
+          ? `Request noted for ${email}. Continue directly to schedule a technical exchange:`
+          : `Demande enregistrée pour ${email}. Pour un échange direct ou une alerte sur un sujet ciblé :`;
+      const link = document.createElement('a');
+      link.href = `contact.html?email=${encodeURIComponent(email)}&subject=consulting#contactForm`;
+      link.className = 'newsletter-feedback-link';
+      link.textContent = currentLang === 'ja'
+        ? '技術相談フォームへ進む'
+        : currentLang === 'en'
+          ? 'Open the technical contact form'
+          : 'Ouvrir le formulaire de contact technique';
+
+      feedback.appendChild(msg);
+      feedback.appendChild(link);
+      feedback.classList.add('is-visible');
+      articleNewsletterForm.reset();
+    });
+  }
+
+  // Architecture Motion Studio (Lenis + GSAP ScrollTrigger avec fallback natif)
+  function initStudioMotion() {
+    if (prefersReducedMotion) return;
+
+    const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+    const hasLenis = typeof Lenis !== 'undefined' && finePointerMql.matches;
+
+    if (hasLenis) {
+      studioLenis = new Lenis({
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+    }
+
+    if (hasGsap) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      if (studioLenis) {
+        studioLenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+          studioLenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      const heroTargets = document.querySelectorAll('.studio-spec-tag, .hello-bubble-wrap, .hero-headline, .hero-tagline, .dual-lens-bar, .hero-cta-pill');
+      if (heroTargets.length) {
+        gsap.from(heroTargets, {
+          y: 14,
+          duration: 0.55,
+          stagger: 0.05,
+          ease: 'power3.out',
+          clearProps: 'transform'
+        });
+      }
+
+      document.querySelectorAll('.reg-mark').forEach((mark) => {
+        gsap.to(mark, {
+          y: -18,
+          rotation: 18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: mark.closest('section') || mark,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.7
+          }
+        });
+      });
+
+      const lineFill = document.querySelector('.timeline-line-fill');
+      const timelineWrap = document.querySelector('.experience-timeline');
+      if (lineFill && timelineWrap) {
+        gsap.to(lineFill, {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: timelineWrap,
+            start: 'top 72%',
+            end: 'bottom 78%',
+            scrub: true
+          }
+        });
+      }
+
+      // Les révélations [data-reveal] sont gérées par le système unifié IntersectionObserver + sweepVisibleReveals
+      // pour éviter tout conflit de double masquage avec ScrollTrigger.batch.
+    } else if (studioLenis) {
+      function raf(time) {
+        studioLenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    if (studioLenis) {
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            studioLenis.scrollTo(target, { offset: -90 });
+          }
+        });
+      });
+    }
+  }
+
+  initStudioMotion();
 
   /* =========================================================================
      14. SYNCHRONISATION UNIVERSELLE DU FOOTER (7 PAGES)
@@ -3318,7 +4004,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-back-to-top]').forEach(btn => {
     btn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      if (studioLenis && typeof studioLenis.scrollTo === 'function') studioLenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
   });
 

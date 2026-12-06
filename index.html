@@ -21,53 +21,80 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="NDE Jordan L. | Développeur Full-Stack &amp; Technologue en Génie Logiciel">
   <meta property="og:description" content="Portfolio de NDE Jordan Loïc — Développeur logiciel &amp; Infographe, diplômé de l'IUT de Douala et certifié en marketing digital (Google). Fondateur de LaboGraphie.">
-  <meta property="og:image" content="rsc/img/jordan_portrait_pro.webp">
+  <meta property="og:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NDE Jordan L. | Développeur Full-Stack &amp; Technologue en Génie Logiciel">
   <meta name="twitter:description" content="Portfolio de NDE Jordan L. — Technologue en Génie Logiciel, Développeur Full-Stack, Réseaux &amp; Infographie.">
-  <meta name="twitter:image" content="rsc/img/jordan_portrait_pro.webp">
+  <meta name="twitter:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
-  <!-- URL canonique de production -->
+  <!-- URL canonique & alternatives multilingues -->
   <link rel="canonical" href="https://nadroj-ciol.github.io/Portfolio-website-perso/">
-  
-  <!-- Polices Google : Poppins, Inter & JetBrains Mono (Dual-Lens Tech/Éditorial) -->
+  <link rel="alternate" hreflang="fr" href="https://nadroj-ciol.github.io/Portfolio-website-perso/">
+  <link rel="alternate" hreflang="en" href="https://nadroj-ciol.github.io/Portfolio-website-perso/?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://nadroj-ciol.github.io/Portfolio-website-perso/?lang=ja">
+  <link rel="alternate" hreflang="x-default" href="https://nadroj-ciol.github.io/Portfolio-website-perso/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
 
-  <!-- Données Structurées JSON-LD (SEO Personnel) -->
+  <!-- Données Structurées JSON-LD (SEO Personnel + ProfilePage + WebSite) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "NDE Jordan Loïc",
-    "alternateName": "NDE Jordan L.",
-    "url": "https://nadroj-ciol.github.io/Portfolio-website-perso/",
-    "image": "https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp",
-    "jobTitle": "Développeur Full-Stack & Infographe",
-    "description": "Technologue en Génie Logiciel diplômé de l'IUT de Douala, développeur Full-Stack (ERP, SaaS offline-first) et infographe spécialisé en packaging 3D et identité visuelle. Fondateur de LaboGraphie.",
-    "alumniOf": [
+    "@graph": [
       {
-        "@type": "CollegeOrUniversity",
-        "name": "Institut Universitaire de Technologie (IUT) de Douala"
+        "@type": "WebSite",
+        "@id": "https://nadroj-ciol.github.io/Portfolio-website-perso/#website",
+        "url": "https://nadroj-ciol.github.io/Portfolio-website-perso/",
+        "name": "NDE Jordan L. Portfolio",
+        "inLanguage": ["fr", "en", "ja"]
       },
       {
-        "@type": "CollegeOrUniversity",
-        "name": "Université Privée Siantou"
+        "@type": "ProfilePage",
+        "@id": "https://nadroj-ciol.github.io/Portfolio-website-perso/#profilepage",
+        "url": "https://nadroj-ciol.github.io/Portfolio-website-perso/",
+        "name": "NDE Jordan L. | Développeur Full-Stack & Infographe",
+        "mainEntity": {
+          "@id": "https://nadroj-ciol.github.io/Portfolio-website-perso/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://nadroj-ciol.github.io/Portfolio-website-perso/#person",
+        "name": "NDE Jordan Loïc",
+        "alternateName": "NDE Jordan L.",
+        "url": "https://nadroj-ciol.github.io/Portfolio-website-perso/",
+        "image": "https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp",
+        "jobTitle": "Développeur Full-Stack & Infographe",
+        "description": "Technologue en Génie Logiciel diplômé de l'IUT de Douala, développeur Full-Stack (ERP, SaaS offline-first) et infographe spécialisé en packaging 3D et identité visuelle. Fondateur de LaboGraphie.",
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Institut Universitaire de Technologie (IUT) de Douala"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Université Privée Siantou"
+          }
+        ],
+        "knowsLanguage": ["fr", "en", "ja"],
+        "sameAs": [
+          "https://github.com/Nadroj-ciol",
+          "https://www.linkedin.com/in/jordan-lo%C3%AFc-nde-63b041427/"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Yaoundé",
+          "addressCountry": "CM"
+        }
       }
-    ],
-    "knowsLanguage": ["fr", "en", "ja"],
-    "sameAs": [
-      "https://github.com/Nadroj-ciol",
-      "https://www.linkedin.com/in/jordan-lo%C3%AFc-nde-63b041427/"
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Yaoundé",
-      "addressCountry": "CM"
-    }
+    ]
   }
   </script>
   
@@ -78,15 +105,26 @@
   <a href="#main-content" class="skip-link" data-i18n="aria.skipToContent">Passer au contenu principal</a>
 
   <!-- =========================================================================
-       1. TOP FLOATING PILL NAVBAR (Figma JCREA 1:1 + Logo NJ & Navigation Dynamique)
+       1. NAVIGATION FLOTTANTE PRINCIPALE (MONOGRAMME NJ & SÉLECTEUR FR/EN/JA)
        ========================================================================= -->
   <header class="header-wrapper">
     <div class="nav-pill-container">
+      <!-- Marque mobile visible en permanence -->
+      <a href="#hero" class="mobile-brand-pill" aria-label="Accueil NDE Jordan L.">
+        <span class="logo-mark-nj"><span class="logo-initials">NJ</span></span>
+        <span class="logo-text">
+          <span class="logo-nde">NDE</span>
+          <span class="logo-jordan">Jordan L</span><span class="logo-dot">.</span>
+        </span>
+      </a>
+
       <nav class="nav-pill" id="navbar">
+        <span class="nav-active-indicator" id="navActiveIndicator" aria-hidden="true"></span>
         <a href="#hero" class="nav-item active" data-section="hero" data-i18n="nav.home">Accueil</a>
+        <a href="#about" class="nav-item" data-section="about" data-i18n="nav.about">À propos</a>
         <a href="#services" class="nav-item" data-section="services" data-i18n="nav.services">Services</a>
         
-        <!-- Logo central JCREA Style avec monogramme NJ et nom bicolore NDE Jordan L. -->
+        <!-- Monogramme NJ & signature NDE Jordan L. -->
         <a href="#hero" class="nav-logo" aria-label="Accueil NDE Jordan L.">
           <div class="logo-mark-nj">
             <span class="logo-initials">NJ</span>
@@ -120,23 +158,16 @@
 
   <main id="main-content">
     <!-- =========================================================================
-         2. HERO SECTION (Reproduction exacte Image 1 Figma)
+         2. SECTION HERO — DUAL-LENS & PRÉSENTATION
          ========================================================================= -->
     <section class="hero-section" id="hero">
       <div class="container hero-container">
         
-        <!-- Bulle "Bonjour !" avec ticks Memphis Figma -->
+        <!-- Accroche éditoriale sobre -->
         <div class="hello-bubble-wrap">
           <div class="hello-bubble-anchor">
             <div class="hello-bubble" data-i18n="hero.hello">Bonjour !</div>
-            <div class="memphis-bubble-ticks" aria-hidden="true">
-              <svg aria-hidden="true" width="22" height="18" viewBox="0 0 22 18" fill="none">
-                <path d="M2 16C6 8 13 4 20 2" stroke="#FD6F00" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M9 17C12 11 16 9 20 7" stroke="#FD6F00" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
           </div>
-
         </div>
 
         <!-- Titre principal sans troncature : NDE (sombre), Jordan L (orange), point (sombre) -->
@@ -147,55 +178,42 @@
           <span data-i18n="hero.role">Développeur logiciel &amp; Infographe</span>
         </h1>
 
-        <!-- Promesse de valeur (Variante 1 — Orientée Impact) -->
+        <!-- Promesse directe et humaine -->
         <p class="hero-tagline" data-i18n="hero.tagline">
-          Je conçois des logiciels qui tiennent en production, et des marques qui marquent les esprits.
+          Je développe des applications web et métiers fiables, et je conçois des identités visuelles soignées.
         </p>
 
-        <!-- Dual-Lens Canvas Switcher (Signature Interactive Code ↔ Design) -->
+        <!-- Dual-Lens Canvas Switcher (Code ↔ Design) -->
         <div class="dual-lens-bar" role="group" aria-label="Mode d'exploration du portfolio" data-i18n-aria-label="aria.dualLens">
           <span class="dual-lens-slider" aria-hidden="true"></span>
           <button type="button" class="dual-lens-btn" data-lens="code" aria-pressed="false">
-            <span class="lens-icon" aria-hidden="true">&lt;/&gt;</span>
+            <span class="lens-icon" aria-hidden="true"><i class="ph-duotone ph-code" aria-hidden="true"></i></span>
             <span data-i18n="lens.code">Code &amp; ERP</span>
           </button>
           <button type="button" class="dual-lens-btn active" data-lens="hybrid" aria-pressed="true">
-            <span class="lens-icon" aria-hidden="true">✦</span>
+            <span class="lens-icon" aria-hidden="true"><i class="ph-duotone ph-sliders-horizontal" aria-hidden="true"></i></span>
             <span data-i18n="lens.hybrid">Vue Hybride</span>
           </button>
           <button type="button" class="dual-lens-btn" data-lens="design" aria-pressed="false">
-            <span class="lens-icon" aria-hidden="true">◈</span>
+            <span class="lens-icon" aria-hidden="true"><i class="ph-duotone ph-pen-nib" aria-hidden="true"></i></span>
             <span data-i18n="lens.design">Design &amp; 3D</span>
           </button>
         </div>
 
         <div class="dual-lens-status" id="dualLensStatus" aria-live="polite">
           <span class="lens-status-dot" aria-hidden="true"></span>
-          <span class="lens-status-text" id="dualLensStatusText" data-i18n="lens.statusHybrid">Vue complète — Ingénierie Full-Stack &amp; Direction Artistique 3D</span>
-          <a href="#portfolio" class="lens-status-jump" id="dualLensJump" data-i18n="lens.jumpHybrid">Explorer les réalisations ↓</a>
+          <span class="lens-status-text" id="dualLensStatusText" data-i18n="lens.statusHybrid">Vue complète — Ingénierie Full-Stack &amp; Design 3D</span>
+          <a href="#portfolio" class="lens-status-jump" id="dualLensJump" data-i18n="lens.jumpHybrid">Voir les projets ↓</a>
         </div>
 
-        <!-- Doodles Memphis authentiques (Figma style, pure SVG) -->
-        <div class="hero-doodle-left" aria-hidden="true">
-          <svg aria-hidden="true" width="46" height="28" viewBox="0 0 46 28" fill="none">
-            <path d="M3 16C10 7 19 7 26 14C33 21 40 21 44 12" stroke="#FD6F00" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M5 24C12 15 21 15 28 22C35 29 42 29 46 20" stroke="#FD6F00" stroke-width="2.6" stroke-linecap="round" opacity="0.6"/>
-          </svg>
-        </div>
-        <div class="hero-doodle-right" aria-hidden="true">
-          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <path d="M16 0L18.8 11.2L30 14L18.8 16.8L16 28L13.2 16.8L2 14L13.2 11.2L16 0Z" fill="#FD6F00" opacity="0.85"/>
-          </svg>
-        </div>
-
-        <!-- SCÈNE CENTRALE FIGMA : DÔME ORANGE + PHOTO DÉTOURÉE + TÉMOIGNAGE + EXPÉRIENCE -->
+        <!-- SCÈNE CENTRALE : PORTRAIT STUDIO, APPROCHE & REPÈRE -->
         <div class="hero-stage">
           
-          <!-- Colonne Gauche : Témoignage d'accroche -->
+          <!-- Colonne Gauche : Note de démarche sobre -->
           <div class="hero-quote-box">
-            <span class="quote-mark">“</span>
+            <span class="quote-mark" aria-hidden="true">“</span>
             <p class="quote-body" data-i18n="hero.quote">
-              L'excellence technique et l'architecture logicielle de Jordan garantissent le succès de nos projets en production. Hautement recommandé !
+              Sérieux dans le code comme dans le design : chaque livrable est structuré, lisible et prêt à être utilisé.
             </p>
           </div>
 
@@ -203,28 +221,22 @@
           <div class="hero-dome-wrapper">
             <div class="orange-dome"></div>
             <div class="hero-lens-chip" id="heroLensChip" aria-hidden="true"></div>
-            <img src="rsc/img/jordan_cutout.webp" alt="NDE Jordan Loïc — Développeur logiciel &amp; Infographe" class="hero-person-img" loading="eager" width="999" height="999" fetchpriority="high" decoding="async">
+            <img src="rsc/img/jordan_cutout.webp" srcset="rsc/img/responsive/jordan-cutout-480w.webp 480w, rsc/img/responsive/jordan-cutout-768w.webp 768w" sizes="(max-width: 768px) 260px, 340px" alt="NDE Jordan Loïc — Développeur logiciel &amp; Infographe" class="hero-person-img" loading="eager" width="999" height="999" fetchpriority="high" decoding="async">
             
-            <!-- Double bouton pilule flottant sur le dôme (Figma 1:1) -->
+            <!-- Double action principale -->
             <div class="hero-cta-pill">
-              <a href="portfolio.html" class="cta-pill-active magnetic" id="heroPrimaryCta">
+              <a href="portfolio.html" class="cta-pill-active" id="heroPrimaryCta">
                 <span id="heroPrimaryCtaText" data-i18n="hero.portfolioBtn">Portfolio</span>
-                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+                <svg class="inline-arrow-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </a>
               <a href="contact.html" class="cta-pill-ghost" data-i18n="hero.hireBtn">Lancer un projet</a>
             </div>
           </div>
 
-          <!-- Colonne Droite : Étoiles + Réalisations concrètes -->
+          <!-- Colonne Droite : Repère chiffré sans doublon -->
           <div class="hero-experience-box">
-            <div class="stars-row">
-              ★ ★ ★ ★ ★
-            </div>
             <div class="exp-number count-up" data-target="30">30+</div>
-            <div class="exp-label" data-i18n="hero.expLabel">Réalisations &amp; Projets Concrets</div>
+            <div class="exp-label" data-i18n="hero.expLabel">Projets web &amp; design livrés</div>
           </div>
 
         </div>
@@ -233,31 +245,31 @@
     </section>
 
     <!-- =========================================================================
-         3. SECTION "POURQUOI ME CHOISIR ?" (Image 4 Figma : Dôme + Stats + Bouton)
+         3. SECTION "POURQUOI ME CHOISIR ?" — PROFIL & REPÈRES
          Placée directement après Accueil pour assurer la continuité naturelle de navigation
          ========================================================================= -->
     <section class="why-section" id="about">
       <div class="container">
         <div class="why-card">
           
-          <!-- Côté Gauche : Dôme orange + Photo Jordan en studio -->
-          <div class="why-visual">
-            <div class="why-dome"></div>
-            <img src="rsc/img/jordan_studio.webp" alt="Pourquoi me choisir - NDE Jordan L." class="why-person-img" loading="lazy" width="682" height="1024" decoding="async">
+          <!-- Côté Gauche : Portrait studio encadré proprement (sans débordement orange) -->
+          <div class="why-visual" data-reveal="fade-left">
+            <img src="rsc/img/jordan_studio.webp" srcset="rsc/img/responsive/jordan-studio-480w.webp 480w" sizes="(max-width: 768px) 280px, 380px" alt="Portrait studio de NDE Jordan Loïc" class="why-person-img" loading="lazy" width="682" height="1024" decoding="async">
           </div>
 
           <!-- Côté Droit : Contenu texte & Métriques du CV -->
-          <div class="why-content">
+          <div class="why-content" data-reveal="fade-right">
+            <span class="studio-index" data-i18n="studio.idx01">01 / PROFIL</span>
             <h2 class="why-title">
-              <span data-i18n="why.titlePre">Un pied dans le terminal,</span> <span class="text-orange" data-i18n="why.titleOrange">l'autre sur la table lumineuse.</span>
+              <span data-i18n="why.titlePre">Génie logiciel &amp; design graphique,</span> <span class="text-orange" data-i18n="why.titleOrange">sous un même toit.</span>
             </h2>
             <p class="why-text" data-i18n="why.text">
-              Je suis NDE Jordan Loïc, technologue en génie logiciel diplômé de l'IUT de Douala et fondateur de LaboGraphie. Là où la plupart des projets séparent l'ingénierie de l'esthétique, je réunis les deux : je modélise des architectures SQL résilientes en mode offline-first autant que je façonne des packagings 3D et des identités vectorielles. Certifié en marketing digital par Google et lauréat de la Palme d'Or (3e Prix National Tech).
+              Je suis NDE Jordan Loïc, diplômé de l'IUT de Douala en Génie Logiciel et fondateur de LaboGraphie. Je conçois des applications web et bases de données SQL capables de fonctionner hors-ligne, tout en réalisant des identités visuelles et des packagings 3D. Certifié en marketing digital (Google) et lauréat du 3e Prix National Tech (Palme d'Or).
             </p>
 
             <div class="why-metrics-grid">
               <div class="why-metric">
-                <span class="why-number" style="font-size: 1.45rem; font-weight: 800; color: var(--figma-orange, #FD6F00);" data-i18n="why.m1Val">Code Ouvert</span>
+                <span class="why-number why-number-editorial" data-i18n="why.m1Val">Code Ouvert</span>
                 <span class="why-label" data-i18n="why.m1Label">Projets &amp; démos vérifiables</span>
               </div>
               <div class="why-metric">
@@ -276,9 +288,9 @@
               <span class="skill-pill" data-lens-cat="both" data-i18n="why.skillLangs">Français · Anglais · Japonais</span>
             </div>
 
-            <!-- Bouton contour Figma 1:1 -->
+            <!-- Action de prise de contact -->
             <div class="why-btn-wrap">
-              <a href="contact.html" class="btn-hire-outline magnetic" data-i18n="why.contactBtn">Parler de votre projet (réponse sous 24h) →</a>
+              <a href="contact.html" class="btn-hire-outline" data-i18n="why.contactBtn">Parler de votre projet (réponse sous 24h) →</a>
             </div>
           </div>
 
@@ -287,43 +299,24 @@
     </section>
 
     <!-- =========================================================================
-         4. SECTION "MES SERVICES" (Image 2 Figma)
+         4. SECTION "MES SERVICES" — ARCHITECTURES & STUDIO
          Grand bloc sombre avec sphères 3D, cartes de service et boutons flèches
          ========================================================================= -->
     <section class="services-section" id="services">
       <div class="container">
-        <div class="services-black-card">
+        <div class="services-black-card" data-reveal="zoom">
           
-          <!-- Ondes 3D fluides vectorielles néo-brutalistes (Figma maq2.png) -->
+          <!-- Tracé vectoriel paramétrique en arrière-plan -->
           <div class="services-fluid-waves" aria-hidden="true">
             <svg aria-hidden="true" viewBox="0 0 1200 600" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FD6F00" stop-opacity="0.45"/>
-                  <stop offset="50%" stop-color="#FFA04D" stop-opacity="0.25"/>
-                  <stop offset="100%" stop-color="#FD6F00" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="waveGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#FF9E4A" stop-opacity="0.4"/>
-                  <stop offset="60%" stop-color="#FD6F00" stop-opacity="0.15"/>
-                  <stop offset="100%" stop-color="#111111" stop-opacity="0"/>
-                </linearGradient>
-                <filter id="waveGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="30" result="blur"/>
-                  <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-                </filter>
-              </defs>
-              <!-- Ruban d'ondes 1 -->
-              <path d="M-50 150 C 250 50, 450 350, 750 180 C 1000 40, 1150 220, 1250 120 L 1250 650 L -50 650 Z" fill="url(#waveGrad1)" filter="url(#waveGlow)"/>
-              <!-- Ruban d'ondes 2 entrelacé -->
-              <path d="M-50 380 C 200 200, 500 480, 850 250 C 1050 120, 1180 320, 1250 260 L 1250 650 L -50 650 Z" fill="url(#waveGrad2)"/>
-              <!-- Courbes vectorielles fines lumineuses -->
-              <path d="M0 180 C 300 80, 500 320, 800 190 C 1000 100, 1150 220, 1200 160" stroke="#FD6F00" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="6 6"/>
-              <path d="M0 240 C 320 140, 520 380, 820 250 C 1020 160, 1150 280, 1200 220" stroke="#FFA04D" stroke-width="1.5" stroke-opacity="0.35"/>
+              <path d="M-40 420 C 260 210, 560 510, 880 230 C 1030 100, 1140 180, 1240 110" stroke="#FD6F00" stroke-width="1.2" stroke-opacity="0.28"/>
+              <path d="M-40 465 C 280 265, 580 545, 900 275 C 1050 155, 1150 225, 1240 165" stroke="#FBFBF9" stroke-width="1" stroke-opacity="0.12" stroke-dasharray="6 8"/>
+              <path d="M-40 515 C 300 325, 610 580, 920 325 C 1060 210, 1160 275, 1240 220" stroke="#FD6F00" stroke-width="1" stroke-opacity="0.18"/>
             </svg>
           </div>
 
           <div class="services-header">
+            <span class="studio-index studio-index-light" data-i18n="studio.idx02">02 / SERVICES</span>
             <h2 class="services-title">
               <span data-i18n="services.titlePre">Mes</span> <span class="text-orange" data-i18n="services.titleOrange">Services</span>
             </h2>
@@ -336,64 +329,47 @@
           <div class="services-grid">
             
             <!-- Carte 1 : Génie Logiciel & ERP -->
-            <div class="service-card tilt-card" data-lens-cat="code">
+            <div class="service-card" data-lens-cat="code">
               <h3 class="service-name" data-i18n="services.s1Title">Génie Logiciel &amp; Applications Web</h3>
               <div class="service-preview-stack">
-                <img src="rsc/img/projets/card_agroflow.webp" alt="AgroFlow ERP" class="service-screen-img" width="800" height="500" loading="lazy" decoding="async">
+                <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="AgroFlow ERP" class="service-screen-img" width="800" height="500" loading="lazy" decoding="async">
               </div>
               <p class="service-card-desc" data-i18n="services.s1Desc">
                 Conception d'architectures SaaS et ERP complètes, modélisation de microservices, APIs RESTful et synchronisation hors-ligne résiliente.
               </p>
               <a href="services.html" class="service-arrow-btn" aria-label="Découvrir l'expertise Génie Logiciel">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+                <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
               </a>
             </div>
 
             <!-- Carte 2 : Systèmes LIMS & Santé -->
-            <div class="service-card tilt-card" data-lens-cat="code">
+            <div class="service-card" data-lens-cat="code">
               <h3 class="service-name" data-i18n="services.s2Title">Bases de Données &amp; Systèmes LIMS</h3>
               <div class="service-preview-stack">
-                <img src="rsc/img/projets/dev/SisterSholaErp.webp" alt="Sister Schola ERP" class="service-screen-img" width="1920" height="1200" loading="lazy" decoding="async">
+                <img src="rsc/img/projets/dev/SisterSholaErp.webp" srcset="rsc/img/responsive/sistersholaerp-480w.webp 480w, rsc/img/responsive/sistersholaerp-768w.webp 768w, rsc/img/responsive/sistersholaerp-1200w.webp 1200w, rsc/img/responsive/sistersholaerp-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="Sister Schola ERP" class="service-screen-img" width="1920" height="1200" loading="lazy" decoding="async">
               </div>
               <p class="service-card-desc" data-i18n="services.s2Desc">
                 Modélisation relationnelle SQL rigoureuse, intégrité transactionnelle, centralisation des dossiers patients et flux cliniques.
               </p>
               <a href="services.html" class="service-arrow-btn" aria-label="Découvrir l'expertise Bases de Données & LIMS">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+                <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
               </a>
             </div>
 
             <!-- Carte 3 : Infographie & Design -->
-            <div class="service-card tilt-card" data-lens-cat="design">
+            <div class="service-card" data-lens-cat="design">
               <h3 class="service-name" data-i18n="services.s3Title">Infographie &amp; Direction Visuelle</h3>
               <div class="service-preview-stack">
-                <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" alt="Créations Infographie & Packaging" class="service-screen-img" width="1920" height="1344" loading="lazy" decoding="async">
+                <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" srcset="rsc/img/responsive/mockupcandace-distribution-480w.webp 480w, rsc/img/responsive/mockupcandace-distribution-768w.webp 768w, rsc/img/responsive/mockupcandace-distribution-1200w.webp 1200w, rsc/img/responsive/mockupcandace-distribution-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="Créations Infographie & Packaging" class="service-screen-img" width="1920" height="1344" loading="lazy" decoding="async">
               </div>
               <p class="service-card-desc" data-i18n="services.s3Desc">
                 Direction artistique, conception de chartes graphiques, logos vectoriels scalables, flyers et affiches de communication à fort impact.
               </p>
               <a href="services.html" class="service-arrow-btn" aria-label="Découvrir l'expertise Infographie & Design">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+                <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
               </a>
             </div>
 
-          </div>
-
-          <!-- Points de pagination Figma -->
-          <div class="services-dots">
-            <span class="dot-bar active"></span>
-            <span class="dot-circle"></span>
-            <span class="dot-circle"></span>
-            <span class="dot-circle"></span>
           </div>
 
         </div>
@@ -401,19 +377,20 @@
     </section>
 
     <!-- =========================================================================
-         5. SECTION "MON EXPÉRIENCE & FORMATION" (Image 3 Figma + CV réel)
+         5. SECTION "MON EXPÉRIENCE & FORMATION" — PARCOURS ACADÉMIQUE & PRO
          ========================================================================= -->
     <section class="experience-section" id="experience">
       <div class="container">
+        <div class="section-index-center"><span class="studio-index" data-i18n="studio.idx03">03 / PARCOURS</span></div>
         <h2 class="section-heading-center">
           <span data-i18n="exp.titlePre">Mon</span> <span class="text-orange" data-i18n="exp.titleOrange">Parcours &amp; Expérience</span>
         </h2>
 
-        <div class="timeline-figma">
-          <div class="timeline-center-line"></div>
+        <div class="experience-timeline">
+          <div class="timeline-center-line"><div class="timeline-line-fill" aria-hidden="true"></div></div>
 
           <!-- Formation 1 : IUT DE DOUALA (Licence de Technologie en Génie Logiciel) -->
-          <div class="timeline-row">
+          <div class="timeline-row" data-reveal="fade-up">
             <div class="timeline-left">
               <h3 class="company-name" data-i18n="exp.iutCompany">Institut Universitaire de Technologie (IUT) de Douala</h3>
               <span class="company-date" data-i18n="exp.session2026">2025–2026</span>
@@ -423,13 +400,13 @@
             <div class="timeline-right">
               <h4 class="job-role" data-i18n="exp.iutRole">Licence de Technologie en Génie Logiciel</h4>
               <p class="job-desc" data-i18n="exp.iutDesc">
-                Formation universitaire de niveau Bac+3 en Génie Logiciel à l'Institut Universitaire de Technologie (IUT) de Douala (2025–2026) : architecture logicielle, bases relationnelles SQL (MERISE 3NF), conteneurisation Docker et architectures web résilientes.
+                Conception de systèmes logiciels, modélisation relationnelle SQL (MERISE 3NF), conteneurisation Docker et développement d'applications web adaptées aux connexions intermittentes.
               </p>
             </div>
           </div>
 
           <!-- Formation 2 : U.P. SIANTOU (BTS en Génie Logiciel et Bases de Données) -->
-          <div class="timeline-row">
+          <div class="timeline-row" data-reveal="fade-up">
             <div class="timeline-left">
               <h3 class="company-name" data-i18n="exp.siantouCompany">Université Privée Siantou</h3>
               <span class="company-date" data-i18n="exp.session2025">2024–2025</span>
@@ -439,13 +416,13 @@
             <div class="timeline-right">
               <h4 class="job-role" data-i18n="exp.siantouRole">BTS en Génie Logiciel et Bases de Données (GLBD)</h4>
               <p class="job-desc" data-i18n="exp.siantouDesc">
-                Formation d'enseignement supérieur de deux ans en Génie Logiciel et Bases de Données (GLBD) à l'Université Privée Siantou (2024–2025) : modélisation relationnelle de bases de données (SQL, MERISE), programmation logicielle, algorithmique appliquée et administration des systèmes.
+                Modélisation de bases de données relationnelles (SQL, MERISE), programmation orientée objet, algorithmique appliquée et administration des systèmes.
               </p>
             </div>
           </div>
 
           <!-- Expérience 3 : Polytech-Valor & LeGuide -->
-          <div class="timeline-row">
+          <div class="timeline-row" data-reveal="fade-up">
             <div class="timeline-left">
               <h3 class="company-name">LeGuide Informatique &amp; Polytech-Valor</h3>
               <span class="company-date">2022 - 2023</span>
@@ -461,7 +438,7 @@
           </div>
 
           <!-- Formation 4 : Université Yaoundé I & Lycée Mendong / Ambam -->
-          <div class="timeline-row">
+          <div class="timeline-row" data-reveal="fade-up">
             <div class="timeline-left">
               <h3 class="company-name">Univ. Yaoundé I &amp; Lycée Mendong</h3>
               <span class="company-date">2019 - 2023</span>
@@ -481,11 +458,7 @@
         <!-- Bouton unique et naturel pour télécharger le CV en PDF -->
         <div class="timeline-cv-download-wrap">
           <a href="rsc/CV_NDE_Jordan_Loic.pdf" download="CV_NDE_Jordan_Loic.pdf" class="btn-timeline-cv">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
+            <i class="ph-duotone ph-file-arrow-down ph-anim-lift" aria-hidden="true"></i>
             <span data-i18n="exp.cvBtn">Télécharger mon CV complet (PDF)</span>
           </a>
         </div>
@@ -494,39 +467,37 @@
     </section>
 
     <!-- =========================================================================
-         6. SECTION "DÉCOUVREZ MON PORTFOLIO" (Image 5 Figma : Carrousel + Filtres + Galerie Auto-Scroll)
+         6. SECTION "DÉCOUVREZ MON PORTFOLIO" — CARROUSEL, FILTRES & MUR VISUEL
          ========================================================================= -->
     <section class="portfolio-section" id="portfolio">
       <div class="container">
         
         <div class="portfolio-top-bar">
+          <div><span class="studio-index" data-i18n="studio.idx04">04 / RÉALISATIONS</span>
           <h2 class="portfolio-heading">
             <span data-i18n="portfolio.headPre">Découvrez</span> <br>
             <span data-i18n="portfolio.headSub">mon</span> <span class="text-orange" data-i18n="portfolio.headOrange">Portfolio</span>
-          </h2>
+          </h2></div>
           
           <div class="portfolio-nav-buttons">
-            <button class="carousel-arrow-btn" id="btnPortfolioPrev" aria-label="Projet précédent" data-i18n-aria-label="aria.prevSlide">&larr;</button>
-            <button class="carousel-arrow-btn" id="btnPortfolioNext" aria-label="Projet suivant" data-i18n-aria-label="aria.nextSlide">&rarr;</button>
+            <button class="carousel-arrow-btn" id="btnPortfolioPrev" aria-label="Projet précédent" data-i18n-aria-label="aria.prevSlide"><i class="ph ph-arrow-left" aria-hidden="true"></i></button>
+            <button class="carousel-arrow-btn" id="btnPortfolioNext" aria-label="Projet suivant" data-i18n-aria-label="aria.nextSlide"><i class="ph ph-arrow-right" aria-hidden="true"></i></button>
             <a href="portfolio.html" class="btn-see-all" data-i18n="portfolio.seeAll">Voir tout</a>
           </div>
 
         </div>
 
-        <!-- CARROUSEL D'IMAGES À DÉFILEMENT HORIZONTAL FLUIDE (2 CARTES PAR VUE FIGMA 1:1) -->
-        <div class="portfolio-slider-container">
+        <!-- CARROUSEL HORIZONTAL DES PROJETS PHARES -->
+        <div class="portfolio-slider-container" data-reveal="fade-up">
           <div class="portfolio-carousel-track" id="portfolioTrack">
             
             <!-- Carte 1 : AgroFlow SaaS ERP (Dev) -->
             <div class="portfolio-card active" data-cat="dev" data-keywords="agroflow erp saas agritech dev web" data-index="0">
               <div class="portfolio-card-img-wrap">
-                <img src="rsc/img/projets/card_agroflow.webp" alt="AgroFlow ERP" class="portfolio-main-img" width="800" height="500" loading="lazy" decoding="async">
+                <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 900px) 86vw, 48vw" alt="AgroFlow ERP" class="portfolio-main-img" width="800" height="500" loading="eager" decoding="async">
                 <div class="card-brand-overlay">AgroFlow SaaS ERP</div>
                 <a href="https://agroflowsaas.vercel.app" target="_blank" rel="noopener noreferrer" class="card-corner-arrow" aria-label="Visiter AgroFlow">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FD6F00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
+                  <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -534,13 +505,10 @@
             <!-- Carte 2 : Sister Schola ERP (Dev) -->
             <div class="portfolio-card" data-cat="dev" data-keywords="sister schola erp lims clinique sante dev sql" data-index="1">
               <div class="portfolio-card-img-wrap">
-                <img src="rsc/img/projets/dev/SisterSholaErp.webp" alt="Sister Schola ERP" class="portfolio-main-img" width="1920" height="1200" loading="lazy" decoding="async">
+                <img src="rsc/img/projets/dev/SisterSholaErp.webp" srcset="rsc/img/responsive/sistersholaerp-480w.webp 480w, rsc/img/responsive/sistersholaerp-768w.webp 768w, rsc/img/responsive/sistersholaerp-1200w.webp 1200w, rsc/img/responsive/sistersholaerp-1600w.webp 1600w" sizes="(max-width: 900px) 86vw, 48vw" alt="Sister Schola ERP" class="portfolio-main-img" width="1920" height="1200" loading="eager" decoding="async">
                 <div class="card-brand-overlay">Sister Schola ERP</div>
                 <a href="projet-detail.html?id=sisterschola" class="card-corner-arrow" aria-label="Voir l'étude de cas Sister Schola">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FD6F00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
+                  <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -548,13 +516,10 @@
             <!-- Carte 3 : Candace & Petit Colis (Infographie) -->
             <div class="portfolio-card" data-cat="infographie" data-keywords="candace petit colis flyers logos design affiche" data-index="2">
               <div class="portfolio-card-img-wrap">
-                <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" alt="Candace & Petit Colis" class="portfolio-main-img" width="1920" height="1344" loading="lazy" decoding="async">
+                <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" srcset="rsc/img/responsive/mockupcandace-distribution-480w.webp 480w, rsc/img/responsive/mockupcandace-distribution-768w.webp 768w, rsc/img/responsive/mockupcandace-distribution-1200w.webp 1200w, rsc/img/responsive/mockupcandace-distribution-1600w.webp 1600w" sizes="(max-width: 900px) 86vw, 48vw" alt="Candace & Petit Colis" class="portfolio-main-img" width="1920" height="1344" loading="lazy" decoding="async">
                 <div class="card-brand-overlay">Candace &amp; Petit Colis</div>
                 <button class="card-corner-arrow btn-zoom-img" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp" aria-label="Agrandir">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FD6F00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
+                  <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
@@ -562,27 +527,21 @@
             <!-- Carte 4 : LaboGraphie Web (Dev) -->
             <div class="portfolio-card" data-cat="dev" data-keywords="labographie web cybertech plateforme portfolio tech" data-index="3">
               <div class="portfolio-card-img-wrap">
-                <img src="rsc/img/projets/dev/LaboGraphie-web.webp" alt="LaboGraphie Web Platform" class="portfolio-main-img" width="1912" height="1038" loading="lazy" decoding="async">
+                <img src="rsc/img/projets/dev/LaboGraphie-web.webp" srcset="rsc/img/responsive/labographie-web-480w.webp 480w, rsc/img/responsive/labographie-web-768w.webp 768w, rsc/img/responsive/labographie-web-1200w.webp 1200w, rsc/img/responsive/labographie-web-1600w.webp 1600w" sizes="(max-width: 900px) 86vw, 48vw" alt="LaboGraphie Web Platform" class="portfolio-main-img" width="1912" height="1038" loading="lazy" decoding="async">
                 <div class="card-brand-overlay">LaboGraphie Web</div>
                 <a href="https://labographie.vercel.app" target="_blank" rel="noopener noreferrer" class="card-corner-arrow" aria-label="Visiter LaboGraphie">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FD6F00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
+                  <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
 
             <!-- Carte 5 : Acuvera Clinical LIMS (Dev & Santé) -->
             <div class="portfolio-card" data-cat="dev" data-keywords="acuvera clinical lims sante laboratoire analyses" data-index="4">
-              <div class="portfolio-card-img-wrap">
-                <img src="rsc/img/projets/card_acuvera.webp" alt="Acuvera Clinical LIMS" class="portfolio-main-img" width="800" height="500" loading="lazy" decoding="async">
+              <div class="portfolio-card-img-wrap thumb-dark-ui">
+                <img src="rsc/img/projets/card_acuvera.webp" srcset="rsc/img/responsive/card-acuvera-480w.webp 480w, rsc/img/responsive/card-acuvera-768w.webp 768w" sizes="(max-width: 900px) 86vw, 48vw" alt="Acuvera Clinical LIMS" class="portfolio-main-img" width="800" height="500" loading="lazy" decoding="async">
                 <div class="card-brand-overlay">Acuvera Clinical</div>
                 <a href="https://acuvera-clinical.vercel.app" target="_blank" rel="noopener noreferrer" class="card-corner-arrow" aria-label="Visiter Acuvera Clinical">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FD6F00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
+                  <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -590,13 +549,10 @@
             <!-- Carte 6 : Systèmes Embarqués & Réseaux (Systèmes) -->
             <div class="portfolio-card" data-cat="systems" data-keywords="arduino iot maintenance reseau baies switchboard" data-index="5">
               <div class="portfolio-card-img-wrap">
-                <img src="rsc/img/projets/maintenance/tp arduino.webp" alt="Arduino IoT & Réseaux" class="portfolio-main-img" width="1920" height="1080" loading="lazy" decoding="async">
+                <img src="rsc/img/projets/maintenance/tp arduino.webp" srcset="rsc/img/responsive/tp-arduino-480w.webp 480w, rsc/img/responsive/tp-arduino-768w.webp 768w, rsc/img/responsive/tp-arduino-1200w.webp 1200w, rsc/img/responsive/tp-arduino-1600w.webp 1600w" sizes="(max-width: 900px) 86vw, 48vw" alt="Arduino IoT & Réseaux" class="portfolio-main-img" width="1920" height="1080" loading="lazy" decoding="async">
                 <div class="card-brand-overlay">Arduino &amp; Réseaux</div>
                 <button class="card-corner-arrow btn-zoom-img" data-img="rsc/img/projets/maintenance/tp arduino.webp" aria-label="Agrandir">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FD6F00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
+                  <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
@@ -604,15 +560,15 @@
           </div>
 
           <!-- État vide carrousel si aucun résultat de recherche -->
-          <div class="portfolio-empty-state" id="portfolioEmptyState" style="display: none;">
-            <span class="empty-icon">🔍</span>
+          <div class="portfolio-empty-state" id="portfolioEmptyState">
+            <span class="empty-icon"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i></span>
             <h3 class="empty-title" data-i18n="portfolio.emptyTitle">Aucun projet ne correspond à votre recherche</h3>
             <p class="empty-desc" data-i18n="portfolio.emptyText">Essayez un autre mot-clé (ex: ERP, LIMS, packaging, Arduino) ou réinitialisez les filtres.</p>
             <button type="button" class="btn-primary-orange btn-reset-filters" id="btnResetPortfolioEmpty" data-i18n="portfolio.emptyReset">Réinitialiser les filtres</button>
           </div>
         </div>
 
-        <!-- Filtres par catégories + Barre de recherche instantanée (Figma maq5.png : sous le carrousel) -->
+        <!-- Filtres par disciplines + Recherche instantanée -->
         <div class="portfolio-controls-bar">
           <div class="portfolio-tags-pill-row">
             <button class="tag-pill active" data-filter="all" data-i18n="portfolio.tabAll">Tous les projets</button>
@@ -624,7 +580,7 @@
           <!-- Champ de recherche fluide avec autocomplétion -->
           <div class="portfolio-search-wrap">
             <div class="search-input-box">
-              <span class="search-icon">🔍</span>
+              <span class="search-icon"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span>
               <input type="text" id="projectSearchInput" aria-label="Rechercher un projet" data-i18n-aria-label="aria.searchProjects" placeholder="Rechercher (ERP, Candace, Petit Colis, SQL, Logo...)" data-i18n-placeholder="portfolio.searchPlaceholder" autocomplete="off">
               <button id="projectSearchClear" class="search-clear-btn" aria-label="Effacer" data-i18n-aria-label="aria.clearSearch">&times;</button>
             </div>
@@ -652,14 +608,11 @@
         </div>
 
         <!-- Détail du projet actif (mis à jour dynamiquement) -->
-        <div class="active-project-detail">
+        <div class="active-project-detail" data-reveal="fade-up">
           <div class="detail-header-row">
             <h3 class="detail-title" id="activeProjectTitle">AgroFlow SaaS — Plateforme ERP &amp; Gestion Agricole Intelligente</h3>
             <a href="https://agroflowsaas.vercel.app" target="_blank" rel="noopener noreferrer" class="detail-arrow-orange" id="activeProjectLink" aria-label="Lien direct vers la démo">
-              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
+              <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
             </a>
           </div>
           <p class="detail-desc" id="activeProjectDesc">
@@ -668,16 +621,16 @@
 
           <!-- Vues miniatures & captures du projet actif cliquables -->
           <div class="detail-gallery-preview" id="activeProjectGallery">
-            <div class="detail-thumb-item btn-zoom-img" data-img="rsc/img/projets/card_agroflow.webp" title="AgroFlow · Dashboard & Landing">
-              <img src="rsc/img/projets/card_agroflow.webp" alt="Aperçu UI" width="800" height="500" loading="lazy" decoding="async">
+            <div class="detail-thumb-item btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/card_agroflow.webp" title="AgroFlow · Dashboard & Landing">
+              <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 640px) 92vw, 240px" alt="Aperçu UI" width="800" height="500" loading="lazy" decoding="async">
               <span class="detail-thumb-badge">UI Dashboard</span>
             </div>
-            <div class="detail-thumb-item btn-zoom-img" data-img="rsc/img/projets/shot_agroflow.webp" title="AgroFlow · Interface Plein Écran">
-              <img src="rsc/img/projets/shot_agroflow.webp" alt="Capture d'écran" width="1440" height="900" loading="lazy" decoding="async">
+            <div class="detail-thumb-item btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/shot_agroflow.webp" title="AgroFlow · Interface Plein Écran">
+              <img src="rsc/img/projets/shot_agroflow.webp" srcset="rsc/img/responsive/shot-agroflow-480w.webp 480w, rsc/img/responsive/shot-agroflow-768w.webp 768w, rsc/img/responsive/shot-agroflow-1200w.webp 1200w, rsc/img/responsive/shot-agroflow-1440w.webp 1440w" sizes="(max-width: 640px) 92vw, 240px" alt="Capture d'écran" width="1440" height="900" loading="lazy" decoding="async">
               <span class="detail-thumb-badge">Capture Complète</span>
             </div>
-            <div class="detail-thumb-item btn-zoom-img" data-img="rsc/img/projets/dev/DC_Agroflow.webp" title="AgroFlow · Architecture SQL & Diagramme de Classes">
-              <img src="rsc/img/projets/dev/DC_Agroflow.webp" alt="Architecture Relationnelle" width="1920" height="1046" loading="lazy" decoding="async">
+            <div class="detail-thumb-item btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/dev/DC_Agroflow.webp" title="AgroFlow · Architecture SQL & Diagramme de Classes">
+              <img src="rsc/img/projets/dev/DC_Agroflow.webp" srcset="rsc/img/responsive/dc-agroflow-480w.webp 480w, rsc/img/responsive/dc-agroflow-768w.webp 768w, rsc/img/responsive/dc-agroflow-1200w.webp 1200w, rsc/img/responsive/dc-agroflow-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, 240px" alt="Architecture Relationnelle" width="1920" height="1046" loading="lazy" decoding="async">
               <span class="detail-thumb-badge">Architecture SI</span>
             </div>
           </div>
@@ -686,8 +639,8 @@
             <a href="https://agroflowsaas.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-detail-primary" id="btnDetailLive">
               <span data-i18n="portfolio.liveBtn">Démo en ligne &rarr;</span>
             </a>
-            <a href="projet-detail.html?id=agroflow" class="btn-detail-github" id="btnDetailCase" style="background: #1B1B1B; color: #FFFFFF; border: 1px solid #333;">
-              <span data-i18n="portfolio.detailsBtn">Étude de cas 📖</span>
+            <a href="projet-detail.html?id=agroflow" class="btn-detail-github btn-detail-dark" id="btnDetailCase">
+              <span data-i18n="portfolio.detailsBtn">Étude de cas <i class="ph-duotone ph-book-open-text ph-anim-tilt" aria-hidden="true"></i></span>
             </a>
             <a href="https://github.com/Nadroj-ciol/AgroFlowErp-V1" target="_blank" rel="noopener noreferrer" class="btn-detail-github" id="btnDetailGit">
               <span data-i18n="portfolio.sourceBtn">Code Source GitHub</span>
@@ -696,200 +649,176 @@
 
         </div>
 
-        <!-- GALERIE INTERACTIVE EN DÉFILEMENT CONTINU (Auto-Scroll Marquee Showcase) -->
-        <div class="showcase-gallery-section">
-          <div class="showcase-header-row">
-            <h4 class="showcase-title">
-              <span>Galerie de créations &amp; réalisations réelles</span>
-              <span class="text-orange">✦</span>
-            </h4>
-            <span class="showcase-sub">Survolez pour mettre en pause · Cliquez pour agrandir en plein écran</span>
+        <!-- MUR VISUEL CINÉTIQUE À 2 PISTES CONTRE-DÉFILANTES (Wall Design) -->
+        <div class="showcase-gallery-section visual-wall-stage" data-reveal="fade-up">
+          <div class="visual-wall-header">
+            <span class="studio-index studio-index-light" data-i18n="studio.idx04b">04.B / ATELIER VISUEL</span>
+            <span class="wall-eyebrow" data-i18n="wall.badge">Mur de Réalisations · Studio &amp; Code</span>
+            <h3 class="showcase-title" data-i18n="wall.title">
+              Galerie de créations &amp; réalisations réelles
+            </h3>
+            <p class="showcase-sub" data-i18n="wall.sub">Survolez pour mettre en pause · Cliquez pour agrandir en plein écran</p>
+            <a href="portfolio.html#designGallerySection" class="wall-explore-link" data-i18n="wall.ctaAll">Explorer les 30+ créations &rarr;</a>
           </div>
 
-          <div class="showcase-track-container" id="showcaseMarquee">
-            <div class="showcase-track">
-              <!-- Item 1: Petit Colis Flyer (FUNGA Gautier) -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/flyer  recruitement petit colis.webp" title="Recrutement Petit Colis — FUNGA Gautier">
-                <img src="rsc/img/projets/infographie/flyer  recruitement petit colis.webp" alt="Flyer Recrutement Petit Colis" loading="lazy" width="1772" height="1920" decoding="async">
-                <div class="showcase-overlay"><span>Petit Colis · Flyer Recrutement</span></div>
+          <div class="visual-wall-viewport" id="showcaseMarquee">
+            <!-- Piste 1 : Défilement vers la gauche (9 œuvres + duplicata fluide) -->
+            <div class="wall-row wall-row-forward">
+              <div class="wall-track">
+                <div class="wall-tile wall-tile-tall btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/flyer  recruitement petit colis.webp" title="Recrutement Petit Colis — FUNGA Gautier">
+                  <img src="rsc/img/projets/infographie/flyer  recruitement petit colis.webp" srcset="rsc/img/responsive/flyer-recruitement-petit-colis-480w.webp 480w, rsc/img/responsive/flyer-recruitement-petit-colis-768w.webp 768w, rsc/img/responsive/flyer-recruitement-petit-colis-1200w.webp 1200w, rsc/img/responsive/flyer-recruitement-petit-colis-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Flyer Recrutement Petit Colis" loading="lazy" width="1772" height="1920" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t1Cat">Branding · Logistique</span><span class="wall-tile-title" data-i18n="wall.t1Title">Petit Colis · Flyer Recrutement</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp" title="Candace Distribution — Mockup Lait de Beauté">
+                  <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" srcset="rsc/img/responsive/mockupcandace-distribution-480w.webp 480w, rsc/img/responsive/mockupcandace-distribution-768w.webp 768w, rsc/img/responsive/mockupcandace-distribution-1200w.webp 1200w, rsc/img/responsive/mockupcandace-distribution-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Mockup Candace Distribution" loading="lazy" width="1920" height="1344" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t2Cat">Packaging 3D</span><span class="wall-tile-title" data-i18n="wall.t2Title">Candace Distribution · Cosmétique</span></div>
+                </div>
+                <div class="wall-tile wall-tile-tall btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/flyer goldens pressing.webp" title="Golden Pressing — Flyer & Identité">
+                  <img src="rsc/img/projets/infographie/flyer goldens pressing.webp" srcset="rsc/img/responsive/flyer-goldens-pressing-480w.webp 480w, rsc/img/responsive/flyer-goldens-pressing-768w.webp 768w, rsc/img/responsive/flyer-goldens-pressing-1200w.webp 1200w, rsc/img/responsive/flyer-goldens-pressing-1536w.webp 1536w" sizes="(max-width: 640px) 260px, 340px" alt="Flyer Golden Pressing" loading="lazy" width="1536" height="1920" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t3Cat">Affiche Commerciale</span><span class="wall-tile-title" data-i18n="wall.t3Title">Golden Pressing · Identité</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/fosa'a academy mockup.webp" title="Fosa'a Academy — Mockup & Branding">
+                  <img src="rsc/img/projets/infographie/fosa'a academy mockup.webp" srcset="rsc/img/responsive/fosa-a-academy-mockup-480w.webp 480w, rsc/img/responsive/fosa-a-academy-mockup-768w.webp 768w, rsc/img/responsive/fosa-a-academy-mockup-1200w.webp 1200w, rsc/img/responsive/fosa-a-academy-mockup-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Fosa'a Academy Mockup" loading="lazy" width="1920" height="1280" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t4Cat">Éducation &amp; Print</span><span class="wall-tile-title" data-i18n="wall.t4Title">Fosa'a Academy · Éducation</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/dev/baobab-rsd.webp" title="Baobab Biobank &amp; RSD — Schéma d'Architecture Données (En cours)">
+                  <img src="rsc/img/projets/dev/baobab-rsd.webp" srcset="rsc/img/responsive/baobab-rsd-480w.webp 480w, rsc/img/responsive/baobab-rsd-768w.webp 768w, rsc/img/responsive/baobab-rsd-1200w.webp 1200w, rsc/img/responsive/baobab-rsd-1536w.webp 1536w" sizes="(max-width: 640px) 260px, 340px" alt="Baobab Biobank Architecture" loading="lazy" width="1536" height="1024" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t5Cat">Architecture SI</span><span class="wall-tile-title" data-i18n="wall.t5Title">Baobab Biobank (RSD) · En cours</span></div>
+                </div>
+                <div class="wall-tile wall-tile-square btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp" title="GMC Café Scientifique — Affiche Colloque">
+                  <img src="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp" srcset="rsc/img/responsive/flyer-gmc-cafe-scientifiue3-480w.webp 480w, rsc/img/responsive/flyer-gmc-cafe-scientifiue3-768w.webp 768w" sizes="(max-width: 640px) 260px, 340px" alt="Flyer GMC Café Scientifique" loading="lazy" width="1080" height="1080" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t6Cat">Événementiel</span><span class="wall-tile-title" data-i18n="wall.t6Title">GMC · Café Scientifique</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/maintenance/tp arduino.webp" title="Maintenance & Systèmes Embarqués IoT Arduino">
+                  <img src="rsc/img/projets/maintenance/tp arduino.webp" srcset="rsc/img/responsive/tp-arduino-480w.webp 480w, rsc/img/responsive/tp-arduino-768w.webp 768w, rsc/img/responsive/tp-arduino-1200w.webp 1200w, rsc/img/responsive/tp-arduino-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Système Arduino IoT" loading="lazy" width="1920" height="1080" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t7Cat">Systèmes Embarqués</span><span class="wall-tile-title" data-i18n="wall.t7Title">Arduino IoT · Prototypage</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp" title="LaboGraphie — Roll-up & Signalétique 3D">
+                  <img src="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp" srcset="rsc/img/responsive/projet-roll-up-mockup-logo-labographie-480w.webp 480w, rsc/img/responsive/projet-roll-up-mockup-logo-labographie-768w.webp 768w, rsc/img/responsive/projet-roll-up-mockup-logo-labographie-1200w.webp 1200w, rsc/img/responsive/projet-roll-up-mockup-logo-labographie-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Roll-up LaboGraphie" loading="lazy" width="1920" height="1152" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t8Cat">Signalétique 3D</span><span class="wall-tile-title" data-i18n="wall.t8Title">LaboGraphie · Roll-up 3D</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/illustrations/network-topology.svg" title="Topologie Réseau L2/L3 & Segmentation VLAN">
+                  <img src="rsc/img/illustrations/network-topology.svg" alt="Topologie Réseau L2/L3 et Segmentation VLAN" loading="lazy" width="1200" height="800" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t9Cat">Réseaux &amp; Infra</span><span class="wall-tile-title" data-i18n="wall.t9Title">Topologie L2/L3 · VLAN</span></div>
+                </div>
               </div>
-
-              <!-- Item 2: Mockup Candace Distribution -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp" title="Candace Distribution — Mockup Lait de Beauté">
-                <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" alt="Mockup Candace Distribution" loading="lazy" width="1920" height="1344" decoding="async">
-                <div class="showcase-overlay"><span>Candace Distribution · Cosmétique</span></div>
-              </div>
-
-              <!-- Item 3: Golden Pressing -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/flyer goldens pressing.webp" title="Golden Pressing — Flyer & Identité">
-                <img src="rsc/img/projets/infographie/flyer goldens pressing.webp" alt="Flyer Golden Pressing" loading="lazy" width="1536" height="1920" decoding="async">
-                <div class="showcase-overlay"><span>Golden Pressing · Identité</span></div>
-              </div>
-
-              <!-- Item 4: Fosa'a Academy -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/fosa'a academy mockup.webp" title="Fosa'a Academy — Mockup & Branding">
-                <img src="rsc/img/projets/infographie/fosa'a academy mockup.webp" alt="Fosa'a Academy Mockup" loading="lazy" width="1920" height="1280" decoding="async">
-                <div class="showcase-overlay"><span>Fosa'a Academy · Éducation</span></div>
-              </div>
-
-              <!-- Item 5: Baobab Biobank Architecture (En cours) -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/dev/baobab-rsd.webp" title="Baobab Biobank &amp; RSD — Schéma d'Architecture Données (En cours)">
-                <img src="rsc/img/projets/dev/baobab-rsd.webp" alt="Baobab Biobank Architecture" loading="lazy" width="1536" height="1024" decoding="async">
-                <div class="showcase-overlay"><span>Baobab Biobank (RSD) · En cours</span></div>
-              </div>
-
-              <!-- Item 6: GMC Café Scientifique -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp" title="GMC Café Scientifique — Affiche Colloque">
-                <img src="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp" alt="Flyer GMC Café Scientifique" loading="lazy" width="1080" height="1080" decoding="async">
-                <div class="showcase-overlay"><span>GMC · Café Scientifique</span></div>
-              </div>
-
-              <!-- Item 7: Maintenance Arduino & Systèmes Embarqués -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/maintenance/tp arduino.webp" title="Maintenance & Systèmes Embarqués IoT Arduino">
-                <img src="rsc/img/projets/maintenance/tp arduino.webp" alt="Système Arduino IoT" loading="lazy" width="1920" height="1080" decoding="async">
-                <div class="showcase-overlay"><span>Arduino IoT · Systèmes Embarqués</span></div>
-              </div>
-
-              <!-- Item 8: LaboGraphie Roll-Up 3D -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp" title="LaboGraphie — Roll-up & Signalétique 3D">
-                <img src="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp" alt="Roll-up LaboGraphie" loading="lazy" width="1920" height="1152" decoding="async">
-                <div class="showcase-overlay"><span>LaboGraphie · Roll-up 3D</span></div>
-              </div>
-
-              <!-- Item 9: Infrastructure Réseaux Baies -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/Reseau & Sécu/pexels-brett-sayles-4716292.webp" title="Infrastructures Réseaux & Switchboards">
-                <img src="rsc/img/projets/Reseau & Sécu/pexels-brett-sayles-4716292.webp" alt="Baie de Brassage Réseau" loading="lazy" width="1920" height="1277" decoding="async">
-                <div class="showcase-overlay"><span>Réseau &amp; Baies de Brassage</span></div>
-              </div>
-
-              <!-- Item 10: AgroFlow Dashboard -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/card_agroflow.webp" title="AgroFlow ERP · Tableau de Bord SaaS">
-                <img src="rsc/img/projets/card_agroflow.webp" alt="AgroFlow Dashboard" loading="lazy" width="800" height="500" decoding="async">
-                <div class="showcase-overlay"><span>AgroFlow · ERP Dashboard</span></div>
-              </div>
-
-              <!-- Item 11: Sister Schola ERP Médical -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/dev/SisterSholaErp.webp" title="Sister Schola · Système d'Information Hospitalier">
-                <img src="rsc/img/projets/dev/SisterSholaErp.webp" alt="Sister Schola ERP" loading="lazy" width="1920" height="1200" decoding="async">
-                <div class="showcase-overlay"><span>Sister Schola · ERP Clinique</span></div>
-              </div>
-
-              <!-- Item 12: Acuvera Clinical Analyses -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/card_acuvera.webp" title="Acuvera Clinical · Suivi des Analyses Médicales">
-                <img src="rsc/img/projets/card_acuvera.webp" alt="Acuvera Clinical LIMS" loading="lazy" width="800" height="500" decoding="async">
-                <div class="showcase-overlay"><span>Acuvera · Laboratoire LIMS</span></div>
-              </div>
-
-              <!-- Item 13: LaboGraphie Plateforme Web -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/dev/LaboGraphie-web.webp" title="LaboGraphie · Écosystème Web Pro">
-                <img src="rsc/img/projets/dev/LaboGraphie-web.webp" alt="LaboGraphie Web" loading="lazy" width="1912" height="1038" decoding="async">
-                <div class="showcase-overlay"><span>LaboGraphie · Plateforme Web</span></div>
-              </div>
-
-              <!-- Item 14: Candace Lait de Beauté -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp" title="Candace Lait · Packaging Cosmétique">
-                <img src="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp" alt="Candace Lait de Beauté" loading="lazy" width="719" height="946" decoding="async">
-                <div class="showcase-overlay"><span>Candace Lait · Packaging</span></div>
-              </div>
-
-              <!-- Item 15: Golden Pressing Logo -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/logo golden pressing.webp" title="Golden Pressing · Logo Vectoriel & Identité">
-                <img src="rsc/img/projets/infographie/logo golden pressing.webp" alt="Golden Pressing Logo" loading="lazy" width="1920" height="1920" decoding="async">
-                <div class="showcase-overlay"><span>Golden Pressing · Logo</span></div>
-              </div>
-
-              <!-- Item 16: AllôKev Flyer Promotionnel -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/flyer allokev kev baby.webp" title="AllôKev · Campagne Commerciale & Affiche">
-                <img src="rsc/img/projets/infographie/flyer allokev kev baby.webp" alt="AllôKev Flyer" loading="lazy" width="1080" height="1080" decoding="async">
-                <div class="showcase-overlay"><span>AllôKev · Campagne Commerciale</span></div>
-              </div>
-
-              <!-- Item 17: LaboGraphie Stand & Salon -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/mockup salon projet labographie logo.webp" title="LaboGraphie · Stand d'Exposition 3D">
-                <img src="rsc/img/projets/infographie/mockup salon projet labographie logo.webp" alt="Salon LaboGraphie" loading="lazy" width="1920" height="1680" decoding="async">
-                <div class="showcase-overlay"><span>LaboGraphie · Stand 3D</span></div>
-              </div>
-
-              <!-- Item 18: Équipe LaboGraphie Terrain -->
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/perso & equipe/WhatsApp Image 2025-12-31 at 22.37.29(1).webp" title="LaboGraphie Dev · Synergie & Travail d'Équipe">
-                <img src="rsc/img/projets/perso & equipe/WhatsApp Image 2025-12-31 at 22.37.29(1).webp" alt="Équipe LaboGraphie Dev" loading="lazy" width="963" height="1280" decoding="async">
-                <div class="showcase-overlay"><span>LaboGraphie Dev · Esprit d'Équipe</span></div>
+              <div class="wall-track" aria-hidden="true">
+                <div class="wall-tile wall-tile-tall btn-zoom-img" data-img="rsc/img/projets/infographie/flyer  recruitement petit colis.webp">
+                  <img src="rsc/img/projets/infographie/flyer  recruitement petit colis.webp" srcset="rsc/img/responsive/flyer-recruitement-petit-colis-480w.webp 480w, rsc/img/responsive/flyer-recruitement-petit-colis-768w.webp 768w, rsc/img/responsive/flyer-recruitement-petit-colis-1200w.webp 1200w, rsc/img/responsive/flyer-recruitement-petit-colis-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Flyer Recrutement Petit Colis" loading="lazy" width="1772" height="1920" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t1Title">Petit Colis · Flyer Recrutement</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp">
+                  <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" srcset="rsc/img/responsive/mockupcandace-distribution-480w.webp 480w, rsc/img/responsive/mockupcandace-distribution-768w.webp 768w, rsc/img/responsive/mockupcandace-distribution-1200w.webp 1200w, rsc/img/responsive/mockupcandace-distribution-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Mockup Candace Distribution" loading="lazy" width="1920" height="1344" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t2Title">Candace Distribution · Cosmétique</span></div>
+                </div>
+                <div class="wall-tile wall-tile-tall btn-zoom-img" data-img="rsc/img/projets/infographie/flyer goldens pressing.webp">
+                  <img src="rsc/img/projets/infographie/flyer goldens pressing.webp" srcset="rsc/img/responsive/flyer-goldens-pressing-480w.webp 480w, rsc/img/responsive/flyer-goldens-pressing-768w.webp 768w, rsc/img/responsive/flyer-goldens-pressing-1200w.webp 1200w, rsc/img/responsive/flyer-goldens-pressing-1536w.webp 1536w" sizes="(max-width: 640px) 260px, 340px" alt="Flyer Golden Pressing" loading="lazy" width="1536" height="1920" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t3Title">Golden Pressing · Identité</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" data-img="rsc/img/projets/infographie/fosa'a academy mockup.webp">
+                  <img src="rsc/img/projets/infographie/fosa'a academy mockup.webp" srcset="rsc/img/responsive/fosa-a-academy-mockup-480w.webp 480w, rsc/img/responsive/fosa-a-academy-mockup-768w.webp 768w, rsc/img/responsive/fosa-a-academy-mockup-1200w.webp 1200w, rsc/img/responsive/fosa-a-academy-mockup-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Fosa'a Academy Mockup" loading="lazy" width="1920" height="1280" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t4Title">Fosa'a Academy · Éducation</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" data-img="rsc/img/projets/dev/baobab-rsd.webp">
+                  <img src="rsc/img/projets/dev/baobab-rsd.webp" srcset="rsc/img/responsive/baobab-rsd-480w.webp 480w, rsc/img/responsive/baobab-rsd-768w.webp 768w, rsc/img/responsive/baobab-rsd-1200w.webp 1200w, rsc/img/responsive/baobab-rsd-1536w.webp 1536w" sizes="(max-width: 640px) 260px, 340px" alt="Baobab Biobank Architecture" loading="lazy" width="1536" height="1024" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t5Title">Baobab Biobank (RSD) · En cours</span></div>
+                </div>
+                <div class="wall-tile wall-tile-square btn-zoom-img" data-img="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp">
+                  <img src="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp" srcset="rsc/img/responsive/flyer-gmc-cafe-scientifiue3-480w.webp 480w, rsc/img/responsive/flyer-gmc-cafe-scientifiue3-768w.webp 768w" sizes="(max-width: 640px) 260px, 340px" alt="Flyer GMC Café Scientifique" loading="lazy" width="1080" height="1080" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t6Title">GMC · Café Scientifique</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" data-img="rsc/img/projets/maintenance/tp arduino.webp">
+                  <img src="rsc/img/projets/maintenance/tp arduino.webp" srcset="rsc/img/responsive/tp-arduino-480w.webp 480w, rsc/img/responsive/tp-arduino-768w.webp 768w, rsc/img/responsive/tp-arduino-1200w.webp 1200w, rsc/img/responsive/tp-arduino-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Système Arduino IoT" loading="lazy" width="1920" height="1080" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t7Title">Arduino IoT · Prototypage</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" data-img="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp">
+                  <img src="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp" srcset="rsc/img/responsive/projet-roll-up-mockup-logo-labographie-480w.webp 480w, rsc/img/responsive/projet-roll-up-mockup-logo-labographie-768w.webp 768w, rsc/img/responsive/projet-roll-up-mockup-logo-labographie-1200w.webp 1200w, rsc/img/responsive/projet-roll-up-mockup-logo-labographie-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Roll-up LaboGraphie" loading="lazy" width="1920" height="1152" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t8Title">LaboGraphie · Roll-up 3D</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" data-img="rsc/img/illustrations/network-topology.svg">
+                  <img src="rsc/img/illustrations/network-topology.svg" alt="Topologie Réseau L2/L3 et Segmentation VLAN" loading="lazy" width="1200" height="800" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t9Title">Topologie L2/L3 · VLAN</span></div>
+                </div>
               </div>
             </div>
 
-            <!-- Duplication pour boucle infinie sans saccade -->
-            <div class="showcase-track" aria-hidden="true">
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/flyer  recruitement petit colis.webp">
-                <img src="rsc/img/projets/infographie/flyer  recruitement petit colis.webp" alt="Flyer Recrutement Petit Colis" loading="lazy" width="1772" height="1920" decoding="async">
-                <div class="showcase-overlay"><span>Petit Colis · Flyer Recrutement</span></div>
+            <!-- Piste 2 : Défilement opposé vers la droite (9 œuvres + duplicata fluide) -->
+            <div class="wall-row wall-row-reverse">
+              <div class="wall-track">
+                <div class="wall-tile wall-tile-wide btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/card_agroflow.webp" title="AgroFlow ERP · Tableau de Bord SaaS">
+                  <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 640px) 260px, 340px" alt="AgroFlow Dashboard" loading="lazy" width="800" height="500" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t10Cat">SaaS ERP</span><span class="wall-tile-title" data-i18n="wall.t10Title">AgroFlow · ERP Dashboard</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/dev/SisterSholaErp.webp" title="Sister Schola · Système d'Information Hospitalier">
+                  <img src="rsc/img/projets/dev/SisterSholaErp.webp" srcset="rsc/img/responsive/sistersholaerp-480w.webp 480w, rsc/img/responsive/sistersholaerp-768w.webp 768w, rsc/img/responsive/sistersholaerp-1200w.webp 1200w, rsc/img/responsive/sistersholaerp-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Sister Schola ERP" loading="lazy" width="1920" height="1200" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t11Cat">Santé &amp; LIMS</span><span class="wall-tile-title" data-i18n="wall.t11Title">Sister Schola · ERP Clinique</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide thumb-dark-ui btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/card_acuvera.webp" title="Acuvera Clinical · Suivi des Analyses Médicales">
+                  <img src="rsc/img/projets/card_acuvera.webp" srcset="rsc/img/responsive/card-acuvera-480w.webp 480w, rsc/img/responsive/card-acuvera-768w.webp 768w" sizes="(max-width: 640px) 260px, 340px" alt="Acuvera Clinical LIMS" loading="lazy" width="800" height="500" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t12Cat">Portail Biomédical</span><span class="wall-tile-title" data-i18n="wall.t12Title">Acuvera · Laboratoire LIMS</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/dev/LaboGraphie-web.webp" title="LaboGraphie · Écosystème Web Pro">
+                  <img src="rsc/img/projets/dev/LaboGraphie-web.webp" srcset="rsc/img/responsive/labographie-web-480w.webp 480w, rsc/img/responsive/labographie-web-768w.webp 768w, rsc/img/responsive/labographie-web-1200w.webp 1200w, rsc/img/responsive/labographie-web-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="LaboGraphie Web" loading="lazy" width="1912" height="1038" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t13Cat">Collectif Tech</span><span class="wall-tile-title" data-i18n="wall.t13Title">LaboGraphie · Plateforme Web</span></div>
+                </div>
+                <div class="wall-tile wall-tile-tall btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp" title="Candace Lait · Packaging Cosmétique">
+                  <img src="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp" srcset="rsc/img/responsive/flyer-produit-candace-lait-de-beaute-480w.webp 480w" sizes="(max-width: 640px) 260px, 340px" alt="Candace Lait de Beauté" loading="lazy" width="719" height="946" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t14Cat">Affiche Produit</span><span class="wall-tile-title" data-i18n="wall.t14Title">Candace Lait · Packaging</span></div>
+                </div>
+                <div class="wall-tile wall-tile-square btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/logo golden pressing.webp" title="Golden Pressing · Logo Vectoriel & Identité">
+                  <img src="rsc/img/projets/infographie/logo golden pressing.webp" srcset="rsc/img/responsive/logo-golden-pressing-480w.webp 480w, rsc/img/responsive/logo-golden-pressing-768w.webp 768w, rsc/img/responsive/logo-golden-pressing-1200w.webp 1200w, rsc/img/responsive/logo-golden-pressing-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Golden Pressing Logo" loading="lazy" width="1920" height="1920" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t15Cat">Logotype</span><span class="wall-tile-title" data-i18n="wall.t15Title">Golden Pressing · Logo</span></div>
+                </div>
+                <div class="wall-tile wall-tile-square btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/flyer allokev kev baby.webp" title="AllôKev · Campagne Commerciale & Affiche">
+                  <img src="rsc/img/projets/infographie/flyer allokev kev baby.webp" srcset="rsc/img/responsive/flyer-allokev-kev-baby-480w.webp 480w, rsc/img/responsive/flyer-allokev-kev-baby-768w.webp 768w" sizes="(max-width: 640px) 260px, 340px" alt="AllôKev Flyer" loading="lazy" width="1080" height="1080" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t16Cat">Social &amp; Print</span><span class="wall-tile-title" data-i18n="wall.t16Title">AllôKev · Campagne Commerciale</span></div>
+                </div>
+                <div class="wall-tile wall-tile-square btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/mockup salon projet labographie logo.webp" title="LaboGraphie · Stand d'Exposition 3D">
+                  <img src="rsc/img/projets/infographie/mockup salon projet labographie logo.webp" srcset="rsc/img/responsive/mockup-salon-projet-labographie-logo-480w.webp 480w, rsc/img/responsive/mockup-salon-projet-labographie-logo-768w.webp 768w, rsc/img/responsive/mockup-salon-projet-labographie-logo-1200w.webp 1200w, rsc/img/responsive/mockup-salon-projet-labographie-logo-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Salon LaboGraphie" loading="lazy" width="1920" height="1680" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t17Cat">Scénographie 3D</span><span class="wall-tile-title" data-i18n="wall.t17Title">LaboGraphie · Stand 3D</span></div>
+                </div>
+                <div class="wall-tile wall-tile-tall btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/perso & equipe/WhatsApp Image 2025-12-31 at 22.37.29(1).webp" title="LaboGraphie Dev · Synergie & Travail d'Équipe">
+                  <img src="rsc/img/projets/perso & equipe/WhatsApp Image 2025-12-31 at 22.37.29(1).webp" srcset="rsc/img/responsive/whatsapp-image-2025-12-31-at-22-37-29-1-480w.webp 480w, rsc/img/responsive/whatsapp-image-2025-12-31-at-22-37-29-1-768w.webp 768w" sizes="(max-width: 640px) 260px, 340px" alt="Équipe LaboGraphie Dev" loading="lazy" width="963" height="1280" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-cat" data-i18n="wall.t18Cat">Collectif &amp; Terrain</span><span class="wall-tile-title" data-i18n="wall.t18Title">LaboGraphie Dev · Esprit d'Équipe</span></div>
+                </div>
               </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp">
-                <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" alt="Mockup Candace Distribution" loading="lazy" width="1920" height="1344" decoding="async">
-                <div class="showcase-overlay"><span>Candace Distribution · Cosmétique</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/flyer goldens pressing.webp">
-                <img src="rsc/img/projets/infographie/flyer goldens pressing.webp" alt="Flyer Golden Pressing" loading="lazy" width="1536" height="1920" decoding="async">
-                <div class="showcase-overlay"><span>Golden Pressing · Identité</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/fosa'a academy mockup.webp">
-                <img src="rsc/img/projets/infographie/fosa'a academy mockup.webp" alt="Fosa'a Academy Mockup" loading="lazy" width="1920" height="1280" decoding="async">
-                <div class="showcase-overlay"><span>Fosa'a Academy · Éducation</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/dev/baobab-rsd.webp">
-                <img src="rsc/img/projets/dev/baobab-rsd.webp" alt="Baobab Biobank Architecture" loading="lazy" width="1536" height="1024" decoding="async">
-                <div class="showcase-overlay"><span>Baobab Biobank (RSD) · En cours</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp">
-                <img src="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp" alt="Flyer GMC Café Scientifique" loading="lazy" width="1080" height="1080" decoding="async">
-                <div class="showcase-overlay"><span>GMC · Café Scientifique</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/maintenance/tp arduino.webp">
-                <img src="rsc/img/projets/maintenance/tp arduino.webp" alt="Système Arduino IoT" loading="lazy" width="1920" height="1080" decoding="async">
-                <div class="showcase-overlay"><span>Arduino IoT · Systèmes Embarqués</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp">
-                <img src="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp" alt="Roll-up LaboGraphie" loading="lazy" width="1920" height="1152" decoding="async">
-                <div class="showcase-overlay"><span>LaboGraphie · Roll-up 3D</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/Reseau & Sécu/pexels-brett-sayles-4716292.webp">
-                <img src="rsc/img/projets/Reseau & Sécu/pexels-brett-sayles-4716292.webp" alt="Baie de Brassage Réseau" loading="lazy" width="1920" height="1277" decoding="async">
-                <div class="showcase-overlay"><span>Réseau &amp; Baies de Brassage</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/card_agroflow.webp">
-                <img src="rsc/img/projets/card_agroflow.webp" alt="AgroFlow Dashboard" loading="lazy" width="800" height="500" decoding="async">
-                <div class="showcase-overlay"><span>AgroFlow · ERP Dashboard</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/dev/SisterSholaErp.webp">
-                <img src="rsc/img/projets/dev/SisterSholaErp.webp" alt="Sister Schola ERP" loading="lazy" width="1920" height="1200" decoding="async">
-                <div class="showcase-overlay"><span>Sister Schola · ERP Clinique</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/card_acuvera.webp">
-                <img src="rsc/img/projets/card_acuvera.webp" alt="Acuvera Clinical LIMS" loading="lazy" width="800" height="500" decoding="async">
-                <div class="showcase-overlay"><span>Acuvera · Laboratoire LIMS</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/dev/LaboGraphie-web.webp">
-                <img src="rsc/img/projets/dev/LaboGraphie-web.webp" alt="LaboGraphie Web" loading="lazy" width="1912" height="1038" decoding="async">
-                <div class="showcase-overlay"><span>LaboGraphie · Plateforme Web</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp">
-                <img src="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp" alt="Candace Lait de Beauté" loading="lazy" width="719" height="946" decoding="async">
-                <div class="showcase-overlay"><span>Candace Lait · Packaging</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/logo golden pressing.webp">
-                <img src="rsc/img/projets/infographie/logo golden pressing.webp" alt="Golden Pressing Logo" loading="lazy" width="1920" height="1920" decoding="async">
-                <div class="showcase-overlay"><span>Golden Pressing · Logo</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/flyer allokev kev baby.webp">
-                <img src="rsc/img/projets/infographie/flyer allokev kev baby.webp" alt="AllôKev Flyer" loading="lazy" width="1080" height="1080" decoding="async">
-                <div class="showcase-overlay"><span>AllôKev · Campagne Commerciale</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/infographie/mockup salon projet labographie logo.webp">
-                <img src="rsc/img/projets/infographie/mockup salon projet labographie logo.webp" alt="Salon LaboGraphie" loading="lazy" width="1920" height="1680" decoding="async">
-                <div class="showcase-overlay"><span>LaboGraphie · Stand 3D</span></div>
-              </div>
-              <div class="showcase-item btn-zoom-img" data-img="rsc/img/projets/perso & equipe/WhatsApp Image 2025-12-31 at 22.37.29(1).webp">
-                <img src="rsc/img/projets/perso & equipe/WhatsApp Image 2025-12-31 at 22.37.29(1).webp" alt="Équipe LaboGraphie Dev" loading="lazy" width="963" height="1280" decoding="async">
-                <div class="showcase-overlay"><span>LaboGraphie Dev · Esprit d'Équipe</span></div>
+              <div class="wall-track" aria-hidden="true">
+                <div class="wall-tile wall-tile-wide btn-zoom-img" data-img="rsc/img/projets/card_agroflow.webp">
+                  <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 640px) 260px, 340px" alt="AgroFlow Dashboard" loading="lazy" width="800" height="500" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t10Title">AgroFlow · ERP Dashboard</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" data-img="rsc/img/projets/dev/SisterSholaErp.webp">
+                  <img src="rsc/img/projets/dev/SisterSholaErp.webp" srcset="rsc/img/responsive/sistersholaerp-480w.webp 480w, rsc/img/responsive/sistersholaerp-768w.webp 768w, rsc/img/responsive/sistersholaerp-1200w.webp 1200w, rsc/img/responsive/sistersholaerp-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Sister Schola ERP" loading="lazy" width="1920" height="1200" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t11Title">Sister Schola · ERP Clinique</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide thumb-dark-ui btn-zoom-img" data-img="rsc/img/projets/card_acuvera.webp">
+                  <img src="rsc/img/projets/card_acuvera.webp" srcset="rsc/img/responsive/card-acuvera-480w.webp 480w, rsc/img/responsive/card-acuvera-768w.webp 768w" sizes="(max-width: 640px) 260px, 340px" alt="Acuvera Clinical LIMS" loading="lazy" width="800" height="500" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t12Title">Acuvera · Laboratoire LIMS</span></div>
+                </div>
+                <div class="wall-tile wall-tile-wide btn-zoom-img" data-img="rsc/img/projets/dev/LaboGraphie-web.webp">
+                  <img src="rsc/img/projets/dev/LaboGraphie-web.webp" srcset="rsc/img/responsive/labographie-web-480w.webp 480w, rsc/img/responsive/labographie-web-768w.webp 768w, rsc/img/responsive/labographie-web-1200w.webp 1200w, rsc/img/responsive/labographie-web-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="LaboGraphie Web" loading="lazy" width="1912" height="1038" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t13Title">LaboGraphie · Plateforme Web</span></div>
+                </div>
+                <div class="wall-tile wall-tile-tall btn-zoom-img" data-img="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp">
+                  <img src="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp" srcset="rsc/img/responsive/flyer-produit-candace-lait-de-beaute-480w.webp 480w" sizes="(max-width: 640px) 260px, 340px" alt="Candace Lait de Beauté" loading="lazy" width="719" height="946" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t14Title">Candace Lait · Packaging</span></div>
+                </div>
+                <div class="wall-tile wall-tile-square btn-zoom-img" data-img="rsc/img/projets/infographie/logo golden pressing.webp">
+                  <img src="rsc/img/projets/infographie/logo golden pressing.webp" srcset="rsc/img/responsive/logo-golden-pressing-480w.webp 480w, rsc/img/responsive/logo-golden-pressing-768w.webp 768w, rsc/img/responsive/logo-golden-pressing-1200w.webp 1200w, rsc/img/responsive/logo-golden-pressing-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Golden Pressing Logo" loading="lazy" width="1920" height="1920" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t15Title">Golden Pressing · Logo</span></div>
+                </div>
+                <div class="wall-tile wall-tile-square btn-zoom-img" data-img="rsc/img/projets/infographie/flyer allokev kev baby.webp">
+                  <img src="rsc/img/projets/infographie/flyer allokev kev baby.webp" srcset="rsc/img/responsive/flyer-allokev-kev-baby-480w.webp 480w, rsc/img/responsive/flyer-allokev-kev-baby-768w.webp 768w" sizes="(max-width: 640px) 260px, 340px" alt="AllôKev Flyer" loading="lazy" width="1080" height="1080" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t16Title">AllôKev · Campagne Commerciale</span></div>
+                </div>
+                <div class="wall-tile wall-tile-square btn-zoom-img" data-img="rsc/img/projets/infographie/mockup salon projet labographie logo.webp">
+                  <img src="rsc/img/projets/infographie/mockup salon projet labographie logo.webp" srcset="rsc/img/responsive/mockup-salon-projet-labographie-logo-480w.webp 480w, rsc/img/responsive/mockup-salon-projet-labographie-logo-768w.webp 768w, rsc/img/responsive/mockup-salon-projet-labographie-logo-1200w.webp 1200w, rsc/img/responsive/mockup-salon-projet-labographie-logo-1600w.webp 1600w" sizes="(max-width: 640px) 260px, 340px" alt="Salon LaboGraphie" loading="lazy" width="1920" height="1680" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t17Title">LaboGraphie · Stand 3D</span></div>
+                </div>
+                <div class="wall-tile wall-tile-tall btn-zoom-img" data-img="rsc/img/projets/perso & equipe/WhatsApp Image 2025-12-31 at 22.37.29(1).webp">
+                  <img src="rsc/img/projets/perso & equipe/WhatsApp Image 2025-12-31 at 22.37.29(1).webp" srcset="rsc/img/responsive/whatsapp-image-2025-12-31-at-22-37-29-1-480w.webp 480w, rsc/img/responsive/whatsapp-image-2025-12-31-at-22-37-29-1-768w.webp 768w" sizes="(max-width: 640px) 260px, 340px" alt="Équipe LaboGraphie Dev" loading="lazy" width="963" height="1280" decoding="async">
+                  <div class="wall-tile-overlay"><span class="wall-tile-title" data-i18n="wall.t18Title">LaboGraphie Dev · Esprit d'Équipe</span></div>
+                </div>
               </div>
             </div>
           </div>
@@ -900,63 +829,56 @@
     </section>
 
     <!-- =========================================================================
-         7. SECTION TÉMOIGNAGES — CEUX QUI M'ONT FAIT CONFIANCE (Figma 1:1)
+         7. SECTION TÉMOIGNAGES — RECOMMANDATIONS
          Professeur Edii, Marlyse, Chanceline, M. ABDOU, FUNGA Gautier, Powo Arnold
          ========================================================================= -->
     <section class="testimonials-section" id="testimonials">
       <div class="container">
-        <div class="testimonials-black-card">
+        <div class="testimonials-black-card" data-reveal="zoom">
           
           <div class="testi-header">
-            <div class="testi-badge-doodle">
-              <span class="doodle-star">✦</span>
-              <span class="doodle-curve">⌒</span>
-            </div>
+            <div class="section-index-center"><span class="studio-index studio-index-light" data-i18n="studio.idx05">05 / RETOURS</span></div>
             <h2 class="testi-title">
               <span data-i18n="testi.titlePre">Ceux qui m'ont</span> <br>
               <span class="text-orange" data-i18n="testi.titleOrange">fait confiance</span>
             </h2>
             <p class="testi-subtitle" data-i18n="testi.sub">
-              Retours et appréciations d'enseignants-chercheurs, d'inspecteurs, de collaborateurs tech et de dirigeants ayant validé ma rigueur d'ingénierie.
+              Retours d'enseignants, de clients et de collègues avec qui j'ai travaillé sur des projets logiciels et visuels.
             </p>
           </div>
 
           <!-- Contrôles du défilement automatique -->
           <div class="testi-controls-row">
-            <button class="testi-nav-btn" id="btnTestiPrev" aria-label="Témoignage précédent">&larr;</button>
-            <div class="testi-autoplay-indicator" id="testiAutoplayStatus" title="Défilement automatique actif">
-              <span class="testi-pulse-indicator"></span>
-              <span class="testi-indicator-text" data-i18n="testi.autoScroll">Auto-scroll actif</span>
+            <button type="button" class="testi-nav-btn" id="btnTestiPrev" aria-label="Témoignage précédent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+            <div class="testi-progress-group" aria-live="polite">
+              <span class="testi-counter" id="testiCounter">01 / 06</span>
+              <span class="testi-progress-track" aria-hidden="true"><span class="testi-progress-fill" id="testiProgressFill"></span></span>
             </div>
-            <button class="testi-nav-btn" id="btnTestiNext" aria-label="Témoignage suivant">&rarr;</button>
+            <button type="button" class="testi-nav-btn" id="btnTestiNext" aria-label="Témoignage suivant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
           </div>
 
-          <!-- Piste de défilement des témoignages (6 témoignages réels) dans un viewport masqué -->
+          <!-- Piste de défilement des témoignages dans un viewport masqué -->
           <div class="testimonials-slider-viewport" id="testiViewport">
             <div class="testimonials-slider-track" id="testiTrack">
             
             <!-- Carte 1 : Professeur Edii -->
             <div class="testi-card active" data-testi="0">
-              <div class="quote-bg-glyph">“</div>
+              <div class="quote-bg-glyph" aria-hidden="true">“</div>
               <div class="testi-user-row">
                 <div class="testi-avatar-placeholder">PE</div>
                 <div class="testi-user-info">
                   <h4 class="testi-name">Professeur Edii</h4>
-                  <span class="testi-role" data-i18n="testi.t1Role">Professeur Réseaux &amp; Sécurité</span>
+                  <span class="testi-role" data-i18n="testi.t1Role">Enseignant Réseaux &amp; Sécurité</span>
                 </div>
               </div>
-              <div class="testi-stars-row">
-                <span class="stars-gold">★★★★★</span>
-                <span class="rating-num">5.0</span>
-              </div>
               <p class="testi-text" data-i18n="testi.t1Text">
-                « Jordan démontre une compréhension remarquable des architectures réseaux, de la sécurité applicative et du travail d'équipe. Un technologue méthodique, rigoureux et autonome dans l'exécution de ses projets. »
+                Jordan maîtrise bien les bases réseau et la sécurité applicative. Sur les travaux pratiques comme en équipe, il reste méthodique et va au bout de ce qu'il entreprend.
               </p>
             </div>
 
             <!-- Carte 2 : M. ABDOU -->
             <div class="testi-card" data-testi="1">
-              <div class="quote-bg-glyph">“</div>
+              <div class="quote-bg-glyph" aria-hidden="true">“</div>
               <div class="testi-user-row">
                 <div class="testi-avatar-placeholder">MA</div>
                 <div class="testi-user-info">
@@ -964,18 +886,14 @@
                   <span class="testi-role" data-i18n="testi.t2Role">IPN de Mathématiques · MINESEC</span>
                 </div>
               </div>
-              <div class="testi-stars-row">
-                <span class="stars-gold">★★★★★</span>
-                <span class="rating-num">5.0</span>
-              </div>
               <p class="testi-text" data-i18n="testi.t2Text">
-                « Une rigueur logique et un esprit d'analyse exceptionnels hérités de son parcours en mathématiques. Jordan sait traduire des abstractions complexes en solutions logicielles opérationnelles. »
+                Son passage par les mathématiques se ressent dans sa façon de poser un problème avant de coder. Il structure clairement sa logique et livre des outils propres.
               </p>
             </div>
 
             <!-- Carte 3 : FUNGA Gautier (Petit Colis) -->
             <div class="testi-card" data-testi="2">
-              <div class="quote-bg-glyph">“</div>
+              <div class="quote-bg-glyph" aria-hidden="true">“</div>
               <div class="testi-user-row">
                 <div class="testi-avatar-placeholder">FG</div>
                 <div class="testi-user-info">
@@ -983,18 +901,14 @@
                   <span class="testi-role" data-i18n="testi.t3Role">Fondateur · Petit Colis</span>
                 </div>
               </div>
-              <div class="testi-stars-row">
-                <span class="stars-gold">★★★★★</span>
-                <span class="rating-num">5.0</span>
-              </div>
               <p class="testi-text" data-i18n="testi.t3Text">
-                « Pour la communication visuelle et nos campagnes de recrutement chez Petit Colis, le travail infographique et l'écoute de Jordan ont été déterminants. Travail rapide, soigné et très professionnel. »
+                Jordan a réalisé nos visuels de recrutement et de communication pour Petit Colis. Il a vite compris notre besoin, respecté les délais et proposé des supports propres.
               </p>
             </div>
 
             <!-- Carte 4 : Marlyse (Polytech Yaoundé) -->
             <div class="testi-card" data-testi="3">
-              <div class="quote-bg-glyph">“</div>
+              <div class="quote-bg-glyph" aria-hidden="true">“</div>
               <div class="testi-user-row">
                 <div class="testi-avatar-placeholder">MY</div>
                 <div class="testi-user-info">
@@ -1002,18 +916,14 @@
                   <span class="testi-role" data-i18n="testi.t4Role">Élève Ingénieur · Polytech Yaoundé</span>
                 </div>
               </div>
-              <div class="testi-stars-row">
-                <span class="stars-gold">★★★★★</span>
-                <span class="rating-num">5.0</span>
-              </div>
               <p class="testi-text" data-i18n="testi.t4Text">
-                « Collaborer avec Jordan est un véritable plaisir : sa capacité d'analyse, son souci du détail et sa rigueur mathématique font toute la différence sur des modélisations logicielles pointues. »
+                On a travaillé ensemble sur plusieurs modélisations : Jordan est carré sur les détails, patient dans les revues et fiable quand il faut livrer une maquette ou un schéma.
               </p>
             </div>
 
             <!-- Carte 5 : Chanceline (Egesol SARL) -->
             <div class="testi-card" data-testi="4">
-              <div class="quote-bg-glyph">“</div>
+              <div class="quote-bg-glyph" aria-hidden="true">“</div>
               <div class="testi-user-row">
                 <div class="testi-avatar-placeholder">CS</div>
                 <div class="testi-user-info">
@@ -1021,31 +931,23 @@
                   <span class="testi-role" data-i18n="testi.t5Role">Direction · Egesol SARL</span>
                 </div>
               </div>
-              <div class="testi-stars-row">
-                <span class="stars-gold">★★★★★</span>
-                <span class="rating-num">5.0</span>
-              </div>
               <p class="testi-text" data-i18n="testi.t5Text">
-                « Jordan allie créativité graphique percutante et précision technique. Les supports visuels et solutions conçus pour notre structure ont parfaitement répondu à nos exigences de professionnalisme. »
+                Les supports visuels conçus pour notre entreprise correspondaient bien à l'image sobre que nous voulions renvoyer. Échanges fluides et retouches rapides.
               </p>
             </div>
 
             <!-- Carte 6 : Powo Arnold (Data Analyst) -->
             <div class="testi-card" data-testi="5">
-              <div class="quote-bg-glyph">“</div>
+              <div class="quote-bg-glyph" aria-hidden="true">“</div>
               <div class="testi-user-row">
                 <div class="testi-avatar-placeholder">PA</div>
                 <div class="testi-user-info">
                   <h4 class="testi-name">Powo Arnold</h4>
-                  <span class="testi-role" data-i18n="testi.t6Role">Data Analyst · Systèmes de Données</span>
+                  <span class="testi-role" data-i18n="testi.t6Role">Data Analyst</span>
                 </div>
               </div>
-              <div class="testi-stars-row">
-                <span class="stars-gold">★★★★★</span>
-                <span class="rating-num">5.0</span>
-              </div>
               <p class="testi-text" data-i18n="testi.t6Text">
-                « La structuration des bases de données SQL et la modélisation de données réalisées par Jordan sur les plateformes ERP sont d'une clarté exemplaire. Travailler sur ses pipelines de données est un régal. »
+                Ses schémas SQL et la structuration des tables sur ses prototypes ERP sont propres et bien normalisés, ce qui facilite vraiment l'exploitation des données derrière.
               </p>
             </div>
 
@@ -1067,42 +969,39 @@
     </section>
 
     <!-- =========================================================================
-         8. SECTION "UN PROJET EN TÊTE ? DISCUTONS-EN" (Image 6 Figma)
+         8. SECTION "UN PROJET EN TÊTE ?" — PRISE DE BRIEF
          ========================================================================= -->
     <section class="discuss-section">
-      <div class="container discuss-container">
+      <div class="container discuss-container" data-reveal="fade-up">
         
         <h2 class="discuss-headline">
           <span data-i18n="discuss.headPre">Vous avez une idée de projet ?</span> <br>
           <span class="text-orange" data-i18n="discuss.headOrange">Discutons de votre projet</span>
         </h2>
 
-        <!-- Pilule de souscription / contact direct Figma 1:1 -->
-        <form class="discuss-pill-form" onsubmit="event.preventDefault(); window.location.href='mailto:ndejordanloic@gmail.com?subject=Idée de Projet&body=Bonjour Jordan,';">
+        <!-- Redirection directe vers le brief de contact -->
+        <form class="discuss-pill-form" id="discussPillForm">
           <div class="pill-input-icon">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A0A0A0" stroke-width="2">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
+            <i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i>
           </div>
-          <input type="email" placeholder="Entrez votre adresse email..." class="discuss-email-input" required data-i18n-placeholder="discuss.placeholder" aria-label="Votre adresse email" data-i18n-aria-label="aria.newsletterEmail">
+          <input type="email" id="discussEmailInput" placeholder="Entrez votre adresse email..." class="discuss-email-input" required data-i18n-placeholder="discuss.placeholder" aria-label="Votre adresse email" data-i18n-aria-label="aria.newsletterEmail">
           <button type="submit" class="discuss-submit-btn" data-i18n="discuss.sendBtn">Envoyer</button>
         </form>
 
         <!-- Métriques de confiance issues du CV -->
         <div class="discuss-trust-badges">
           <div class="trust-badge-item">
-            <span class="trust-icon">✨</span>
+            <span class="trust-icon"><i class="ph-duotone ph-compass-tool" aria-hidden="true"></i></span>
             <span><strong>Méthode</strong> <span data-i18n="discuss.b1">Conception &amp; Rigueur Qualité</span></span>
           </div>
           <div class="trust-divider"></div>
           <div class="trust-badge-item">
-            <span class="trust-icon">🏆</span>
+            <span class="trust-icon"><i class="ph-duotone ph-medal" aria-hidden="true"></i></span>
             <span><strong>Palme d'Or</strong> <span data-i18n="discuss.b2">Concours National</span></span>
           </div>
           <div class="trust-divider"></div>
           <div class="trust-badge-item">
-            <span class="trust-icon">🛡️</span>
+            <span class="trust-icon"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i></span>
             <span><strong data-i18n="discuss.b3Cert">Certifié</strong> <span data-i18n="discuss.b3">Marketing Digital (Google)</span></span>
           </div>
 
@@ -1112,119 +1011,79 @@
     </section>
 
     <!-- =========================================================================
-         9. BANNER MARQUEE ORANGE INCLINÉ (Image 6 Figma)
-         ========================================================================= -->
-    <section class="marquee-ribbon-section">
-      <div class="marquee-ribbon-track">
-        <div class="marquee-content">
-          <span>Génie Logiciel</span> <span class="star-sep">✦</span>
-          <span>Bases de Données SQL</span> <span class="star-sep">✦</span>
-          <span>Infographie &amp; Logos</span> <span class="star-sep">✦</span>
-          <span>Petit Colis</span> <span class="star-sep">✦</span>
-          <span>AgroFlow ERP</span> <span class="star-sep">✦</span>
-          <span>Maintenance &amp; Réseaux</span> <span class="star-sep">✦</span>
-          <span>Systèmes Embarqués IoT</span> <span class="star-sep">✦</span>
-          <span>Palme d'Or National</span> <span class="star-sep">✦</span>
-          <span>Certifié Marketing Digital Google</span> <span class="star-sep">✦</span>
-          <span>Français · Anglais · Japonais</span> <span class="star-sep">✦</span>
-        </div>
-        <div class="marquee-content" aria-hidden="true">
-          <span>Génie Logiciel</span> <span class="star-sep">✦</span>
-          <span>Bases de Données SQL</span> <span class="star-sep">✦</span>
-          <span>Infographie &amp; Logos</span> <span class="star-sep">✦</span>
-          <span>Petit Colis</span> <span class="star-sep">✦</span>
-          <span>AgroFlow ERP</span> <span class="star-sep">✦</span>
-          <span>Maintenance &amp; Réseaux</span> <span class="star-sep">✦</span>
-          <span>Systèmes Embarqués IoT</span> <span class="star-sep">✦</span>
-          <span>Palme d'Or National</span> <span class="star-sep">✦</span>
-          <span>Certifié Marketing Digital Google</span> <span class="star-sep">✦</span>
-          <span>Français · Anglais · Japonais</span> <span class="star-sep">✦</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         10. SECTION "ARTICLES & PUBLICATIONS" (Image 7 Figma)
+         9. SECTION "ARTICLES & PUBLICATIONS" — RETOURS TECHNIQUES
          ========================================================================= -->
     <section class="blog-section" id="blog">
       <div class="container">
         
         <div class="blog-top-bar">
+          <div><span class="studio-index" data-i18n="studio.idx06">06 / JOURNAL</span>
           <h2 class="blog-heading">
             <span data-i18n="blog.headPre">Mes articles &amp;</span> <br>
             <span class="text-orange" data-i18n="blog.headOrange">publications</span>
-          </h2>
+          </h2></div>
           <a href="blog.html" class="btn-see-all" data-i18n="portfolio.seeAll">Voir tout</a>
         </div>
 
         <div class="blog-grid">
           
           <!-- Article 1 -->
-          <article class="blog-card">
+          <article class="blog-card" data-reveal="fade-up">
             <div class="blog-img-wrap">
-              <img src="rsc/img/blog_architecture.webp" alt="Architecture & UI/UX" class="blog-img" loading="lazy" width="1000" height="667" decoding="async">
+              <img src="rsc/img/blog_architecture.webp" srcset="rsc/img/responsive/blog-architecture-480w.webp 480w, rsc/img/responsive/blog-architecture-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="Architecture & UI/UX" class="blog-img" loading="lazy" width="1000" height="667" decoding="async">
               <span class="blog-tag-pill" data-i18n="blog.a1Tag">Génie Logiciel</span>
             </div>
             <div class="blog-meta-row">
               <span class="blog-dot-orange">●</span>
               <span class="blog-author">NDE Jordan L.</span>
               <span class="blog-sep">•</span>
-              <span class="blog-date">10 Nov, 2026</span>
+              <span class="blog-date">18 Oct, 2026</span>
             </div>
             <h3 class="blog-title" data-i18n="blog.a1Title">
-              Dans les coulisses de l'architecture logicielle : concevoir des systèmes modulaires et scalables
+              Concevoir une application web modulaire adaptée aux connexions intermittentes
             </h3>
             <a href="article-detail.html?id=architecture-modulaire" class="blog-arrow-btn" aria-label="Lire l'article">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
+              <svg class="inline-arrow-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
           </article>
 
           <!-- Article 2 : AgroFlow ERP -->
-          <article class="blog-card">
+          <article class="blog-card" data-reveal="fade-up">
             <div class="blog-img-wrap">
-              <img src="rsc/img/projets/card_agroflow.webp" alt="AgroFlow ERP" class="blog-img" loading="lazy" width="800" height="500" decoding="async">
+              <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="AgroFlow ERP" class="blog-img" loading="lazy" width="800" height="500" decoding="async">
               <span class="blog-tag-pill" data-i18n="blog.a2Tag">AgriTech &amp; ERP</span>
             </div>
             <div class="blog-meta-row">
               <span class="blog-dot-orange">●</span>
               <span class="blog-author">NDE Jordan L.</span>
               <span class="blog-sep">•</span>
-              <span class="blog-date">09 Oct, 2026</span>
+              <span class="blog-date">24 Sept, 2026</span>
             </div>
             <h3 class="blog-title" data-i18n="blog.a2Title">
-              AgroFlow ERP : digitaliser la gestion des parcelles et la traçabilité en Afrique subsaharienne
+              AgroFlow ERP : modéliser les parcelles et le suivi des récoltes en SQL
             </h3>
             <a href="article-detail.html?id=agroflow-erp" class="blog-arrow-btn" aria-label="Lire l'article">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
+              <svg class="inline-arrow-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
           </article>
 
           <!-- Article 3 : Sister Schola ERP -->
-          <article class="blog-card">
+          <article class="blog-card" data-reveal="fade-up">
             <div class="blog-img-wrap">
-              <img src="rsc/img/projets/dev/SisterSholaErp.webp" alt="Sister Schola ERP Médical" class="blog-img" loading="lazy" width="1920" height="1200" decoding="async">
+              <img src="rsc/img/projets/dev/SisterSholaErp.webp" srcset="rsc/img/responsive/sistersholaerp-480w.webp 480w, rsc/img/responsive/sistersholaerp-768w.webp 768w, rsc/img/responsive/sistersholaerp-1200w.webp 1200w, rsc/img/responsive/sistersholaerp-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="Sister Schola ERP Médical" class="blog-img" loading="lazy" width="1920" height="1200" decoding="async">
               <span class="blog-tag-pill" data-i18n="blog.a3Tag">Systèmes Médicaux</span>
             </div>
             <div class="blog-meta-row">
               <span class="blog-dot-orange">●</span>
               <span class="blog-author">NDE Jordan L.</span>
               <span class="blog-sep">•</span>
-              <span class="blog-date">18 Août, 2026</span>
+              <span class="blog-date">12 Août, 2026</span>
             </div>
             <h3 class="blog-title" data-i18n="blog.a3Title">
-              Sister Schola : dossier patient informatisé et intégrité des flux cliniques hospitaliers
+              Sister Schola : structurer le dossier patient et le suivi de laboratoire
             </h3>
             <a href="article-detail.html?id=sister-schola" class="blog-arrow-btn" aria-label="Lire l'article">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
+              <svg class="inline-arrow-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
           </article>
 
@@ -1235,19 +1094,16 @@
   </main>
 
   <!-- =========================================================================
-       FOOTER PARTAGÉ UNIFIÉ (Figma 1:1)
+       PIED DE PAGE UNIFIÉ
        ========================================================================= -->
   <footer class="connect-footer-section" id="contact">
     <div class="container">
       <div class="footer-dark-card">
         <div class="footer-top-header">
           <h2 class="connect-title" data-i18n="footer.connectTitle">Connectons-nous ici</h2>
-          <a href="contact.html" class="btn-hire-orange magnetic">
+          <a href="contact.html" class="btn-hire-orange">
             <span data-i18n="footer.hireBtn">Lancer un projet</span>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+            <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
           </a>
         </div>
 
@@ -1267,18 +1123,16 @@
               </p>
               <div class="footer-social-icons">
                 <a href="https://github.com/Nadroj-ciol" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  <i class="ph-duotone ph-github-logo ph-anim-tilt" aria-hidden="true"></i>
                 </a>
                 <a href="https://www.linkedin.com/in/jordan-lo%C3%AFc-nde-63b041427/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  <i class="ph-duotone ph-linkedin-logo ph-anim-tilt" aria-hidden="true"></i>
                 </a>
                 <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20j'ai%20consult%C3%A9%20votre%20portfolio%20et%20souhaite%20%C3%A9changer%20avec%20vous%20concernant%20un%20projet." target="_blank" rel="noopener noreferrer" class="social-circle social-whatsapp" aria-label="WhatsApp Jordan L.">
-                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                  </svg>
+                  <i class="ph-duotone ph-whatsapp-logo ph-anim-tilt" aria-hidden="true"></i>
                 </a>
                 <a href="mailto:ndejordanloic@gmail.com?subject=Prise%20de%20contact%20depuis%20le%20portfolio" class="social-circle" aria-label="Email Jordan L.">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                  <i class="ph-duotone ph-envelope-simple ph-anim-tilt" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -1298,23 +1152,20 @@
           <div class="footer-col col-contact">
             <h4 class="footer-col-title" data-i18n="footer.contactTitle">Coordonnées</h4>
             <ul class="footer-links-list contact-list">
-              <li><a href="tel:+237679279447">📞 +237 679 279 447</a></li>
-              <li><a href="tel:+237621317408">📞 +237 621 317 408</a></li>
-              <li><a href="mailto:ndejordanloic@gmail.com">✉️ ndejordanloic@gmail.com</a></li>
-              <li><a href="mailto:ndejordanloic@outlook.fr">✉️ ndejordanloic@outlook.fr</a></li>
-              <li data-i18n="footer.location"><span>📍 Yaoundé, Cameroun</span></li>
+              <li><a href="tel:+237679279447"><i class="ph-duotone ph-phone" aria-hidden="true"></i> +237 679 279 447</a></li>
+              <li><a href="tel:+237621317408"><i class="ph-duotone ph-phone" aria-hidden="true"></i> +237 621 317 408</a></li>
+              <li><a href="mailto:ndejordanloic@gmail.com"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> ndejordanloic@gmail.com</a></li>
+              <li><a href="mailto:ndejordanloic@outlook.fr"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> ndejordanloic@outlook.fr</a></li>
+              <li data-i18n="footer.location"><span><i class="ph-duotone ph-map-pin" aria-hidden="true"></i> Yaoundé, Cameroun</span></li>
             </ul>
           </div>
 
           <div class="footer-col col-newsletter">
-            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Demande de Devis Rapide</h4>
+            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Contact Rapide</h4>
             <form class="footer-newsletter-form" data-footer-quote-form>
               <input type="email" placeholder="Votre adresse email..." data-i18n-placeholder="footer.placeholder" class="footer-email-input" required aria-label="Votre adresse email" data-i18n-aria-label="aria.newsletterEmail">
               <button type="submit" class="footer-email-btn" aria-label="Continuer" data-i18n-aria-label="footer.quickQuote">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
+                <i class="ph ph-arrow-right ph-anim-right" aria-hidden="true"></i>
               </button>
             </form>
           </div>
@@ -1325,12 +1176,8 @@
         <div class="footer-card-bottom">
           <p class="footer-copyright" data-i18n="footer.copyright">Copyright &copy; 2026 NDE Jordan L. · LaboGraphie Dev. Tous droits réservés.</p>
           <div class="footer-legal-links">
-            <a href="index.html" data-i18n="nav.home">Accueil</a>
-            <span class="sep">|</span>
-            <a href="services.html" data-i18n="nav.services">Services</a>
-            <span class="sep">|</span>
-            <a href="contact.html" data-i18n="nav.contact">Contact</a>
-            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page">↑</button>
+            <span class="footer-status-pill" data-i18n="footer.availability"><span class="status-dot-live" aria-hidden="true"></span> Disponible · Douala &amp; Yaoundé</span>
+            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page"><i class="ph ph-arrow-up ph-anim-lift" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
@@ -1338,14 +1185,23 @@
   </footer>
 
   <!-- Modal Lightbox pour zoomer sur les flyers/logos/photos -->
-  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-hidden="true">
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Visionneuse d'image" aria-hidden="true">
     <div class="lightbox-overlay" id="lightboxOverlay"></div>
     <div class="lightbox-content">
-      <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
-      <img src="" alt="Aperçu grand format" id="lightboxImg" class="lightbox-img">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer la visionneuse"><i class="ph ph-x" aria-hidden="true"></i></button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Image précédente"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Aperçu grand format" id="lightboxImg" class="lightbox-img">
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Image suivante"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+      <div class="lightbox-meta" id="lightboxMeta">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </div>
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 </html>

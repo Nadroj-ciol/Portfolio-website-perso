@@ -18,20 +18,37 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Services &amp; Solutions — NDE Jordan L. · Technologue &amp; Développeur Full-Stack">
   <meta property="og:description" content="Découvrez les 6 domaines d'expertise de NDE Jordan L. : Génie Logiciel, ERP &amp; SaaS, Réseaux &amp; Sécurité, Maintenance IT, IA &amp; Automatisation, Infographie &amp; Direction Artistique.">
-  <meta property="og:image" content="rsc/img/jordan_portrait_pro.webp">
+  <meta property="og:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Services &amp; Solutions — NDE Jordan L. · Technologue &amp; Développeur Full-Stack">
   <meta name="twitter:description" content="Découvrez les 6 domaines d'expertise de NDE Jordan L. : Génie Logiciel, ERP &amp; SaaS, Réseaux &amp; Sécurité, Maintenance IT, Infographie.">
-  <meta name="twitter:image" content="rsc/img/jordan_portrait_pro.webp">
+  <meta name="twitter:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
-  <!-- URL canonique de production -->
+  <!-- URL canonique & alternatives multilingues -->
   <link rel="canonical" href="https://nadroj-ciol.github.io/Portfolio-website-perso/services.html">
-  
+  <link rel="alternate" hreflang="fr" href="https://nadroj-ciol.github.io/Portfolio-website-perso/services.html">
+  <link rel="alternate" hreflang="en" href="https://nadroj-ciol.github.io/Portfolio-website-perso/services.html?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://nadroj-ciol.github.io/Portfolio-website-perso/services.html?lang=ja">
+  <link rel="alternate" hreflang="x-default" href="https://nadroj-ciol.github.io/Portfolio-website-perso/services.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://nadroj-ciol.github.io/Portfolio-website-perso/" },
+      { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://nadroj-ciol.github.io/Portfolio-website-perso/services.html" }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page-services">
@@ -39,15 +56,23 @@
   <a href="#main-content" class="skip-link" data-i18n="aria.skipToContent">Passer au contenu principal</a>
 
   <!-- =========================================================================
-       HEADER NAVIGATION PARTAGÉ (Figma 1:1)
+       BARRE DE NAVIGATION PARTAGÉE
        ========================================================================= -->
   <header class="header-wrapper">
     <div class="nav-pill-container">
+      <a href="index.html" class="mobile-brand-pill" aria-label="Accueil NDE Jordan L.">
+        <span class="logo-mark-nj"><span class="logo-initials">NJ</span></span>
+        <span class="logo-text">
+          <span class="logo-nde">NDE</span>
+          <span class="logo-jordan">Jordan L</span><span class="logo-dot">.</span>
+        </span>
+      </a>
       <nav class="nav-pill" id="navbar">
+        <span class="nav-active-indicator" id="navActiveIndicator" aria-hidden="true"></span>
         <a href="index.html" class="nav-item" data-i18n="nav.home">Accueil</a>
         <a href="services.html" class="nav-item active" data-i18n="nav.services">Services</a>
         
-        <!-- Logo central JCREA Style avec monogramme NJ et nom bicolore -->
+        <!-- Monogramme NJ & signature NDE Jordan L. -->
         <a href="index.html" class="nav-logo" aria-label="Accueil NDE Jordan L.">
           <div class="logo-mark-nj">
             <span class="logo-initials">NJ</span>
@@ -85,12 +110,12 @@
          ========================================================================= -->
     <section class="subpage-hero">
       <div class="container">
-        <span class="subpage-badge" data-i18n="services.heroBadge">✦ Solutions &amp; Prestations d'Ingénierie</span>
+        <span class="subpage-badge" data-i18n="services.heroBadge">Solutions &amp; Prestations d'Ingénierie</span>
         <h1 class="subpage-title">
           <span data-i18n="services.pageTitlePre">Solutions d'Ingénierie &amp;</span> <span class="text-orange" data-i18n="services.pageTitleOrange">Services Spécialisés</span>
         </h1>
         <p class="subpage-desc" data-i18n="services.pageSubtitle">
-          De l'architecture logicielle critique à la création graphique percutante, découvrez l'ensemble de mes domaines d'intervention.
+          Du développement d'applications web et bases SQL jusqu'à l'identité visuelle et au packaging 3D, voici mes domaines d'intervention.
         </p>
       </div>
     </section>
@@ -105,17 +130,12 @@
           <!-- Domaine 1 : Génie Logiciel & ERP (Pôle Principal 1) -->
           <div class="service-catalog-card">
             <div class="service-catalog-visual">
-              <img src="rsc/img/projets/card_agroflow.webp" alt="AgroFlow SaaS ERP" width="800" height="500" loading="lazy" decoding="async">
+              <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="AgroFlow SaaS ERP" width="800" height="500" loading="lazy" decoding="async">
               <span class="service-catalog-badge" data-i18n="services.c1Badge">AgroFlow ERP · Architecture Web</span>
             </div>
             <div class="service-header-row">
-              <div class="service-card-icon-wrap" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <h3 class="service-catalog-title" style="margin-bottom:0;" data-i18n="services.s1Title">Génie Logiciel &amp; Applications Web</h3>
+              <div class="service-card-icon-wrap" aria-hidden="true"><i class="ph-duotone ph-code" aria-hidden="true"></i></div>
+              <h3 class="service-catalog-title" data-i18n="services.s1Title">Génie Logiciel &amp; Applications Web</h3>
             </div>
             <p class="service-catalog-text" data-i18n="services.c1Desc">
               Conception et développement sur-mesure d'architectures SaaS, plateformes ERP modulaires et applications web complètes, pensées pour la résilience et le mode hors-ligne.
@@ -126,25 +146,18 @@
               <li data-i18n="services.c1F3">APIs RESTful performantes et sécurisées</li>
               <li data-i18n="services.c1F4">Synchronisation hors-ligne Local-First (IndexedDB)</li>
             </ul>
-            <a href="portfolio.html?filter=dev" class="btn-detail-primary" style="text-align:center;" data-i18n="services.c1Cta">Voir les projets Dev &rarr;</a>
+            <a href="portfolio.html?filter=dev" class="btn-detail-primary btn-block-center" data-i18n="services.c1Cta">Voir les projets Dev &rarr;</a>
           </div>
 
           <!-- Domaine 2 : Infographie, Packaging 3D & Branding (Pôle Principal 2) -->
           <div class="service-catalog-card">
             <div class="service-catalog-visual">
-              <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" alt="Packaging Candace Distribution" width="1920" height="1344" loading="lazy" decoding="async">
+              <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" srcset="rsc/img/responsive/mockupcandace-distribution-480w.webp 480w, rsc/img/responsive/mockupcandace-distribution-768w.webp 768w, rsc/img/responsive/mockupcandace-distribution-1200w.webp 1200w, rsc/img/responsive/mockupcandace-distribution-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="Packaging Candace Distribution" width="1920" height="1344" loading="lazy" decoding="async">
               <span class="service-catalog-badge" data-i18n="services.c2Badge">Candace Distribution · Packaging 3D</span>
             </div>
             <div class="service-header-row">
-              <div class="service-card-icon-wrap" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-                  <path d="M2 2l7.586 7.586"></path>
-                  <circle cx="11" cy="11" r="2"></circle>
-                </svg>
-              </div>
-              <h3 class="service-catalog-title" style="margin-bottom:0;" data-i18n="services.s3Title">Infographie, Packaging 3D &amp; Branding</h3>
+              <div class="service-card-icon-wrap" aria-hidden="true"><i class="ph-duotone ph-bezier-curve" aria-hidden="true"></i></div>
+              <h3 class="service-catalog-title" data-i18n="services.s3Title">Infographie, Packaging 3D &amp; Branding</h3>
             </div>
             <p class="service-catalog-text" data-i18n="services.c2Desc">
               Création d'identités visuelles complètes, logos vectoriels scalables, modélisation volumique de packaging 3D pour flacons/bouteilles et supports de communication à fort impact.
@@ -155,24 +168,18 @@
               <li data-i18n="services.c2F3">Affiches événementielles et flyers commerciaux (Petit Colis, GMC)</li>
               <li data-i18n="services.c2F4">Signalétique grand format, stands d'exposition et roll-ups 3D</li>
             </ul>
-            <a href="portfolio.html?filter=infographie" class="btn-detail-primary" style="text-align:center;" data-i18n="services.c2Cta">Explorer la galerie graphique &rarr;</a>
+            <a href="portfolio.html?filter=infographie" class="btn-detail-primary btn-block-center" data-i18n="services.c2Cta">Explorer la galerie graphique &rarr;</a>
           </div>
 
           <!-- Domaine 3 : Bases de Données & Systèmes Médicaux -->
           <div class="service-catalog-card">
             <div class="service-catalog-visual">
-              <img src="rsc/img/projets/dev/SisterSholaErp.webp" alt="Sister Schola ERP Médical" width="1920" height="1200" loading="lazy" decoding="async">
+              <img src="rsc/img/projets/dev/SisterSholaErp.webp" srcset="rsc/img/responsive/sistersholaerp-480w.webp 480w, rsc/img/responsive/sistersholaerp-768w.webp 768w, rsc/img/responsive/sistersholaerp-1200w.webp 1200w, rsc/img/responsive/sistersholaerp-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="Sister Schola ERP Médical" width="1920" height="1200" loading="lazy" decoding="async">
               <span class="service-catalog-badge" data-i18n="services.c3Badge">Sister Schola ERP · Gestion Clinique</span>
             </div>
             <div class="service-header-row">
-              <div class="service-card-icon-wrap" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                </svg>
-              </div>
-              <h3 class="service-catalog-title" style="margin-bottom:0;" data-i18n="services.s2Title">Bases de Données &amp; Systèmes Médicaux</h3>
+              <div class="service-card-icon-wrap" aria-hidden="true"><i class="ph-duotone ph-database" aria-hidden="true"></i></div>
+              <h3 class="service-catalog-title" data-i18n="services.s2Title">Bases de Données &amp; Systèmes Médicaux</h3>
             </div>
             <p class="service-catalog-text" data-i18n="services.c3Desc">
               Conception de systèmes d'information hospitaliers et de santé, modélisation relationnelle garantissant l'intégrité transactionnelle, le secret médical et la centralisation des dossiers patients.
@@ -183,25 +190,18 @@
               <li data-i18n="services.c3F3">Modélisation relationnelle haute cohérence (PostgreSQL / MySQL)</li>
               <li data-i18n="services.c3F4">Contrôle des accès basé sur les rôles (RBAC)</li>
             </ul>
-            <a href="projet-detail.html?id=sisterschola" class="btn-detail-github" style="text-align:center;" data-i18n="services.c3Cta">Étude de cas clinique &rarr;</a>
+            <a href="projet-detail.html?id=sisterschola" class="btn-detail-github btn-block-center" data-i18n="services.c3Cta">Étude de cas clinique &rarr;</a>
           </div>
 
           <!-- Domaine 4 : Réseaux & Câblage Informatique -->
           <div class="service-catalog-card">
             <div class="service-catalog-visual">
-              <img src="rsc/img/projets/Reseau & Sécu/pexels-brett-sayles-4716292.webp" alt="Baie de brassage réseau" width="1920" height="1277" loading="lazy" decoding="async">
-              <span class="service-catalog-badge badge-contextual" data-i18n="services.c4Badge">Illustration contextuelle · Baie de brassage</span>
+              <img src="rsc/img/illustrations/network-topology.svg" alt="Topologie Réseau L2/L3 et Segmentation VLAN" width="1200" height="800" loading="lazy" decoding="async">
+              <span class="service-catalog-badge badge-contextual" data-i18n="services.c4Badge">Architecture Réseau · Schéma L2/L3</span>
             </div>
             <div class="service-header-row">
-              <div class="service-card-icon-wrap" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                </svg>
-              </div>
-              <h3 class="service-catalog-title" style="margin-bottom:0;" data-i18n="services.c4Title">Réseaux &amp; Sécurité Applicative</h3>
+              <div class="service-card-icon-wrap" aria-hidden="true"><i class="ph-duotone ph-hard-drives" aria-hidden="true"></i></div>
+              <h3 class="service-catalog-title" data-i18n="services.c4Title">Réseaux &amp; Sécurité Applicative</h3>
             </div>
             <p class="service-catalog-text" data-i18n="services.c4Desc">
               Mise en œuvre d'infrastructures locales d'entreprise fiables, câblage structuré d'armoires et baies de brassage, segmentation VLAN et sécurisation des accès réseau.
@@ -212,7 +212,7 @@
               <li data-i18n="services.c4F3">Segmentation VLAN et filtrage des accès par pare-feu</li>
               <li data-i18n="services.c4F4">Audit de vulnérabilités réseau et plans de reprise d'activité</li>
             </ul>
-            <a href="contact.html?subject=Reseau" class="btn-detail-github" style="text-align:center;" data-i18n="services.c4Cta">Demander un audit réseau &rarr;</a>
+            <a href="contact.html?subject=Reseau" class="btn-detail-github btn-block-center" data-i18n="services.c4Cta">Demander un audit réseau &rarr;</a>
           </div>
 
           <!-- Domaine 5 : Maintenance Informatique & Support Matériel (Composition Sobre Swiss/Linear) -->
@@ -241,16 +241,12 @@
                     <span class="schematic-val">RÉACTION &lt; 24H</span>
                   </div>
                 </div>
-                <div style="font-size: 0.68rem; color: #888; border-top: 1px solid #222; padding-top: 0.35rem;" data-i18n="services.sch1Footer">Support préventif &amp; curatif pour PME et structures</div>
+                <div class="schematic-footer-note" data-i18n="services.sch1Footer">Support préventif &amp; curatif pour PME et structures</div>
               </div>
             </div>
             <div class="service-header-row">
-              <div class="service-card-icon-wrap" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-                </svg>
-              </div>
-              <h3 class="service-catalog-title" style="margin-bottom:0;" data-i18n="services.c5Title">Maintenance Informatique &amp; Support</h3>
+              <div class="service-card-icon-wrap" aria-hidden="true"><i class="ph-duotone ph-wrench" aria-hidden="true"></i></div>
+              <h3 class="service-catalog-title" data-i18n="services.c5Title">Maintenance Informatique &amp; Support</h3>
             </div>
             <p class="service-catalog-text" data-i18n="services.c5Desc">
               Diagnostic approfondi de parcs informatiques, maintenance préventive et curative des postes de travail, déploiement sécurisé de systèmes d'exploitation et assistance réactive.
@@ -261,7 +257,7 @@
               <li data-i18n="services.c5F3">Mise en place de protocoles de sauvegarde locale et cloud</li>
               <li data-i18n="services.c5F4">Assistance technique sur site et téléassistance réactive</li>
             </ul>
-            <a href="contact.html?subject=Maintenance" class="btn-detail-github" style="text-align:center;" data-i18n="services.c5Cta">Assistance technique &rarr;</a>
+            <a href="contact.html?subject=Maintenance" class="btn-detail-github btn-block-center" data-i18n="services.c5Cta">Assistance technique &rarr;</a>
           </div>
 
           <!-- Domaine 6 : Conseil IT & Productivité Numérique par l'IA (Composition Sobre Swiss/Linear) -->
@@ -290,17 +286,12 @@
                     <span class="schematic-val">AUTONOMIE ÉQUIPES</span>
                   </div>
                 </div>
-                <div style="font-size: 0.68rem; color: #888; border-top: 1px solid #222; padding-top: 0.35rem;" data-i18n="services.sch2Footer">Accompagnement pragmatique des professionnels</div>
+                <div class="schematic-footer-note" data-i18n="services.sch2Footer">Accompagnement pragmatique des professionnels</div>
               </div>
             </div>
             <div class="service-header-row">
-              <div class="service-card-icon-wrap" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="4 17 10 11 4 5"></polyline>
-                  <line x1="12" y1="19" x2="20" y2="19"></line>
-                </svg>
-              </div>
-              <h3 class="service-catalog-title" style="margin-bottom:0;" data-i18n="services.c6Title">Conseil IT &amp; Productivité Numérique</h3>
+              <div class="service-card-icon-wrap" aria-hidden="true"><i class="ph-duotone ph-cpu" aria-hidden="true"></i></div>
+              <h3 class="service-catalog-title" data-i18n="services.c6Title">Conseil IT &amp; Productivité Numérique</h3>
             </div>
             <p class="service-catalog-text" data-i18n="services.c6Desc">
               Accompagnement des professionnels et PME dans le choix de leurs outils numériques, l'automatisation de tâches chronophages et l'adoption pragmatique des outils d'IA pour décupler leur productivité.
@@ -311,9 +302,95 @@
               <li data-i18n="services.c6F3">Mise en place de scripts et flux automatisés de traitement documentaire</li>
               <li data-i18n="services.c6F4">Formation pratique des équipes pour une appropriation rapide et autonome</li>
             </ul>
-            <a href="contact.html?subject=IA" class="btn-detail-github" style="text-align:center;" data-i18n="services.c6Cta">Projet d'automatisation &rarr;</a>
+            <a href="contact.html?subject=IA" class="btn-detail-github btn-block-center" data-i18n="services.c6Cta">Projet d'automatisation &rarr;</a>
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         2.B. MUR VISUEL BENTO DE PREUVES (Wall Design · Code × Direction Artistique)
+         ========================================================================= -->
+    <section class="services-wall-section">
+      <div class="container">
+        <div class="services-wall-header" data-reveal="fade-up">
+          <span class="subpage-badge" data-i18n="services.wallBadge">Mur de Preuves Visuelles</span>
+          <h2 class="services-wall-title">
+            <span data-i18n="services.wallTitlePre">Ce que cela donne</span> <span class="text-orange" data-i18n="services.wallTitleOrange">en production</span>
+          </h2>
+          <p class="services-wall-sub" data-i18n="services.wallSub">
+            Aperçu direct de réalisations logicielles, identités 3D et systèmes embarqués livrés. Cliquez sur n'importe quelle tuile pour inspecter les détails.
+          </p>
+        </div>
+
+        <div class="bento-wall-grid" data-reveal="fade-up">
+          <div class="bento-tile bento-hero btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/card_agroflow.webp" title="AgroFlow SaaS ERP — Architecture Web">
+            <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 992px) 48vw, 560px" alt="AgroFlow SaaS ERP" width="800" height="500" loading="lazy" decoding="async">
+            <div class="bento-tile-overlay">
+              <span class="bento-tile-tag" data-i18n="bento.t1Cat">Génie Logiciel &amp; SaaS</span>
+              <h3 data-i18n="bento.t1Title">AgroFlow SaaS ERP</h3>
+            </div>
+            <span class="bento-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+          </div>
+
+          <div class="bento-tile bento-mid-top btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp" title="Candace Distribution — Packaging 3D">
+            <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" srcset="rsc/img/responsive/mockupcandace-distribution-480w.webp 480w, rsc/img/responsive/mockupcandace-distribution-768w.webp 768w, rsc/img/responsive/mockupcandace-distribution-1200w.webp 1200w, rsc/img/responsive/mockupcandace-distribution-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 992px) 48vw, 560px" alt="Packaging Candace Distribution" width="1920" height="1344" loading="lazy" decoding="async">
+            <div class="bento-tile-overlay">
+              <span class="bento-tile-tag" data-i18n="bento.t2Cat">Packaging 3D</span>
+              <h3 data-i18n="bento.t2Title">Candace Distribution</h3>
+            </div>
+            <span class="bento-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+          </div>
+
+          <div class="bento-tile bento-tall btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/flyer  recruitement petit colis.webp" title="Petit Colis — Direction Artistique">
+            <img src="rsc/img/projets/infographie/flyer  recruitement petit colis.webp" srcset="rsc/img/responsive/flyer-recruitement-petit-colis-480w.webp 480w, rsc/img/responsive/flyer-recruitement-petit-colis-768w.webp 768w, rsc/img/responsive/flyer-recruitement-petit-colis-1200w.webp 1200w, rsc/img/responsive/flyer-recruitement-petit-colis-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 992px) 48vw, 560px" alt="Flyer Recrutement Petit Colis" width="1772" height="1920" loading="lazy" decoding="async">
+            <div class="bento-tile-overlay">
+              <span class="bento-tile-tag" data-i18n="bento.t3Cat">Direction Artistique</span>
+              <h3 data-i18n="bento.t3Title">Petit Colis · Campagne</h3>
+            </div>
+            <span class="bento-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+          </div>
+
+          <div class="bento-tile bento-mid-bot btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/dev/SisterSholaErp.webp" title="Sister Schola — ERP Clinique &amp; LIMS">
+            <img src="rsc/img/projets/dev/SisterSholaErp.webp" srcset="rsc/img/responsive/sistersholaerp-480w.webp 480w, rsc/img/responsive/sistersholaerp-768w.webp 768w, rsc/img/responsive/sistersholaerp-1200w.webp 1200w, rsc/img/responsive/sistersholaerp-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 992px) 48vw, 560px" alt="Sister Schola ERP Clinique" width="1920" height="1200" loading="lazy" decoding="async">
+            <div class="bento-tile-overlay">
+              <span class="bento-tile-tag" data-i18n="bento.t4Cat">Systèmes Médicaux</span>
+              <h3 data-i18n="bento.t4Title">Sister Schola ERP</h3>
+            </div>
+            <span class="bento-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+          </div>
+
+          <div class="bento-tile bento-bot-1 btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/mockup salon projet labographie logo.webp" title="LaboGraphie — Stand d'Exposition 3D">
+            <img src="rsc/img/projets/infographie/mockup salon projet labographie logo.webp" srcset="rsc/img/responsive/mockup-salon-projet-labographie-logo-480w.webp 480w, rsc/img/responsive/mockup-salon-projet-labographie-logo-768w.webp 768w, rsc/img/responsive/mockup-salon-projet-labographie-logo-1200w.webp 1200w, rsc/img/responsive/mockup-salon-projet-labographie-logo-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 992px) 48vw, 560px" alt="Stand Exposition LaboGraphie 3D" width="1920" height="1680" loading="lazy" decoding="async">
+            <div class="bento-tile-overlay">
+              <span class="bento-tile-tag" data-i18n="bento.t5Cat">Scénographie 3D</span>
+              <h3 data-i18n="bento.t5Title">LaboGraphie · Stand Expo</h3>
+            </div>
+            <span class="bento-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+          </div>
+
+          <div class="bento-tile bento-bot-2 btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/maintenance/tp arduino.webp" title="Arduino IoT — Systèmes Embarqués">
+            <img src="rsc/img/projets/maintenance/tp arduino.webp" srcset="rsc/img/responsive/tp-arduino-480w.webp 480w, rsc/img/responsive/tp-arduino-768w.webp 768w, rsc/img/responsive/tp-arduino-1200w.webp 1200w, rsc/img/responsive/tp-arduino-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 992px) 48vw, 560px" alt="Système Arduino IoT" width="1920" height="1080" loading="lazy" decoding="async">
+            <div class="bento-tile-overlay">
+              <span class="bento-tile-tag" data-i18n="bento.t6Cat">IoT &amp; Hardware</span>
+              <h3 data-i18n="bento.t6Title">Arduino · Systèmes Embarqués</h3>
+            </div>
+            <span class="bento-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+          </div>
+
+          <div class="bento-tile bento-bot-3 btn-zoom-img" tabindex="0" role="button" data-img="rsc/img/projets/infographie/fosa'a academy mockup.webp" title="Fosa'a Academy — Identité &amp; Print">
+            <img src="rsc/img/projets/infographie/fosa'a academy mockup.webp" srcset="rsc/img/responsive/fosa-a-academy-mockup-480w.webp 480w, rsc/img/responsive/fosa-a-academy-mockup-768w.webp 768w, rsc/img/responsive/fosa-a-academy-mockup-1200w.webp 1200w, rsc/img/responsive/fosa-a-academy-mockup-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 992px) 48vw, 560px" alt="Fosa'a Academy Identité & Print" width="1920" height="1280" loading="lazy" decoding="async">
+            <div class="bento-tile-overlay">
+              <span class="bento-tile-tag" data-i18n="bento.t7Cat">Identité &amp; Print</span>
+              <h3 data-i18n="bento.t7Title">Fosa'a Academy</h3>
+            </div>
+            <span class="bento-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+          </div>
+        </div>
+
+        <div class="services-wall-cta">
+          <a href="portfolio.html" class="btn-hire-outline" data-i18n="services.wallCta">Voir toutes les réalisations dans le Portfolio &rarr;</a>
         </div>
       </div>
     </section>
@@ -323,10 +400,10 @@
          ========================================================================= -->
     <section class="process-section">
       <div class="container">
-        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <div class="subpage-section-intro">
           <span class="subpage-badge" data-i18n="services.processBadge">Méthodologie Éprouvée</span>
-          <h2 style="font-size: 2.5rem; font-weight: 700; color: #1A1A1A;"><span data-i18n="services.processTitlePre">Comment se déroule</span> <span class="text-orange" data-i18n="services.processTitleOrange">notre collaboration ?</span></h2>
-          <p style="color: #666; font-size: 0.95rem; margin-top: 0.5rem;" data-i18n="services.processSubtitle">De la première prise de contact jusqu'au déploiement et au support continu.</p>
+          <h2 class="subpage-section-heading"><span data-i18n="services.processTitlePre">Comment se déroule</span> <span class="text-orange" data-i18n="services.processTitleOrange">notre collaboration ?</span></h2>
+          <p class="subpage-section-sub" data-i18n="services.processSubtitle">De la première prise de contact jusqu'au déploiement et au support continu.</p>
         </div>
 
         <div class="process-grid">
@@ -359,10 +436,10 @@
          ========================================================================= -->
     <section class="pricing-section">
       <div class="container">
-        <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <div class="subpage-section-intro">
           <span class="subpage-badge" data-i18n="services.pricingBadge">Transparence &amp; Flexibilité</span>
-          <h2 style="font-size: 2.5rem; font-weight: 700; color: #1A1A1A;"><span data-i18n="services.pricingTitlePre">Formules d'intervention</span> <span class="text-orange" data-i18n="services.pricingTitleOrange">adaptées</span></h2>
-          <p style="color: #666; font-size: 0.95rem; margin-top: 0.5rem;" data-i18n="services.pricingSubtitle">Des formules flexibles calibrées pour les PME, startups, cabinets médicaux et créateurs de projets.</p>
+          <h2 class="subpage-section-heading"><span data-i18n="services.pricingTitlePre">Formules d'intervention</span> <span class="text-orange" data-i18n="services.pricingTitleOrange">adaptées</span></h2>
+          <p class="subpage-section-sub" data-i18n="services.pricingSubtitle">Des formules flexibles calibrées pour les PME, startups, cabinets médicaux et créateurs de projets.</p>
         </div>
 
         <div class="pricing-grid">
@@ -376,7 +453,7 @@
               <li data-i18n="services.plan1F3">Révisions incluses</li>
               <li data-i18n="services.plan1F4">Fichiers sources fournis (Code ou Vecteurs)</li>
             </ul>
-            <a href="contact.html?formule=ponctuelle" class="btn-detail-github" style="text-align:center;" data-i18n="services.plan1Cta">Demander un devis</a>
+            <a href="contact.html?formule=ponctuelle" class="btn-detail-github btn-block-center" data-i18n="services.plan1Cta">Demander un devis</a>
           </div>
 
           <div class="pricing-card featured">
@@ -389,7 +466,7 @@
               <li data-i18n="services.plan2F3">Mode hors-ligne résilient et base de données SQL</li>
               <li data-i18n="services.plan2F4">Garantie et support technique étendu 30 jours</li>
             </ul>
-            <a href="contact.html?formule=projet" class="btn-detail-primary" style="text-align:center;" data-i18n="services.plan2Cta">Lancer mon projet &rarr;</a>
+            <a href="contact.html?formule=projet" class="btn-detail-primary btn-block-center" data-i18n="services.plan2Cta">Lancer mon projet &rarr;</a>
           </div>
 
           <div class="pricing-card">
@@ -401,7 +478,7 @@
               <li data-i18n="services.plan3F3">Production graphique régulière (campagnes, affiches)</li>
               <li data-i18n="services.plan3F4">Optimisations continues de performance</li>
             </ul>
-            <a href="contact.html?formule=regie" class="btn-detail-github" style="text-align:center;" data-i18n="services.plan3Cta">Discuter d'un contrat</a>
+            <a href="contact.html?formule=regie" class="btn-detail-github btn-block-center" data-i18n="services.plan3Cta">Discuter d'un contrat</a>
           </div>
 
         </div>
@@ -413,9 +490,9 @@
          ========================================================================= -->
     <section class="faq-section">
       <div class="container">
-        <div style="text-align: center; margin-bottom: 3rem;">
+        <div class="faq-section-intro">
           <span class="subpage-badge" data-i18n="services.faqBadge">Questions Fréquentes</span>
-          <h2 style="font-size: 2.3rem; font-weight: 700; color: #1A1A1A;"><span data-i18n="services.faqTitlePre">Tout ce que vous devez</span> <span class="text-orange" data-i18n="services.faqTitleOrange">savoir</span></h2>
+          <h2 class="subpage-section-heading subpage-section-heading-sm"><span data-i18n="services.faqTitlePre">Tout ce que vous devez</span> <span class="text-orange" data-i18n="services.faqTitleOrange">savoir</span></h2>
         </div>
 
         <div class="faq-item open">
@@ -470,11 +547,11 @@
           <span data-i18n="services.ctaHeadlinePre">Un besoin en développement ou en infographie ?</span> <br>
           <span class="text-orange" data-i18n="services.ctaHeadlineOrange">Parlons de votre projet dès aujourd'hui</span>
         </h2>
-        <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-          <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20je%20souhaite%20un%20devis%20pour%20un%20projet." target="_blank" rel="noopener noreferrer" class="contact-whatsapp-banner" style="margin-top:0;">
+        <div class="cta-actions-centered">
+          <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20je%20souhaite%20un%20devis%20pour%20un%20projet." target="_blank" rel="noopener noreferrer" class="contact-whatsapp-banner contact-wa-inline">
             <span data-i18n="services.ctaWaBtn">Discuter directement sur WhatsApp &rarr;</span>
           </a>
-          <a href="contact.html" class="btn-detail-primary" style="padding: 0.9rem 2rem;">
+          <a href="contact.html" class="btn-detail-primary btn-cta-lg">
             <span data-i18n="services.ctaFormBtn">Formulaire de devis complet</span>
           </a>
         </div>
@@ -483,19 +560,16 @@
   </main>
 
   <!-- =========================================================================
-       FOOTER PARTAGÉ UNIFIÉ (Figma 1:1)
+       PIED DE PAGE UNIFIÉ
        ========================================================================= -->
   <footer class="connect-footer-section" id="footer">
     <div class="container">
       <div class="footer-dark-card">
         <div class="footer-top-header">
           <h2 class="connect-title" data-i18n="footer.connectTitle">Connectons-nous ici</h2>
-          <a href="contact.html" class="btn-hire-orange magnetic">
+          <a href="contact.html" class="btn-hire-orange">
             <span data-i18n="footer.hireBtn">Lancer un projet</span>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+            <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
           </a>
         </div>
 
@@ -515,16 +589,16 @@
             </p>
             <div class="footer-social-icons">
               <a href="https://github.com/Nadroj-ciol" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0 1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                <i class="ph-duotone ph-github-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="https://www.linkedin.com/in/jordan-lo%C3%AFc-nde-63b041427/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                <i class="ph-duotone ph-linkedin-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20j'ai%20consult%C3%A9%20votre%20portfolio%20et%20souhaite%20%C3%A9changer%20avec%20vous." target="_blank" rel="noopener noreferrer" class="social-circle social-whatsapp" aria-label="WhatsApp Jordan L.">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <i class="ph-duotone ph-whatsapp-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="mailto:ndejordanloic@gmail.com?subject=Prise%20de%20contact%20depuis%20le%20portfolio" class="social-circle" aria-label="Email Jordan L.">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                <i class="ph-duotone ph-envelope-simple ph-anim-tilt" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -543,23 +617,20 @@
           <div class="footer-col col-contact">
             <h4 class="footer-col-title" data-i18n="footer.contactTitle">Coordonnées</h4>
             <ul class="footer-links-list contact-list">
-              <li><a href="tel:+237679279447">📞 +237 679 279 447</a></li>
-              <li><a href="tel:+237621317408">📞 +237 621 317 408</a></li>
-              <li><a href="mailto:ndejordanloic@gmail.com">✉️ ndejordanloic@gmail.com</a></li>
-              <li><a href="mailto:ndejordanloic@outlook.fr">✉️ ndejordanloic@outlook.fr</a></li>
-              <li data-i18n="footer.location"><span>📍 Yaoundé, Cameroun</span></li>
+              <li><a href="tel:+237679279447"><i class="ph-duotone ph-phone" aria-hidden="true"></i> +237 679 279 447</a></li>
+              <li><a href="tel:+237621317408"><i class="ph-duotone ph-phone" aria-hidden="true"></i> +237 621 317 408</a></li>
+              <li><a href="mailto:ndejordanloic@gmail.com"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> ndejordanloic@gmail.com</a></li>
+              <li><a href="mailto:ndejordanloic@outlook.fr"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> ndejordanloic@outlook.fr</a></li>
+              <li data-i18n="footer.location"><span><i class="ph-duotone ph-map-pin" aria-hidden="true"></i> Yaoundé, Cameroun</span></li>
             </ul>
           </div>
 
           <div class="footer-col col-newsletter">
-            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Demande de Devis Rapide</h4>
+            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Contact Rapide</h4>
             <form class="footer-newsletter-form" data-footer-quote-form>
               <input type="email" placeholder="Votre adresse email..." data-i18n-placeholder="footer.placeholder" class="footer-email-input" required aria-label="Votre adresse email" data-i18n-aria-label="aria.newsletterEmail">
               <button type="submit" class="footer-email-btn" aria-label="Continuer" data-i18n-aria-label="footer.quickQuote">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
+                <i class="ph ph-arrow-right ph-anim-right" aria-hidden="true"></i>
               </button>
             </form>
           </div>
@@ -570,18 +641,32 @@
         <div class="footer-card-bottom">
           <p class="footer-copyright" data-i18n="footer.copyright">Copyright &copy; 2026 NDE Jordan L. · LaboGraphie Dev. Tous droits réservés.</p>
           <div class="footer-legal-links">
-            <a href="index.html" data-i18n="nav.home">Accueil</a>
-            <span class="sep">|</span>
-            <a href="services.html" data-i18n="nav.services">Services</a>
-            <span class="sep">|</span>
-            <a href="contact.html" data-i18n="nav.contact">Contact</a>
-            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page">↑</button>
+            <span class="footer-status-pill" data-i18n="footer.availability"><span class="status-dot-live" aria-hidden="true"></span> Disponible · Douala &amp; Yaoundé</span>
+            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page"><i class="ph ph-arrow-up ph-anim-lift" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <!-- VISIONNEUSE LIGHTBOX (ZOOM PLEIN ÉCRAN) -->
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Agrandissement image" aria-hidden="true">
+    <div class="lightbox-overlay" id="lightboxOverlay"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer la visionneuse"><i class="ph ph-x" aria-hidden="true"></i></button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Image précédente"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+      <img src="" alt="Agrandissement plein écran" id="lightboxImg" class="lightbox-img">
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Image suivante"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+      <div class="lightbox-meta" id="lightboxMeta">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 </html>

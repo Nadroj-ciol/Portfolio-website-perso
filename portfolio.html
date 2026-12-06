@@ -18,20 +18,37 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Portfolio &amp; Réalisations — NDE Jordan L. · Technologue &amp; Développeur Full-Stack">
   <meta property="og:description" content="Découvrez le showroom des réalisations de NDE Jordan L. : ERP AgroFlow, Sister Schola LIMS, identités visuelles Candace et Petit Colis, infrastructures réseaux.">
-  <meta property="og:image" content="rsc/img/jordan_portrait_pro.webp">
+  <meta property="og:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Portfolio &amp; Réalisations — NDE Jordan L. · Technologue &amp; Développeur Full-Stack">
   <meta name="twitter:description" content="Découvrez le showroom des réalisations de NDE Jordan L. : ERP AgroFlow, Sister Schola LIMS, identités visuelles et réseaux.">
-  <meta name="twitter:image" content="rsc/img/jordan_portrait_pro.webp">
+  <meta name="twitter:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
-  <!-- URL canonique de production -->
+  <!-- URL canonique & alternatives multilingues -->
   <link rel="canonical" href="https://nadroj-ciol.github.io/Portfolio-website-perso/portfolio.html">
-  
+  <link rel="alternate" hreflang="fr" href="https://nadroj-ciol.github.io/Portfolio-website-perso/portfolio.html">
+  <link rel="alternate" hreflang="en" href="https://nadroj-ciol.github.io/Portfolio-website-perso/portfolio.html?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://nadroj-ciol.github.io/Portfolio-website-perso/portfolio.html?lang=ja">
+  <link rel="alternate" hreflang="x-default" href="https://nadroj-ciol.github.io/Portfolio-website-perso/portfolio.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://nadroj-ciol.github.io/Portfolio-website-perso/" },
+      { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://nadroj-ciol.github.io/Portfolio-website-perso/portfolio.html" }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page-portfolio">
@@ -39,15 +56,23 @@
   <a href="#main-content" class="skip-link" data-i18n="aria.skipToContent">Passer au contenu principal</a>
 
   <!-- =========================================================================
-       HEADER NAVIGATION PARTAGÉ (Figma 1:1)
+       BARRE DE NAVIGATION PARTAGÉE
        ========================================================================= -->
   <header class="header-wrapper">
     <div class="nav-pill-container">
+      <a href="index.html" class="mobile-brand-pill" aria-label="Accueil NDE Jordan L.">
+        <span class="logo-mark-nj"><span class="logo-initials">NJ</span></span>
+        <span class="logo-text">
+          <span class="logo-nde">NDE</span>
+          <span class="logo-jordan">Jordan L</span><span class="logo-dot">.</span>
+        </span>
+      </a>
       <nav class="nav-pill" id="navbar">
+        <span class="nav-active-indicator" id="navActiveIndicator" aria-hidden="true"></span>
         <a href="index.html" class="nav-item" data-i18n="nav.home">Accueil</a>
         <a href="services.html" class="nav-item" data-i18n="nav.services">Services</a>
         
-        <!-- Logo central JCREA Style avec monogramme NJ et nom bicolore -->
+        <!-- Monogramme NJ & signature NDE Jordan L. -->
         <a href="index.html" class="nav-logo" aria-label="Accueil NDE Jordan L.">
           <div class="logo-mark-nj">
             <span class="logo-initials">NJ</span>
@@ -85,27 +110,27 @@
          ========================================================================= -->
     <section class="subpage-hero">
       <div class="container">
-        <span class="subpage-badge" data-i18n="portfolio.heroBadge">✦ Projets Déployés &amp; Travaux Graphiques</span>
+        <span class="subpage-badge" data-i18n="portfolio.heroBadge">Projets Déployés &amp; Travaux Graphiques</span>
         <h1 class="subpage-title">
           <span data-i18n="portfolio.pageTitlePre">Réalisations,</span> <span class="text-orange" data-i18n="portfolio.pageTitleOrange">SaaS &amp; Packaging 3D</span>
         </h1>
         <p class="subpage-desc" data-i18n="portfolio.pageSubtitle">
-          ERP en production, modélisation relationnelle stricte, identités vectorielles et modélisation de packaging industriel.
+          Applications web, prototypes ERP hors-ligne, bases de données SQL, identités vectorielles et packagings 3D.
         </p>
 
         <!-- Dual-Lens Canvas Switcher (Signature Interactive Code ↔ Design) -->
         <div class="dual-lens-bar" role="group" aria-label="Mode d'exploration du portfolio" data-i18n-aria-label="aria.dualLens">
           <span class="dual-lens-slider" aria-hidden="true"></span>
           <button type="button" class="dual-lens-btn" data-lens="code" aria-pressed="false">
-            <span class="lens-icon" aria-hidden="true">&lt;/&gt;</span>
+            <span class="lens-icon" aria-hidden="true"><i class="ph-duotone ph-code" aria-hidden="true"></i></span>
             <span data-i18n="lens.code">Code &amp; ERP</span>
           </button>
           <button type="button" class="dual-lens-btn active" data-lens="hybrid" aria-pressed="true">
-            <span class="lens-icon" aria-hidden="true">✦</span>
+            <span class="lens-icon" aria-hidden="true"><i class="ph-duotone ph-sliders-horizontal" aria-hidden="true"></i></span>
             <span data-i18n="lens.hybrid">Vue Hybride</span>
           </button>
           <button type="button" class="dual-lens-btn" data-lens="design" aria-pressed="false">
-            <span class="lens-icon" aria-hidden="true">◈</span>
+            <span class="lens-icon" aria-hidden="true"><i class="ph-duotone ph-pen-nib" aria-hidden="true"></i></span>
             <span data-i18n="lens.design">Design &amp; 3D</span>
           </button>
         </div>
@@ -119,12 +144,12 @@
     </section>
 
     <!-- =========================================================================
-         SECTION STATISTIQUES CLÉS & COMPÉTENCES DÉMONTRÉES (Sitemap Relume 1:1)
+         SECTION INDICATEURS & DOMAINES DE COMPÉTENCES
          ========================================================================= -->
-    <section class="portfolio-stats-section" style="padding: 1.5rem 0 3rem 0; border-bottom: 1px solid #ECECEC;">
+    <section class="portfolio-stats-section">
       <div class="container">
         <!-- Chiffres Clés par Domaine -->
-        <div class="why-metrics-grid" style="margin-bottom: 2.5rem;">
+        <div class="why-metrics-grid stats-metrics-grid">
           <div class="why-metric">
             <span class="why-number count-up" data-target="6">6+</span>
             <span class="why-label" data-i18n="portfolio.stat1Label">Études de Cas &amp; Démos Déployées</span>
@@ -134,7 +159,7 @@
             <span class="why-label" data-i18n="portfolio.stat2Label">Marques &amp; 30+ Travaux Graphiques</span>
           </div>
           <div class="why-metric">
-            <span class="why-number" style="font-size: 1.45rem; font-weight: 800; color: var(--figma-orange, #FD6F00);" data-i18n="portfolio.stat3Val">Local-First</span>
+            <span class="why-number why-number-editorial" data-i18n="portfolio.stat3Val">Local-First</span>
             <span class="why-label" data-i18n="portfolio.stat3Label">Résilience Hors-Ligne &amp; Intégrité SQL</span>
           </div>
           <div class="why-metric">
@@ -144,71 +169,41 @@
         </div>
 
         <!-- Compétences Clés Démontrées (6 Domaines Structurés) -->
-        <div style="background: #111111; color: #FFFFFF; border-radius: 20px; padding: 2rem; border: 1px solid #282828;">
-          <h3 style="font-size: 1.15rem; font-weight: 700; color: #FFF; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
-            <span style="color: var(--figma-orange);">✦</span> <span data-i18n="portfolio.competenciesTitle">Compétences Clés Démontrées à travers ces Réalisations</span>
+        <div class="competencies-dark-panel">
+          <h3 class="competencies-panel-title">
+            <i class="ph-duotone ph-compass-tool" aria-hidden="true"></i>
+            <span data-i18n="portfolio.competenciesTitle">Compétences Clés Démontrées à travers ces Réalisations</span>
           </h3>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
-            <div class="competency-lens-card" data-lens-cat="code" style="background: #1B1B1B; padding: 1.25rem; border-radius: 12px; border: 1px solid #333;">
-              <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(253, 111, 0, 0.12); color: var(--figma-orange); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <h4 style="font-size: 0.95rem; font-weight: 600; color: #FFF; margin-bottom: 0.35rem;" data-i18n="portfolio.dom1Title">Développement Logiciel &amp; Web</h4>
-              <p style="font-size: 0.8rem; color: #AAA; line-height: 1.5; margin: 0;" data-i18n="portfolio.dom1Desc">Architectures SaaS, Vanilla JS, React, Node.js, interfaces réactives et synchronisation offline-first (AgroFlow, Sister Schola).</p>
+          <div class="competencies-grid">
+            <div class="competency-lens-card" data-lens-cat="code" >
+              <div class="competency-icon-box" aria-hidden="true"><i class="ph-duotone ph-code" aria-hidden="true"></i></div>
+              <h4 class="competency-card-title" data-i18n="portfolio.dom1Title">Développement Logiciel &amp; Web</h4>
+              <p class="competency-card-desc" data-i18n="portfolio.dom1Desc">Architectures SaaS, Vanilla JS, React, Node.js, interfaces réactives et synchronisation offline-first (AgroFlow, Sister Schola).</p>
             </div>
-            <div class="competency-lens-card" data-lens-cat="code" style="background: #1B1B1B; padding: 1.25rem; border-radius: 12px; border: 1px solid #333;">
-              <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(253, 111, 0, 0.12); color: var(--figma-orange); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                </svg>
-              </div>
-              <h4 style="font-size: 0.95rem; font-weight: 600; color: #FFF; margin-bottom: 0.35rem;" data-i18n="portfolio.dom2Title">Infrastructure, DevOps &amp; Systèmes</h4>
-              <p style="font-size: 0.8rem; color: #AAA; line-height: 1.5; margin: 0;" data-i18n="portfolio.dom2Desc">Bases relationnelles PostgreSQL/MySQL (MERISE 3NF), conteneurisation Docker, hébergement Vercel et intégrité transactionnelle.</p>
+            <div class="competency-lens-card" data-lens-cat="code" >
+              <div class="competency-icon-box" aria-hidden="true"><i class="ph-duotone ph-database" aria-hidden="true"></i></div>
+              <h4 class="competency-card-title" data-i18n="portfolio.dom2Title">Infrastructure, DevOps &amp; Systèmes</h4>
+              <p class="competency-card-desc" data-i18n="portfolio.dom2Desc">Bases relationnelles PostgreSQL/MySQL (MERISE 3NF), conteneurisation Docker, hébergement Vercel et intégrité transactionnelle.</p>
             </div>
-            <div class="competency-lens-card" data-lens-cat="design" style="background: #1B1B1B; padding: 1.25rem; border-radius: 12px; border: 1px solid #333;">
-              <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(253, 111, 0, 0.12); color: var(--figma-orange); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-                  <path d="M2 2l7.586 7.586"></path>
-                  <circle cx="11" cy="11" r="2"></circle>
-                </svg>
-              </div>
-              <h4 style="font-size: 0.95rem; font-weight: 600; color: #FFF; margin-bottom: 0.35rem;" data-i18n="portfolio.dom3Title">UI/UX &amp; Conception Graphique</h4>
-              <p style="font-size: 0.8rem; color: #AAA; line-height: 1.5; margin: 0;" data-i18n="portfolio.dom3Desc">Design vectoriel sur Illustrator, modélisation packaging 3D de flacons, mockups produits et identités de marque (Candace, LaboGraphie).</p>
+            <div class="competency-lens-card" data-lens-cat="design" >
+              <div class="competency-icon-box" aria-hidden="true"><i class="ph-duotone ph-bezier-curve" aria-hidden="true"></i></div>
+              <h4 class="competency-card-title" data-i18n="portfolio.dom3Title">UI/UX &amp; Conception Graphique</h4>
+              <p class="competency-card-desc" data-i18n="portfolio.dom3Desc">Design vectoriel sur Illustrator, modélisation packaging 3D de flacons, mockups produits et identités de marque (Candace, LaboGraphie).</p>
             </div>
-            <div class="competency-lens-card" data-lens-cat="code" style="background: #1B1B1B; padding: 1.25rem; border-radius: 12px; border: 1px solid #333;">
-              <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(253, 111, 0, 0.12); color: var(--figma-orange); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
-                </svg>
-              </div>
-              <h4 style="font-size: 0.95rem; font-weight: 600; color: #FFF; margin-bottom: 0.35rem;" data-i18n="portfolio.dom4Title">Conseil &amp; Accompagnement SI</h4>
-              <p style="font-size: 0.8rem; color: #AAA; line-height: 1.5; margin: 0;" data-i18n="portfolio.dom4Desc">Cadrage de besoins, modélisation conceptuelle (MCD/MLD), rédaction de spécifications techniques et choix d'architectures adaptées.</p>
+            <div class="competency-lens-card" data-lens-cat="code" >
+              <div class="competency-icon-box" aria-hidden="true"><i class="ph-duotone ph-sliders-horizontal" aria-hidden="true"></i></div>
+              <h4 class="competency-card-title" data-i18n="portfolio.dom4Title">Conseil &amp; Accompagnement SI</h4>
+              <p class="competency-card-desc" data-i18n="portfolio.dom4Desc">Cadrage de besoins, modélisation conceptuelle (MCD/MLD), rédaction de spécifications techniques et choix d'architectures adaptées.</p>
             </div>
-            <div class="competency-lens-card" data-lens-cat="design" style="background: #1B1B1B; padding: 1.25rem; border-radius: 12px; border: 1px solid #333;">
-              <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(253, 111, 0, 0.12); color: var(--figma-orange); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-                </svg>
-              </div>
-              <h4 style="font-size: 0.95rem; font-weight: 600; color: #FFF; margin-bottom: 0.35rem;" data-i18n="portfolio.dom5Title">Marketing Digital &amp; Communication</h4>
-              <p style="font-size: 0.8rem; color: #AAA; line-height: 1.5; margin: 0;" data-i18n="portfolio.dom5Desc">Stratégie de contenu, certification marketing digital Google, communication visuelle et animation d'initiatives tech locales.</p>
+            <div class="competency-lens-card" data-lens-cat="design" >
+              <div class="competency-icon-box" aria-hidden="true"><i class="ph-duotone ph-chart-line-up" aria-hidden="true"></i></div>
+              <h4 class="competency-card-title" data-i18n="portfolio.dom5Title">Marketing Digital &amp; Communication</h4>
+              <p class="competency-card-desc" data-i18n="portfolio.dom5Desc">Stratégie de contenu, certification marketing digital Google, communication visuelle et animation d'initiatives tech locales.</p>
             </div>
-            <div class="competency-lens-card" data-lens-cat="code" style="background: #1B1B1B; padding: 1.25rem; border-radius: 12px; border: 1px solid #333;">
-              <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(253, 111, 0, 0.12); color: var(--figma-orange); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-                </svg>
-              </div>
-              <h4 style="font-size: 0.95rem; font-weight: 600; color: #FFF; margin-bottom: 0.35rem;" data-i18n="portfolio.dom6Title">Maintenance Informatique &amp; Réseaux</h4>
-              <p style="font-size: 0.8rem; color: #AAA; line-height: 1.5; margin: 0;" data-i18n="portfolio.dom6Desc">Câblage structuré de baies, adressage VLAN/Cisco, maintenance préventive/curative hardware et intégration Arduino.</p>
+            <div class="competency-lens-card" data-lens-cat="code" >
+              <div class="competency-icon-box" aria-hidden="true"><i class="ph-duotone ph-wrench" aria-hidden="true"></i></div>
+              <h4 class="competency-card-title" data-i18n="portfolio.dom6Title">Maintenance Informatique &amp; Réseaux</h4>
+              <p class="competency-card-desc" data-i18n="portfolio.dom6Desc">Câblage structuré de baies, adressage VLAN/Cisco, maintenance préventive/curative hardware et intégration Arduino.</p>
             </div>
           </div>
         </div>
@@ -218,7 +213,7 @@
     <!-- =========================================================================
          2. FILTRES DE CATÉGORIES & RECHERCHE AVANCÉE
          ========================================================================= -->
-    <section class="portfolio-hub-section" style="padding: 2rem 0 5rem 0;">
+    <section class="portfolio-hub-section">
       <div class="container">
         
         <div class="portfolio-controls-bar">
@@ -232,31 +227,26 @@
           <!-- Barre de recherche dynamique -->
           <div class="portfolio-search-wrap">
             <div class="search-input-box">
-              <span class="search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+              <span class="search-icon"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span>
               <input type="text" id="projectSearchInput" aria-label="Rechercher un projet" data-i18n-aria-label="aria.searchProjects" placeholder="Rechercher (ERP, Candace, Petit Colis, LIMS, Arduino...)" data-i18n-placeholder="portfolio.searchPlaceholder" autocomplete="off">
               <button id="projectSearchClear" class="search-clear-btn" aria-label="Effacer" data-i18n-aria-label="aria.clearSearch">&times;</button>
             </div>
-            <!-- Puces de raccourcis rapides -->
-            <div class="search-chips-row">
-              <span class="search-chip" data-query="AgroFlow">AgroFlow ERP</span>
-              <span class="search-chip" data-query="Sister Schola">Sister Schola</span>
-              <span class="search-chip" data-query="Petit Colis">Petit Colis</span>
-              <span class="search-chip" data-query="Candace">Candace Lait</span>
-              <span class="search-chip" data-query="Fosa'a">Fosa'a Academy</span>
-              <span class="search-chip" data-query="Arduino">Arduino &amp; IoT</span>
-            </div>
           </div>
+        </div>
+
+        <div class="portfolio-results-bar">
+          <span id="portfolioResultCount" aria-live="polite" data-i18n="portfolio.resultsCount">6 projets affichés</span>
         </div>
 
         <!-- GRILLE DE PROJETS PRINCIPAUX -->
         <div class="portfolio-grid-view" id="portfolioHubGrid">
           
           <!-- Projet 1 : AgroFlow SaaS ERP -->
-          <div class="portfolio-hub-card" data-cat="dev" data-keywords="agroflow erp saas agritech dev web postgresql react offline sql">
+          <div class="portfolio-hub-card" data-reveal="fade-up" data-cat="dev" data-keywords="agroflow erp saas agritech dev web postgresql react offline sql">
             <div class="hub-card-thumb">
-              <img src="rsc/img/projets/card_agroflow.webp" alt="AgroFlow SaaS ERP" loading="lazy" width="800" height="500" decoding="async">
+              <img src="rsc/img/projets/card_agroflow.webp" srcset="rsc/img/responsive/card-agroflow-480w.webp 480w, rsc/img/responsive/card-agroflow-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="AgroFlow SaaS ERP" loading="eager" width="800" height="500" decoding="async">
               <span class="hub-card-badge" data-i18n="portfolio.cardAgroBadge">ERP &amp; AgriTech (Prototype)</span>
-              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/card_agroflow.webp" aria-label="Agrandir"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/card_agroflow.webp" aria-label="Agrandir"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
             </div>
             <div class="hub-card-body">
               <h3 class="hub-card-title">AgroFlow SaaS ERP</h3>
@@ -273,18 +263,18 @@
               <div class="hub-card-actions">
                 <a href="projet-detail.html?id=agroflow" class="btn-hub-detail" data-i18n="portfolio.btnCaseStudy">Étude de cas &rarr;</a>
                 <a href="https://agroflowsaas.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-hub-demo" title="Démo en ligne" data-i18n="portfolio.btnDemo">
-                  Démo <span>↗</span>
+                  Démo <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
           </div>
 
           <!-- Projet 2 : Sister Schola ERP -->
-          <div class="portfolio-hub-card" data-cat="dev" data-keywords="sister schola erp lims clinique sante hopital medecine dossiers admissions">
+          <div class="portfolio-hub-card" data-reveal="fade-up" data-cat="dev" data-keywords="sister schola erp lims clinique sante hopital medecine dossiers admissions">
             <div class="hub-card-thumb">
-              <img src="rsc/img/projets/dev/SisterSholaErp.webp" alt="Sister Schola ERP" loading="lazy" width="1920" height="1200" decoding="async">
+              <img src="rsc/img/projets/dev/SisterSholaErp.webp" srcset="rsc/img/responsive/sistersholaerp-480w.webp 480w, rsc/img/responsive/sistersholaerp-768w.webp 768w, rsc/img/responsive/sistersholaerp-1200w.webp 1200w, rsc/img/responsive/sistersholaerp-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="Sister Schola ERP" loading="eager" width="1920" height="1200" decoding="async">
               <span class="hub-card-badge" data-i18n="portfolio.cardSisterBadge">Santé &amp; LIMS (Prototype)</span>
-              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/dev/SisterSholaErp.webp" aria-label="Agrandir"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/dev/SisterSholaErp.webp" aria-label="Agrandir"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
             </div>
             <div class="hub-card-body">
               <h3 class="hub-card-title">Sister Schola ERP</h3>
@@ -301,18 +291,18 @@
               <div class="hub-card-actions">
                 <a href="projet-detail.html?id=sisterschola" class="btn-hub-detail" data-i18n="portfolio.btnCaseStudy">Étude de cas &rarr;</a>
                 <button type="button" class="btn-hub-demo btn-zoom-img" data-img="rsc/img/projets/dev/SisterSholaErp.webp">
-                  <span data-i18n="portfolio.btnPreview">Aperçu</span> <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+                  <span data-i18n="portfolio.btnPreview">Aperçu</span> <i class="ph-duotone ph-magnifying-glass ph-anim-tilt" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
           </div>
 
           <!-- Projet 3 : Candace Distribution & Petit Colis -->
-          <div class="portfolio-hub-card" data-cat="infographie" data-keywords="candace distribution petit colis flyers logos mockup packaging cosmetique livraison affiche branding">
+          <div class="portfolio-hub-card" data-reveal="fade-up" data-cat="infographie" data-keywords="candace distribution petit colis flyers logos mockup packaging cosmetique livraison affiche branding">
             <div class="hub-card-thumb">
-              <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" alt="Candace Distribution Packaging" loading="lazy" width="1920" height="1344" decoding="async">
+              <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" srcset="rsc/img/responsive/mockupcandace-distribution-480w.webp 480w, rsc/img/responsive/mockupcandace-distribution-768w.webp 768w, rsc/img/responsive/mockupcandace-distribution-1200w.webp 1200w, rsc/img/responsive/mockupcandace-distribution-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="Candace Distribution Packaging" loading="eager" width="1920" height="1344" decoding="async">
               <span class="hub-card-badge" data-i18n="portfolio.cardCandaceBadge">Branding &amp; Packaging</span>
-              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp" aria-label="Agrandir"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp" aria-label="Agrandir"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
             </div>
             <div class="hub-card-body">
               <h3 class="hub-card-title">Candace &amp; Petit Colis</h3>
@@ -328,18 +318,18 @@
               <div class="hub-card-actions">
                 <a href="projet-detail.html?id=candace" class="btn-hub-detail" data-i18n="portfolio.btnFullGallery">Galerie complète &rarr;</a>
                 <button class="btn-hub-demo btn-zoom-img" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp">
-                  Aperçu <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+                  <span data-i18n="portfolio.btnPreview">Aperçu</span> <i class="ph-duotone ph-magnifying-glass ph-anim-tilt" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
           </div>
 
           <!-- Projet 4 : LaboGraphie Web Platform -->
-          <div class="portfolio-hub-card" data-cat="dev" data-keywords="labographie web cybertech plateforme portfolio tech showcase interactif vitrine">
+          <div class="portfolio-hub-card" data-reveal="fade-up" data-cat="dev" data-keywords="labographie web cybertech plateforme portfolio tech showcase interactif vitrine">
             <div class="hub-card-thumb">
-              <img src="rsc/img/projets/dev/LaboGraphie-web.webp" alt="LaboGraphie Web Platform" loading="lazy" width="1912" height="1038" decoding="async">
+              <img src="rsc/img/projets/dev/LaboGraphie-web.webp" srcset="rsc/img/responsive/labographie-web-480w.webp 480w, rsc/img/responsive/labographie-web-768w.webp 768w, rsc/img/responsive/labographie-web-1200w.webp 1200w, rsc/img/responsive/labographie-web-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="LaboGraphie Web Platform" loading="lazy" width="1912" height="1038" decoding="async">
               <span class="hub-card-badge" data-i18n="portfolio.cardLaboBadge">Collectif LaboGraphie</span>
-              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/dev/LaboGraphie-web.webp" aria-label="Agrandir"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/dev/LaboGraphie-web.webp" aria-label="Agrandir"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
             </div>
             <div class="hub-card-body">
               <h3 class="hub-card-title">LaboGraphie Web Platform</h3>
@@ -355,18 +345,18 @@
               <div class="hub-card-actions">
                 <a href="projet-detail.html?id=labographie" class="btn-hub-detail" data-i18n="portfolio.btnCaseStudy">Étude de cas &rarr;</a>
                 <a href="https://labographie.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-hub-demo" title="Démo en ligne" data-i18n="portfolio.btnDemo">
-                  Démo <span>↗</span>
+                  Démo <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
           </div>
 
           <!-- Projet 5 : Acuvera Clinical LIMS -->
-          <div class="portfolio-hub-card" data-cat="dev" data-keywords="acuvera clinical lims biomédical analyses laboratoire patients sang echantillons">
-            <div class="hub-card-thumb">
-              <img src="rsc/img/projets/card_acuvera.webp" alt="Acuvera Clinical LIMS" loading="lazy" width="800" height="500" decoding="async">
+          <div class="portfolio-hub-card" data-reveal="fade-up" data-cat="dev" data-keywords="acuvera clinical lims biomédical analyses laboratoire patients sang echantillons">
+            <div class="hub-card-thumb thumb-dark-ui">
+              <img src="rsc/img/projets/card_acuvera.webp" srcset="rsc/img/responsive/card-acuvera-480w.webp 480w, rsc/img/responsive/card-acuvera-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="Acuvera Clinical LIMS" loading="lazy" width="800" height="500" decoding="async">
               <span class="hub-card-badge" data-i18n="portfolio.cardAcuveraBadge">Site Client · Dr Zemzi</span>
-              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/card_acuvera.webp" aria-label="Agrandir"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/card_acuvera.webp" aria-label="Agrandir"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
             </div>
             <div class="hub-card-body">
               <h3 class="hub-card-title">Acuvera Clinical</h3>
@@ -382,18 +372,18 @@
               <div class="hub-card-actions">
                 <a href="projet-detail.html?id=acuvera" class="btn-hub-detail" data-i18n="portfolio.btnCaseStudy">Étude de cas &rarr;</a>
                 <a href="https://acuvera-clinical.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-hub-demo" title="Démo en ligne" data-i18n="portfolio.btnDemo">
-                  Démo <span>↗</span>
+                  Démo <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
           </div>
 
           <!-- Projet 6 : Arduino IoT & Infrastructure Réseaux -->
-          <div class="portfolio-hub-card" data-cat="systems" data-keywords="arduino iot embarque reseau cisco baies maintenance switch routeur brassage capteurs tp">
+          <div class="portfolio-hub-card" data-reveal="fade-up" data-cat="systems" data-keywords="arduino iot embarque reseau cisco baies maintenance switch routeur brassage capteurs tp">
             <div class="hub-card-thumb">
-              <img src="rsc/img/projets/maintenance/tp arduino.webp" alt="Arduino IoT & Réseaux" loading="lazy" width="1920" height="1080" decoding="async">
+              <img src="rsc/img/projets/maintenance/tp arduino.webp" srcset="rsc/img/responsive/tp-arduino-480w.webp 480w, rsc/img/responsive/tp-arduino-768w.webp 768w, rsc/img/responsive/tp-arduino-1200w.webp 1200w, rsc/img/responsive/tp-arduino-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px" alt="Arduino IoT & Réseaux" loading="lazy" width="1920" height="1080" decoding="async">
               <span class="hub-card-badge" data-i18n="portfolio.cardArduinoBadge">IoT &amp; Systèmes</span>
-              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/maintenance/tp arduino.webp" aria-label="Agrandir"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+              <button class="hub-card-zoom btn-zoom-img" data-img="rsc/img/projets/maintenance/tp arduino.webp" aria-label="Agrandir"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></button>
             </div>
             <div class="hub-card-body">
               <h3 class="hub-card-title">Arduino IoT &amp; Câblage Réseaux</h3>
@@ -409,7 +399,7 @@
               <div class="hub-card-actions">
                 <a href="projet-detail.html?id=arduino" class="btn-hub-detail" data-i18n="portfolio.btnTechStudy">Étude technique &rarr;</a>
                 <button class="btn-hub-demo btn-zoom-img" data-img="rsc/img/projets/maintenance/tp arduino.webp">
-                  <span data-i18n="portfolio.btnSchema">Schéma</span> <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+                  <span data-i18n="portfolio.btnSchema">Schéma</span> <i class="ph-duotone ph-magnifying-glass ph-anim-tilt" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
@@ -418,8 +408,8 @@
         </div>
 
         <!-- État vide catalogue si aucun résultat -->
-        <div class="portfolio-empty-state" id="portfolioHubEmptyState" style="display: none;">
-          <span class="empty-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+        <div class="portfolio-empty-state" id="portfolioHubEmptyState">
+          <span class="empty-icon"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i></span>
           <h3 class="empty-title" data-i18n="portfolio.emptyTitle">Aucun projet trouvé</h3>
           <p class="empty-desc" data-i18n="portfolio.emptyText">Aucune réalisation ne correspond à ce filtre ou mot-clé. Essayez un autre terme ou réinitialisez les filtres.</p>
           <button type="button" class="btn-primary-orange btn-reset-filters" id="btnResetHubEmpty" data-i18n="portfolio.emptyReset">Réinitialiser les filtres</button>
@@ -429,364 +419,401 @@
     </section>
 
     <!-- =========================================================================
-         3. GALERIE EXHAUSTIVE D'ASSETS RÉELS (33+ CRÉATIONS DE JORDAN)
+         3. GALERIE EXHAUSTIVE D'ASSETS RÉELS (30 CRÉATIONS)
          ========================================================================= -->
-    <section class="gallery-full-section" id="designGallerySection" style="padding: 3rem 0 5rem 0; background: #FAFAFA; border-top: 1px solid #ECECEC;">
+    <section class="gallery-full-section" id="designGallerySection">
       <div class="container">
         
-        <div style="text-align: center; max-width: 760px; margin: 0 auto 2.5rem auto;">
-          <span class="subpage-badge">✦ Direction Artistique &amp; Modélisation Réelle</span>
-          <h2 style="font-size: 2.25rem; font-weight: 800; color: #111; margin: 0.5rem 0 1rem 0;" data-i18n="portfolio.galleryTitle">
+        <div class="gallery-section-header">
+          <span class="subpage-badge" data-i18n="portfolio.galleryBadge">Direction Artistique &amp; Modélisation</span>
+          <h2 class="gallery-section-title" data-i18n="portfolio.galleryTitle">
             Galerie Complète d'Infographie, Packaging 3D &amp; Branding
           </h2>
-          <p style="font-size: 0.95rem; color: #666; line-height: 1.6;" data-i18n="portfolio.gallerySubtitle">
-            Explorez l'ensemble des 33 créations authentiques conçues pour des marques et institutions : modélisation de packagings produits 3D, identités de marque, chartes graphiques et affiches professionnelles.
+          <p class="gallery-section-sub" data-i18n="portfolio.gallerySubtitle">
+            Explorez les 30 créations sélectionnées conçues pour des marques et institutions : modélisation de packagings produits 3D, identités de marque, chartes graphiques et affiches professionnelles.
           </p>
 
-          <!-- Filtres de la galerie d'infographie -->
-          <div class="portfolio-tags-pill-row" style="justify-content: center; margin-top: 1.5rem;" id="galleryFilterRow">
-            <button class="tag-pill active" data-gfilter="all" data-i18n="portfolio.filterAll">Tous les Visuels (33)</button>
-            <button class="tag-pill" data-gfilter="packaging" data-i18n="portfolio.filterPackaging">Modélisation Packaging 3D</button>
-            <button class="tag-pill" data-gfilter="logos" data-i18n="portfolio.filterLogos">Logos &amp; Identités Vectorielles</button>
-            <button class="tag-pill" data-gfilter="affiches" data-i18n="portfolio.filterAffiches">Affiches, Rollups &amp; Édition</button>
-            <button class="tag-pill" data-gfilter="infra" data-i18n="portfolio.filterInfra">Réseaux &amp; Infrastructures</button>
+          <!-- Filtres & Bascule Mur Design / Grille -->
+          <div class="gallery-toolbar">
+            <div class="portfolio-tags-pill-row gallery-filter-pills" id="galleryFilterRow">
+              <button class="tag-pill active" data-gfilter="all" data-i18n="portfolio.filterAll">Tous les Visuels (30)</button>
+              <button class="tag-pill" data-gfilter="packaging" data-i18n="portfolio.filterPackaging">Modélisation Packaging 3D</button>
+              <button class="tag-pill" data-gfilter="logos" data-i18n="portfolio.filterLogos">Logos &amp; Identités Vectorielles</button>
+              <button class="tag-pill" data-gfilter="affiches" data-i18n="portfolio.filterAffiches">Affiches, Rollups &amp; Édition</button>
+              <button class="tag-pill" data-gfilter="infra" data-i18n="portfolio.filterInfra">Réseaux &amp; Infrastructures</button>
+            </div>
+            <div class="gallery-view-switch" role="group" aria-label="Mode d'affichage de la galerie">
+              <button type="button" class="gview-btn active" data-gview="wall" aria-pressed="true"><i class="ph-duotone ph-columns" aria-hidden="true"></i> <span data-i18n="portfolio.viewWall">Mur Design</span></button>
+              <button type="button" class="gview-btn" data-gview="grid" aria-pressed="false"><i class="ph-duotone ph-grid-four" aria-hidden="true"></i> <span data-i18n="portfolio.viewGrid">Grille</span></button>
+            </div>
           </div>
+          <p class="gallery-results-count" id="galleryResultCount" aria-live="polite"></p>
         </div>
 
-        <!-- Grille Responsive des 33 Créations -->
-        <div class="gallery-real-grid" id="galleryRealGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+        <!-- Mur d'Exposition Masonry / Grille Responsive Éditoriale des Créations -->
+        <div class="gallery-real-grid is-wall-mode" id="galleryRealGrid">
           
           <!-- PACKAGING 3D (10 items) -->
-          <div class="gallery-item-card btn-zoom-img" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet bouteil d'eau demi litre mockup labographie.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet bouteil d'eau demi litre mockup labographie.webp" alt="Bouteille d'eau demi-litre LaboGraphie" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1281" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Packaging 3D</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet bouteil d'eau demi litre mockup labographie.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet bouteil d'eau demi litre mockup labographie.webp" srcset="rsc/img/responsive/projet-bouteil-d-eau-demi-litre-mockup-labographie-480w.webp 480w, rsc/img/responsive/projet-bouteil-d-eau-demi-litre-mockup-labographie-768w.webp 768w, rsc/img/responsive/projet-bouteil-d-eau-demi-litre-mockup-labographie-1200w.webp 1200w, rsc/img/responsive/projet-bouteil-d-eau-demi-litre-mockup-labographie-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Bouteille d'eau demi-litre LaboGraphie" loading="lazy" width="1920" height="1281" decoding="async">
+              <span class="gallery-badge">Packaging 3D</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Bouteille d'Eau Demi-Litre</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Modélisation 3D, étiquette &amp; rendu réaliste · LaboGraphie</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet clé usb mockup labographie.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet clé usb mockup labographie.webp" alt="Clé USB personnalisée LaboGraphie" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1440" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Objet Publicitaire</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Clé USB Métallique Custom</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Branding produit &amp; gravure vectorielle · LaboGraphie</p>
+            <div class="gallery-card-meta">
+              <h4>Bouteille d'Eau Demi-Litre</h4>
+              <p>Modélisation 3D, étiquette &amp; rendu réaliste · LaboGraphie</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="packaging" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" alt="Gamme Cosmétique Candace Distribution" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1344" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Cosmétique 3D</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet clé usb mockup labographie.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet clé usb mockup labographie.webp" srcset="rsc/img/responsive/projet-cle-usb-mockup-labographie-480w.webp 480w, rsc/img/responsive/projet-cle-usb-mockup-labographie-768w.webp 768w, rsc/img/responsive/projet-cle-usb-mockup-labographie-1200w.webp 1200w, rsc/img/responsive/projet-cle-usb-mockup-labographie-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Clé USB personnalisée LaboGraphie" loading="lazy" width="1920" height="1440" decoding="async">
+              <span class="gallery-badge">Objet Publicitaire</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Flacon &amp; Lait de Beauté Candace</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Packaging premium &amp; charte de distribution</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="packaging" data-img="rsc/img/projets/infographie/Mockup logo candace distribution.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/Mockup logo candace distribution.webp" alt="Packaging Carton Candace" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1920" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Packaging 3D</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Boîtier &amp; Packaging Candace</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Mise en situation volumique et découpe industrielle</p>
+            <div class="gallery-card-meta">
+              <h4>Clé USB Métallique Custom</h4>
+              <p>Branding produit &amp; gravure vectorielle · LaboGraphie</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet mockup cache nez logo labographie.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet mockup cache nez logo labographie.webp" alt="Masque de protection personnalisé" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1280" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Textile &amp; Sécurité</span>
+          <div class="gallery-item-card gallery-item-featured btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="packaging" data-img="rsc/img/projets/infographie/MockupCandace distribution.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/MockupCandace distribution.webp" srcset="rsc/img/responsive/mockupcandace-distribution-480w.webp 480w, rsc/img/responsive/mockupcandace-distribution-768w.webp 768w, rsc/img/responsive/mockupcandace-distribution-1200w.webp 1200w, rsc/img/responsive/mockupcandace-distribution-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 90vw, 660px" alt="Gamme Cosmétique Candace Distribution" loading="lazy" width="1920" height="1344" decoding="async">
+              <span class="gallery-badge">Cosmétique 3D</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Masque Cache-Nez Corporate</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Sérigraphie &amp; charte LaboGraphie</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet polo mockup labographie.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet polo mockup labographie.webp" alt="Polo brodé corporate LaboGraphie" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1493" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Merchandising</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Polo Corporate Brodé</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Tenue d'équipe &amp; branding textile</p>
+            <div class="gallery-card-meta">
+              <h4>Flacon &amp; Lait de Beauté Candace</h4>
+              <p>Packaging premium &amp; charte de distribution</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp" alt="Roll-up événementiel LaboGraphie" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1152" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Signalétique</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="packaging" data-img="rsc/img/projets/infographie/Mockup logo candace distribution.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/Mockup logo candace distribution.webp" srcset="rsc/img/responsive/mockup-logo-candace-distribution-480w.webp 480w, rsc/img/responsive/mockup-logo-candace-distribution-768w.webp 768w, rsc/img/responsive/mockup-logo-candace-distribution-1200w.webp 1200w, rsc/img/responsive/mockup-logo-candace-distribution-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Packaging Carton Candace" loading="lazy" width="1920" height="1920" decoding="async">
+              <span class="gallery-badge">Packaging 3D</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Roll-Up Événementiel 85x200cm</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Kakemono pour foires et conférences tech</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet mockup 3D logo labographie.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet mockup 3D logo labographie.webp" alt="Enseigne 3D Murale LaboGraphie" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1329" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Enseigne 3D</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Logo 3D en Relief Mural</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Signalétique de bureaux et accueil client</p>
+            <div class="gallery-card-meta">
+              <h4>Boîtier &amp; Packaging Candace</h4>
+              <p>Mise en situation volumique et découpe industrielle</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="packaging" data-img="rsc/img/projets/infographie/fosa'a academy mockup.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/fosa'a academy mockup.webp" alt="Fosa'a Academy Mockup" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1280" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Éducation</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet mockup cache nez logo labographie.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet mockup cache nez logo labographie.webp" srcset="rsc/img/responsive/projet-mockup-cache-nez-logo-labographie-480w.webp 480w, rsc/img/responsive/projet-mockup-cache-nez-logo-labographie-768w.webp 768w, rsc/img/responsive/projet-mockup-cache-nez-logo-labographie-1200w.webp 1200w, rsc/img/responsive/projet-mockup-cache-nez-logo-labographie-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Masque de protection personnalisé" loading="lazy" width="1920" height="1280" decoding="async">
+              <span class="gallery-badge">Textile &amp; Sécurité</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Fosa'a Academy — Papeterie 3D</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Identité visuelle &amp; supports académiques</p>
+            <div class="gallery-card-meta">
+              <h4>Masque Cache-Nez Corporate</h4>
+              <p>Sérigraphie &amp; charte LaboGraphie</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="packaging" data-img="rsc/img/projets/infographie/mockup salon projet labographie logo.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/mockup salon projet labographie logo.webp" alt="Stand d'exposition salon LaboGraphie" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1680" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Stand &amp; Expo</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet polo mockup labographie.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet polo mockup labographie.webp" srcset="rsc/img/responsive/projet-polo-mockup-labographie-480w.webp 480w, rsc/img/responsive/projet-polo-mockup-labographie-768w.webp 768w, rsc/img/responsive/projet-polo-mockup-labographie-1200w.webp 1200w, rsc/img/responsive/projet-polo-mockup-labographie-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Polo brodé corporate LaboGraphie" loading="lazy" width="1920" height="1493" decoding="async">
+              <span class="gallery-badge">Merchandising</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Stand d'Exposition LaboGraphie</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Agencement scénographique et mobilier de salon</p>
+            <div class="gallery-card-meta">
+              <h4>Polo Corporate Brodé</h4>
+              <p>Tenue d'équipe &amp; branding textile</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet roll-up mockup logo labographie.webp" srcset="rsc/img/responsive/projet-roll-up-mockup-logo-labographie-480w.webp 480w, rsc/img/responsive/projet-roll-up-mockup-logo-labographie-768w.webp 768w, rsc/img/responsive/projet-roll-up-mockup-logo-labographie-1200w.webp 1200w, rsc/img/responsive/projet-roll-up-mockup-logo-labographie-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Roll-up événementiel LaboGraphie" loading="lazy" width="1920" height="1152" decoding="async">
+              <span class="gallery-badge">Signalétique</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4>Roll-Up Événementiel 85x200cm</h4>
+              <p>Kakemono pour foires et conférences tech</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="packaging" data-img="rsc/img/projets/infographie/projet mockup 3D logo labographie.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet mockup 3D logo labographie.webp" srcset="rsc/img/responsive/projet-mockup-3d-logo-labographie-480w.webp 480w, rsc/img/responsive/projet-mockup-3d-logo-labographie-768w.webp 768w, rsc/img/responsive/projet-mockup-3d-logo-labographie-1200w.webp 1200w, rsc/img/responsive/projet-mockup-3d-logo-labographie-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Enseigne 3D Murale LaboGraphie" loading="lazy" width="1920" height="1329" decoding="async">
+              <span class="gallery-badge">Enseigne 3D</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4>Logo 3D en Relief Mural</h4>
+              <p>Signalétique de bureaux et accueil client</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="packaging" data-img="rsc/img/projets/infographie/fosa'a academy mockup.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/fosa'a academy mockup.webp" srcset="rsc/img/responsive/fosa-a-academy-mockup-480w.webp 480w, rsc/img/responsive/fosa-a-academy-mockup-768w.webp 768w, rsc/img/responsive/fosa-a-academy-mockup-1200w.webp 1200w, rsc/img/responsive/fosa-a-academy-mockup-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Fosa'a Academy Mockup" loading="lazy" width="1920" height="1280" decoding="async">
+              <span class="gallery-badge">Éducation</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4>Fosa'a Academy — Papeterie 3D</h4>
+              <p>Identité visuelle &amp; supports académiques</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card gallery-item-featured btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="packaging" data-img="rsc/img/projets/infographie/mockup salon projet labographie logo.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/mockup salon projet labographie logo.webp" srcset="rsc/img/responsive/mockup-salon-projet-labographie-logo-480w.webp 480w, rsc/img/responsive/mockup-salon-projet-labographie-logo-768w.webp 768w, rsc/img/responsive/mockup-salon-projet-labographie-logo-1200w.webp 1200w, rsc/img/responsive/mockup-salon-projet-labographie-logo-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 90vw, 660px" alt="Stand d'exposition salon LaboGraphie" loading="lazy" width="1920" height="1680" decoding="async">
+              <span class="gallery-badge">Stand &amp; Expo</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4>Stand d'Exposition LaboGraphie</h4>
+              <p>Agencement scénographique et mobilier de salon</p>
             </div>
           </div>
 
           <!-- LOGOS & IDENTITÉS (8 items) -->
-          <div class="gallery-item-card btn-zoom-img" data-gcat="logos" data-img="rsc/img/projets/infographie/logo  coiffure Shawel beauty.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/logo  coiffure Shawel beauty.webp" alt="Logo Shawel Beauty" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1080" height="1080" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Logo &amp; Marque</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="logos" data-img="rsc/img/projets/infographie/logo  coiffure Shawel beauty.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/logo  coiffure Shawel beauty.webp" srcset="rsc/img/responsive/logo-coiffure-shawel-beauty-480w.webp 480w, rsc/img/responsive/logo-coiffure-shawel-beauty-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Logo Shawel Beauty" loading="lazy" width="1080" height="1080" decoding="async">
+              <span class="gallery-badge">Logo &amp; Marque</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Shawel Beauty · Logo Officiel</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Salon de coiffure &amp; soins esthétiques premium</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="logos" data-img="rsc/img/projets/infographie/logo GTA.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/logo GTA.webp" alt="Logo GTA Transport" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1080" height="1080" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Transport</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">GTA Transport &amp; Logistique</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Logo vectoriel dynamique &amp; marquage véhicules</p>
+            <div class="gallery-card-meta">
+              <h4>Shawel Beauty · Logo Officiel</h4>
+              <p>Salon de coiffure &amp; soins esthétiques premium</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="logos" data-img="rsc/img/projets/infographie/logo golden pressing.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/logo golden pressing.webp" alt="Logo Golden Pressing" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1920" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Services</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="logos" data-img="rsc/img/projets/infographie/logo GTA.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/logo GTA.webp" srcset="rsc/img/responsive/logo-gta-480w.webp 480w, rsc/img/responsive/logo-gta-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Logo GTA Transport" loading="lazy" width="1080" height="1080" decoding="async">
+              <span class="gallery-badge">Transport</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Golden Pressing Douala</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Identité visuelle sobre, dorée et moderne</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="logos" data-img="rsc/img/projets/infographie/logo fosa'a dimension & geometrie.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/logo fosa'a dimension & geometrie.webp" alt="Logo Fosa'a Géométrie" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1358" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Architecture</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Fosa'a Dimension &amp; Géométrie</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Construction géométrique au compas et règles d'or</p>
+            <div class="gallery-card-meta">
+              <h4>GTA Transport &amp; Logistique</h4>
+              <p>Logo vectoriel dynamique &amp; marquage véhicules</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="logos" data-img="rsc/img/projets/infographie/projet logo candace.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet logo candace.webp" alt="Logo Candace Beauté" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="375" height="375" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Beauté</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="logos" data-img="rsc/img/projets/infographie/logo golden pressing.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/logo golden pressing.webp" srcset="rsc/img/responsive/logo-golden-pressing-480w.webp 480w, rsc/img/responsive/logo-golden-pressing-768w.webp 768w, rsc/img/responsive/logo-golden-pressing-1200w.webp 1200w, rsc/img/responsive/logo-golden-pressing-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Logo Golden Pressing" loading="lazy" width="1920" height="1920" decoding="async">
+              <span class="gallery-badge">Services</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Candace Cosmétiques</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Logotype organique &amp; typographie personnalisée</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="logos" data-img="rsc/img/projets/infographie/projet logo labographie.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet logo labographie.webp" alt="Logo LaboGraphie Officiel" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1080" height="1080" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Studio Tech</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">LaboGraphie Tech &amp; Design</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Emblème numérique du studio créatif et dev</p>
+            <div class="gallery-card-meta">
+              <h4>Golden Pressing Douala</h4>
+              <p>Identité visuelle sobre, dorée et moderne</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="logos" data-img="rsc/img/projets/infographie/mockup_logo_business labographie couleur.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/mockup_logo_business labographie couleur.webp" alt="Carte de Visite LaboGraphie" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1320" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Papeterie</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="logos" data-img="rsc/img/projets/infographie/logo fosa'a dimension & geometrie.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/logo fosa'a dimension & geometrie.webp" srcset="rsc/img/responsive/logo-fosa-a-dimension-geometrie-480w.webp 480w, rsc/img/responsive/logo-fosa-a-dimension-geometrie-768w.webp 768w, rsc/img/responsive/logo-fosa-a-dimension-geometrie-1200w.webp 1200w, rsc/img/responsive/logo-fosa-a-dimension-geometrie-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Logo Fosa'a Géométrie" loading="lazy" width="1920" height="1358" decoding="async">
+              <span class="gallery-badge">Architecture</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Carte de Visite Business LaboGraphie</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Finitions vernis sélectif &amp; typographie contrastée</p>
+            <div class="gallery-card-meta">
+              <h4>Fosa'a Dimension &amp; Géométrie</h4>
+              <p>Construction géométrique au compas et règles d'or</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="logos" data-img="rsc/img/projets/infographie/projet logo coiffure3_1.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet logo coiffure3_1.webp" alt="Logo Stylisme & Coiffure" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1080" height="1080" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Coiffure Pro</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="logos" data-img="rsc/img/projets/infographie/projet logo candace.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet logo candace.webp" srcset="rsc/img/responsive/projet-logo-candace-375w.webp 375w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Logo Candace Beauté" loading="lazy" width="375" height="375" decoding="async">
+              <span class="gallery-badge">Beauté</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Coiffure &amp; Soins Stylisés</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Identité visuelle douce et féminine</p>
+            <div class="gallery-card-meta">
+              <h4>Candace Cosmétiques</h4>
+              <p>Logotype organique &amp; typographie personnalisée</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="logos" data-img="rsc/img/projets/infographie/projet logo labographie.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet logo labographie.webp" srcset="rsc/img/responsive/projet-logo-labographie-480w.webp 480w, rsc/img/responsive/projet-logo-labographie-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Logo LaboGraphie Officiel" loading="lazy" width="1080" height="1080" decoding="async">
+              <span class="gallery-badge">Studio Tech</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4>LaboGraphie Tech &amp; Design</h4>
+              <p>Emblème numérique du studio créatif et dev</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="logos" data-img="rsc/img/projets/infographie/mockup_logo_business labographie couleur.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/mockup_logo_business labographie couleur.webp" srcset="rsc/img/responsive/mockup-logo-business-labographie-couleur-480w.webp 480w, rsc/img/responsive/mockup-logo-business-labographie-couleur-768w.webp 768w, rsc/img/responsive/mockup-logo-business-labographie-couleur-1200w.webp 1200w, rsc/img/responsive/mockup-logo-business-labographie-couleur-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Carte de Visite LaboGraphie" loading="lazy" width="1920" height="1320" decoding="async">
+              <span class="gallery-badge">Papeterie</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4>Carte de Visite Business LaboGraphie</h4>
+              <p>Finitions vernis sélectif &amp; typographie contrastée</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="logos" data-img="rsc/img/projets/infographie/projet logo coiffure3_1.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet logo coiffure3_1.webp" srcset="rsc/img/responsive/projet-logo-coiffure3-1-480w.webp 480w, rsc/img/responsive/projet-logo-coiffure3-1-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Logo Stylisme & Coiffure" loading="lazy" width="1080" height="1080" decoding="async">
+              <span class="gallery-badge">Coiffure Pro</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4>Coiffure &amp; Soins Stylisés</h4>
+              <p>Identité visuelle douce et féminine</p>
             </div>
           </div>
 
           <!-- AFFICHES & SUPPORTS (12 items) -->
-          <div class="gallery-item-card btn-zoom-img" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer  recruitement petit colis.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/flyer  recruitement petit colis.webp" alt="Flyer Recrutement Petit Colis" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1772" height="1920" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Logistique · FUNGA G.</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer  recruitement petit colis.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/flyer  recruitement petit colis.webp" srcset="rsc/img/responsive/flyer-recruitement-petit-colis-480w.webp 480w, rsc/img/responsive/flyer-recruitement-petit-colis-768w.webp 768w, rsc/img/responsive/flyer-recruitement-petit-colis-1200w.webp 1200w, rsc/img/responsive/flyer-recruitement-petit-colis-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Flyer Recrutement Petit Colis" loading="lazy" width="1772" height="1920" decoding="async">
+              <span class="gallery-badge">Logistique · FUNGA G.</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Campagne Recrutement Petit Colis</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Flyer commercial &amp; réseaux pour livreurs urbains</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer soutenance maelou 1.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/flyer soutenance maelou 1.webp" alt="Affiche Soutenance Maelou" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1920" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Polytech Yaoundé</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Affiche Soutenance Académique Maelou</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Mémoire d'ingénieur · Polytechnique Yaoundé</p>
+            <div class="gallery-card-meta">
+              <h4>Campagne Recrutement Petit Colis</h4>
+              <p>Flyer commercial &amp; réseaux pour livreurs urbains</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="affiches" data-img="rsc/img/projets/infographie/projet premier mai Legiude info_1.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet premier mai Legiude info_1.webp" alt="Affiche 1er Mai LeGuide Info" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1080" height="1080" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">LeGuide Info</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer soutenance maelou 1.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/flyer soutenance maelou 1.webp" srcset="rsc/img/responsive/flyer-soutenance-maelou-1-480w.webp 480w, rsc/img/responsive/flyer-soutenance-maelou-1-768w.webp 768w, rsc/img/responsive/flyer-soutenance-maelou-1-1200w.webp 1200w, rsc/img/responsive/flyer-soutenance-maelou-1-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Affiche Soutenance Maelou" loading="lazy" width="1920" height="1920" decoding="async">
+              <span class="gallery-badge">Polytech Yaoundé</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Affiche Officielle 1er Mai</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Fête du Travail · Conception pour LeGuide Info</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp" alt="Café Scientifique GMC" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1080" height="1080" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Sciences &amp; Recherche</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Colloque GMC Café Scientifique</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Affiche de vulgarisation scientifique et débats</p>
+            <div class="gallery-card-meta">
+              <h4>Affiche Soutenance Académique Maelou</h4>
+              <p>Mémoire d'ingénieur · Polytechnique Yaoundé</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer goldens pressing.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/flyer goldens pressing.webp" alt="Affiche Golden Pressing" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1536" height="1920" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Offre Commerciale</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="affiches" data-img="rsc/img/projets/infographie/projet premier mai Legiude info_1.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet premier mai Legiude info_1.webp" srcset="rsc/img/responsive/projet-premier-mai-legiude-info-1-480w.webp 480w, rsc/img/responsive/projet-premier-mai-legiude-info-1-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Affiche 1er Mai LeGuide Info" loading="lazy" width="1080" height="1080" decoding="async">
+              <span class="gallery-badge">LeGuide Info</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Campagne Commerciale Golden Pressing</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Affiche tarifaire et communication client</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer allokev kev baby.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/flyer allokev kev baby.webp" alt="AllôKev Campagne Commerciale" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1080" height="1080" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Campagne</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">AllôKev · Campagne Commerciale</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Affiche publicitaire pour univers enfance &amp; soins</p>
+            <div class="gallery-card-meta">
+              <h4>Affiche Officielle 1er Mai</h4>
+              <p>Fête du Travail · Conception pour LeGuide Info</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp" alt="Affiche Lait de beauté Candace" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="719" height="946" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Cosmétique</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/flyer GMC café scientifiue3.webp" srcset="rsc/img/responsive/flyer-gmc-cafe-scientifiue3-480w.webp 480w, rsc/img/responsive/flyer-gmc-cafe-scientifiue3-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Café Scientifique GMC" loading="lazy" width="1080" height="1080" decoding="async">
+              <span class="gallery-badge">Sciences &amp; Recherche</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Affiche Produit Lait Candace</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Promotion point de vente et visuel vitrine</p>
-            </div>
-          </div>
-
-          <div class="gallery-item-card btn-zoom-img" data-gcat="affiches" data-img="rsc/img/projets/infographie/projet soutenance frère de nick_16.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet soutenance frère de nick_16.webp" alt="Affiche de Soutenance" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1080" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Université</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Soutenance Universitaire de Master</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Mise en page académique &amp; composition visuelle</p>
+            <div class="gallery-card-meta">
+              <h4>Colloque GMC Café Scientifique</h4>
+              <p>Affiche de vulgarisation scientifique et débats</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="affiches" data-img="rsc/img/projets/infographie/projet mockup flyer A4 labographie.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/infographie/projet mockup flyer A4 labographie.webp" alt="Plaquette Commerciale A4" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1280" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Édition A4</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer goldens pressing.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/flyer goldens pressing.webp" srcset="rsc/img/responsive/flyer-goldens-pressing-480w.webp 480w, rsc/img/responsive/flyer-goldens-pressing-768w.webp 768w, rsc/img/responsive/flyer-goldens-pressing-1200w.webp 1200w, rsc/img/responsive/flyer-goldens-pressing-1536w.webp 1536w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Affiche Golden Pressing" loading="lazy" width="1536" height="1920" decoding="async">
+              <span class="gallery-badge">Offre Commerciale</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Plaquette Commerciale A4 LaboGraphie</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Brochure d'offres logicielles et multimédia</p>
-            </div>
-          </div>
-
-          <!-- INFRASTRUCTURES & RÉSEAUX (3 items) -->
-          <div class="gallery-item-card btn-zoom-img" data-gcat="infra" data-img="rsc/img/projets/Reseau & Sécu/pexels-brett-sayles-5242294.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/Reseau & Sécu/pexels-brett-sayles-5242294.webp" alt="Baie de Brassage Datacenter" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1280" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Réseaux &amp; Infra</span>
-            </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Baie de Brassage &amp; Câblage</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Topologie réseau d'entreprise &amp; switchboards</p>
+            <div class="gallery-card-meta">
+              <h4>Campagne Commerciale Golden Pressing</h4>
+              <p>Affiche tarifaire et communication client</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="infra" data-img="rsc/img/projets/Reseau & Sécu/pexels-pixabay-207580.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/Reseau & Sécu/pexels-pixabay-207580.webp" alt="Serveurs Haute Densité" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1440" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Datacenter</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer allokev kev baby.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/flyer allokev kev baby.webp" srcset="rsc/img/responsive/flyer-allokev-kev-baby-480w.webp 480w, rsc/img/responsive/flyer-allokev-kev-baby-768w.webp 768w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="AllôKev Campagne Commerciale" loading="lazy" width="1080" height="1080" decoding="async">
+              <span class="gallery-badge">Campagne</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Serveurs &amp; Haute Disponibilité</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Clustering, virtualisation et plans de reprise (PRA)</p>
+            <div class="gallery-card-meta">
+              <h4>AllôKev · Campagne Commerciale</h4>
+              <p>Affiche publicitaire pour univers enfance &amp; soins</p>
             </div>
           </div>
 
-          <div class="gallery-item-card btn-zoom-img" data-gcat="infra" data-img="rsc/img/projets/maintenance/pexels-field-engineer-147254-442154.webp">
-            <div class="gallery-thumb-wrap" style="height: 240px; border-radius: 14px; overflow: hidden; background: #FFF; border: 1px solid #E5E5E5; position: relative;">
-              <img src="rsc/img/projets/maintenance/pexels-field-engineer-147254-442154.webp" alt="Maintenance Matériel & Hardware" style="width:100%; height:100%; object-fit:cover;" loading="lazy" width="1920" height="1280" decoding="async">
-              <span class="gallery-badge" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75); color: #FFF; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px;">Maintenance IT</span>
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="affiches" data-img="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/flyer produit Candace Lait de beauté.webp" srcset="rsc/img/responsive/flyer-produit-candace-lait-de-beaute-480w.webp 480w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Affiche Lait de beauté Candace" loading="lazy" width="719" height="946" decoding="async">
+              <span class="gallery-badge">Cosmétique</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
             </div>
-            <div style="padding: 0.75rem 0.25rem 0.25rem 0.25rem;">
-              <h4 style="font-size: 0.95rem; font-weight: 700; color: #111; margin: 0 0 0.25rem 0;">Maintenance &amp; Diagnostic Hardware</h4>
-              <p style="font-size: 0.8rem; color: #777; margin: 0;">Dépannage parc machines, processeurs et cartes mères</p>
+            <div class="gallery-card-meta">
+              <h4>Affiche Produit Lait Candace</h4>
+              <p>Promotion point de vente et visuel vitrine</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="affiches" data-img="rsc/img/projets/infographie/projet soutenance frère de nick_16.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet soutenance frère de nick_16.webp" srcset="rsc/img/responsive/projet-soutenance-frere-de-nick-16-480w.webp 480w, rsc/img/responsive/projet-soutenance-frere-de-nick-16-768w.webp 768w, rsc/img/responsive/projet-soutenance-frere-de-nick-16-1200w.webp 1200w, rsc/img/responsive/projet-soutenance-frere-de-nick-16-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px" alt="Affiche de Soutenance" loading="lazy" width="1920" height="1080" decoding="async">
+              <span class="gallery-badge">Université</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4>Soutenance Universitaire de Master</h4>
+              <p>Mise en page académique &amp; composition visuelle</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card gallery-item-featured btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="affiches" data-img="rsc/img/projets/infographie/projet mockup flyer A4 labographie.webp">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/projets/infographie/projet mockup flyer A4 labographie.webp" srcset="rsc/img/responsive/projet-mockup-flyer-a4-labographie-480w.webp 480w, rsc/img/responsive/projet-mockup-flyer-a4-labographie-768w.webp 768w, rsc/img/responsive/projet-mockup-flyer-a4-labographie-1200w.webp 1200w, rsc/img/responsive/projet-mockup-flyer-a4-labographie-1600w.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 90vw, 660px" alt="Plaquette Commerciale A4" loading="lazy" width="1920" height="1280" decoding="async">
+              <span class="gallery-badge">Édition A4</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4>Plaquette Commerciale A4 LaboGraphie</h4>
+              <p>Brochure d'offres logicielles et multimédia</p>
+            </div>
+          </div>
+
+          <!-- INFRASTRUCTURES & RÉSEAUX (3 schémas d'architecture) -->
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="infra" data-img="rsc/img/illustrations/datacenter-architecture.svg">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/illustrations/datacenter-architecture.svg" alt="Architecture Cluster &amp; Haute Disponibilité" loading="lazy" width="1200" height="800" decoding="async">
+              <span class="gallery-badge" data-i18n="portfolio.infra1Badge">Architecture Cluster</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4 data-i18n="portfolio.infra1Title">Serveurs NGINX &amp; Réplication SQL</h4>
+              <p data-i18n="portfolio.infra1Desc">Load balancing, réplication PostgreSQL WAL et supervision continue</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="infra" data-img="rsc/img/illustrations/security-firewall.svg">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/illustrations/security-firewall.svg" alt="Sécurité Zero-Trust &amp; Passerelle VPN" loading="lazy" width="1200" height="800" decoding="async">
+              <span class="gallery-badge" data-i18n="portfolio.infra2Badge">Cybersécurité</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4 data-i18n="portfolio.infra2Title">Pare-feu ACL &amp; Tunnel WireGuard</h4>
+              <p data-i18n="portfolio.infra2Desc">Segmentation DMZ, bastion SSH et audit applicatif OWASP</p>
+            </div>
+          </div>
+
+          <div class="gallery-item-card btn-zoom-img" tabindex="0" role="button" data-reveal="fade-up" data-gcat="infra" data-img="rsc/img/illustrations/hardware-maintenance.svg">
+            <div class="gallery-thumb-wrap">
+              <img src="rsc/img/illustrations/hardware-maintenance.svg" alt="Diagnostic Matériel &amp; Embarqué" loading="lazy" width="1200" height="800" decoding="async">
+              <span class="gallery-badge" data-i18n="portfolio.infra3Badge">Maintenance &amp; IoT</span>
+              <span class="gallery-zoom-hint" aria-hidden="true"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="gallery-card-meta">
+              <h4 data-i18n="portfolio.infra3Title">Diagnostic Matériel &amp; Télémétrie</h4>
+              <p data-i18n="portfolio.infra3Desc">Audits S.M.A.R.T., cartes PCB Arduino et plans de reprise préventive</p>
             </div>
           </div>
 
@@ -801,8 +828,8 @@
     <section class="discuss-section">
       <div class="container">
         <div class="discuss-card">
-          <div class="discuss-doodle-star top-left">✦</div>
-          <div class="discuss-doodle-star bottom-right">✦</div>
+          <div class="reg-deco reg-card-tl" aria-hidden="true"><svg class="reg-mark" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1"/><line x1="12" y1="1" x2="12" y2="23" stroke="currentColor" stroke-width="1"/><line x1="1" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="1"/></svg></div>
+          <div class="reg-deco reg-card-br" aria-hidden="true"><svg class="reg-mark" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1"/><line x1="12" y1="1" x2="12" y2="23" stroke="currentColor" stroke-width="1"/><line x1="1" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="1"/></svg></div>
           
           <h2 class="discuss-headline">
             <span data-i18n="portfolio.ctaHeadlinePre">Vous avez un projet similaire ?</span> <br>
@@ -825,19 +852,16 @@
   </main>
 
   <!-- =========================================================================
-       FOOTER PARTAGÉ UNIFIÉ (Figma 1:1)
+       PIED DE PAGE UNIFIÉ
        ========================================================================= -->
   <footer class="connect-footer-section" id="footer">
     <div class="container">
       <div class="footer-dark-card">
         <div class="footer-top-header">
           <h2 class="connect-title" data-i18n="footer.connectTitle">Connectons-nous ici</h2>
-          <a href="contact.html" class="btn-hire-orange magnetic">
+          <a href="contact.html" class="btn-hire-orange">
             <span data-i18n="footer.hireBtn">Lancer un projet</span>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
+            <i class="ph ph-arrow-up-right ph-anim-arrow" aria-hidden="true"></i>
           </a>
         </div>
 
@@ -857,16 +881,16 @@
             </p>
             <div class="footer-social-icons">
               <a href="https://github.com/Nadroj-ciol" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0 1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                <i class="ph-duotone ph-github-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="https://www.linkedin.com/in/jordan-lo%C3%AFc-nde-63b041427/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                <i class="ph-duotone ph-linkedin-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="https://wa.me/237679279447?text=Bonjour%20Jordan,%20j'ai%20consult%C3%A9%20votre%20portfolio%20et%20souhaite%20%C3%A9changer%20avec%20vous." target="_blank" rel="noopener noreferrer" class="social-circle social-whatsapp" aria-label="WhatsApp Jordan L.">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <i class="ph-duotone ph-whatsapp-logo ph-anim-tilt" aria-hidden="true"></i>
               </a>
               <a href="mailto:ndejordanloic@gmail.com?subject=Prise%20de%20contact%20depuis%20le%20portfolio" class="social-circle" aria-label="Email Jordan L.">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                <i class="ph-duotone ph-envelope-simple ph-anim-tilt" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -885,23 +909,20 @@
           <div class="footer-col col-contact">
             <h4 class="footer-col-title" data-i18n="footer.contactTitle">Coordonnées</h4>
             <ul class="footer-links-list contact-list">
-              <li><a href="tel:+237679279447">📞 +237 679 279 447</a></li>
-              <li><a href="tel:+237621317408">📞 +237 621 317 408</a></li>
-              <li><a href="mailto:ndejordanloic@gmail.com">✉️ ndejordanloic@gmail.com</a></li>
-              <li><a href="mailto:ndejordanloic@outlook.fr">✉️ ndejordanloic@outlook.fr</a></li>
-              <li data-i18n="footer.location"><span>📍 Yaoundé, Cameroun</span></li>
+              <li><a href="tel:+237679279447"><i class="ph-duotone ph-phone" aria-hidden="true"></i> +237 679 279 447</a></li>
+              <li><a href="tel:+237621317408"><i class="ph-duotone ph-phone" aria-hidden="true"></i> +237 621 317 408</a></li>
+              <li><a href="mailto:ndejordanloic@gmail.com"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> ndejordanloic@gmail.com</a></li>
+              <li><a href="mailto:ndejordanloic@outlook.fr"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> ndejordanloic@outlook.fr</a></li>
+              <li data-i18n="footer.location"><span><i class="ph-duotone ph-map-pin" aria-hidden="true"></i> Yaoundé, Cameroun</span></li>
             </ul>
           </div>
 
           <div class="footer-col col-newsletter">
-            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Demande de Devis Rapide</h4>
+            <h4 class="footer-col-title" data-i18n="footer.quickQuote">Contact Rapide</h4>
             <form class="footer-newsletter-form" data-footer-quote-form>
               <input type="email" placeholder="Votre adresse email..." data-i18n-placeholder="footer.placeholder" class="footer-email-input" required aria-label="Votre adresse email" data-i18n-aria-label="aria.newsletterEmail">
               <button type="submit" class="footer-email-btn" aria-label="Continuer" data-i18n-aria-label="footer.quickQuote">
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
+                <i class="ph ph-arrow-right ph-anim-right" aria-hidden="true"></i>
               </button>
             </form>
           </div>
@@ -912,12 +933,8 @@
         <div class="footer-card-bottom">
           <p class="footer-copyright" data-i18n="footer.copyright">Copyright &copy; 2026 NDE Jordan L. · LaboGraphie Dev. Tous droits réservés.</p>
           <div class="footer-legal-links">
-            <a href="index.html" data-i18n="nav.home">Accueil</a>
-            <span class="sep">|</span>
-            <a href="services.html" data-i18n="nav.services">Services</a>
-            <span class="sep">|</span>
-            <a href="contact.html" data-i18n="nav.contact">Contact</a>
-            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page">↑</button>
+            <span class="footer-status-pill" data-i18n="footer.availability"><span class="status-dot-live" aria-hidden="true"></span> Disponible · Douala &amp; Yaoundé</span>
+            <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page"><i class="ph ph-arrow-up ph-anim-lift" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
@@ -925,14 +942,23 @@
   </footer>
 
   <!-- VISIONNEUSE LIGHTBOX (ZOOM PLEIN ÉCRAN) -->
-  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Agrandissement image">
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Agrandissement image" aria-hidden="true">
     <div class="lightbox-overlay" id="lightboxOverlay"></div>
     <div class="lightbox-content">
-      <button class="lightbox-close" id="lightboxClose" aria-label="Fermer la visionneuse">&times;</button>
-      <img src="" alt="Agrandissement plein écran" id="lightboxImg">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer la visionneuse"><i class="ph ph-x" aria-hidden="true"></i></button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Image précédente"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+      <img src="" alt="Agrandissement plein écran" id="lightboxImg" class="lightbox-img">
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Image suivante"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+      <div class="lightbox-meta" id="lightboxMeta">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </div>
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 </html>
