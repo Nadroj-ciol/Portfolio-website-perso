@@ -6785,3 +6785,121 @@ a:hover .inline-arrow-svg {
   content: none !important;
   animation: none !important;
 }
+
+/* ============================================================================
+   FIX NAVIGATION MOBILE — DRAWER FIXE CENTRÉ, NO-WRAP LOGO & TOGGLE ANIMÉ
+   ============================================================================ */
+.mobile-brand-pill,
+.mobile-brand-pill .logo-text,
+.nav-logo .logo-text {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .header-wrapper,
+  .header-nav-wrapper {
+    padding: 0.65rem 0;
+  }
+
+  .nav-pill-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .mobile-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.38rem 0.85rem 0.38rem 0.42rem;
+    z-index: 1002;
+  }
+
+  .mobile-toggle {
+    position: relative;
+    z-index: 1002;
+    flex-shrink: 0;
+    margin: 0;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+  }
+
+  .mobile-toggle span {
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  }
+
+  .mobile-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .mobile-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .mobile-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Drawer mobile fixé sous le header, jamais dans le flux flex */
+  .nav-pill {
+    position: fixed !important;
+    top: 68px;
+    left: 16px;
+    right: 16px;
+    width: auto !important;
+    max-width: calc(100vw - 32px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 1rem;
+    border-radius: 22px;
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.36);
+    z-index: 1001;
+    display: none;
+  }
+
+  .nav-pill.open {
+    display: flex !important;
+    animation: mobileDrawerIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .nav-pill.open .nav-logo {
+    display: none !important;
+  }
+
+  .nav-pill.open .nav-item {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 0.72rem 1rem;
+    border-radius: 12px;
+    font-size: 0.96rem;
+  }
+
+  .nav-pill.open .nav-item.active {
+    background: linear-gradient(135deg, #FD6F00 0%, #E85D00 100%);
+    color: #FFFFFF;
+  }
+
+  .nav-pill.open .lang-switch-wrap {
+    margin: 0.5rem auto 0.15rem;
+    justify-content: center;
+    width: fit-content;
+  }
+}
+
+@keyframes mobileDrawerIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
