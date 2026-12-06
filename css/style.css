@@ -7070,3 +7070,227 @@ body.nav-drawer-open {
     max-width: 82px;
   }
 }
+
+/* ============================================================================
+   AUDIT 360° — FIX Z-INDEX MOBILE, CONTRASTE WCAG, FORM OVERFLOW
+   & ANIMATIONS IMMERSIVES 2025–2026 (VIEW TRANSITIONS, SCROLL-DRIVEN, SPRING)
+   ============================================================================ */
+
+/* 1. FIX CRITIQUE CAPTURE 9 : Header & Drawer TOUJOURS au-dessus du backdrop flouté */
+.header-wrapper,
+.header-nav-wrapper {
+  z-index: 1050 !important;
+  view-transition-name: main-navbar;
+}
+.mobile-nav-backdrop {
+  z-index: 990 !important;
+}
+
+/* 2. FIX CAPTURE 5 & 7 : Contraste WCAG AA/AAA sur les flèches Blog & Services */
+.blog-arrow-btn,
+.blog-arrow-btn i,
+.blog-arrow-btn svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF;
+}
+.service-arrow-btn,
+.service-arrow-btn i,
+.service-arrow-btn svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF;
+}
+.service-arrow-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* 3. FIX CAPTURE 2 : Bouton S'abonner / Discuss Pill sans débordement sur mobile */
+@media (max-width: 600px) {
+  .discuss-pill-form,
+  .article-newsletter-form {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 20px;
+    padding: 0.65rem;
+    gap: 0.55rem;
+    overflow: hidden;
+  }
+  .discuss-pill-form .pill-input-icon {
+    display: none;
+  }
+  .discuss-pill-form .discuss-email-input,
+  .article-newsletter-form .discuss-email-input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.65rem 0.85rem;
+    text-align: center;
+  }
+  .discuss-pill-form .discuss-submit-btn,
+  .article-newsletter-form .discuss-submit-btn {
+    width: 100%;
+    margin: 0;
+    padding: 0.78rem 1.2rem;
+    text-align: center;
+  }
+}
+
+/* 4. FIX CAPTURE 4 : Titre projet actif + bouton flèche + allègement mobile */
+.detail-header-row {
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+.detail-arrow-orange {
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .portfolio-section .search-chips-row {
+    display: none;
+  }
+}
+
+/* 5. ANIMATION 1 : Cross-Document View Transitions API native (0 Ko JS) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vtFadeOut 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+::view-transition-new(root) {
+  animation: vtFadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes vtFadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes vtFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 6. ANIMATION 2 : CSS Scroll-Driven Animations natives sur compositor GPU */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .service-card,
+    .blog-card,
+    .timeline-row,
+    .service-catalog-card {
+      animation: scrollCardRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+@keyframes scrollCardRise {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 7. ANIMATION 3 : Rolling Section Label dans la pilule mobile */
+.mobile-context-tag.is-switching {
+  animation: contextRollIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes contextRollIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 8. ANIMATION 4 : Micro-interactions Spring-Feel + Stagger Drawer + Reflet Curseur */
+.cta-pill-active,
+.cta-pill-ghost,
+.btn-primary-orange,
+.btn-hire-orange,
+.btn-detail-primary,
+.btn-detail-github,
+.btn-see-all,
+.discuss-submit-btn,
+.tag-pill {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 220ms ease,
+              background-color 200ms ease,
+              border-color 200ms ease;
+}
+.cta-pill-active:active,
+.cta-pill-ghost:active,
+.btn-primary-orange:active,
+.btn-hire-orange:active,
+.btn-detail-primary:active,
+.btn-detail-github:active,
+.btn-see-all:active,
+.discuss-submit-btn:active,
+.tag-pill:active {
+  transform: scale(0.965);
+}
+
+/* Stagger fluide sur les items du drawer mobile */
+@media (max-width: 960px) {
+  .nav-pill.open .nav-item {
+    animation: drawerItemIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .nav-pill.open .nav-item:nth-of-type(1) { animation-delay: 25ms; }
+  .nav-pill.open .nav-item:nth-of-type(2) { animation-delay: 55ms; }
+  .nav-pill.open .nav-item:nth-of-type(3) { animation-delay: 85ms; }
+  .nav-pill.open .nav-item:nth-of-type(4) { animation-delay: 115ms; }
+  .nav-pill.open .nav-item:nth-of-type(5) { animation-delay: 145ms; }
+  .nav-pill.open .nav-item:nth-of-type(6) { animation-delay: 175ms; }
+}
+@keyframes drawerItemIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Reflet lumineux discret suivant le curseur sur les cartes sombres (desktop uniquement) */
+@media (hover: hover) and (pointer: fine) {
+  .service-card,
+  .testi-card,
+  .competency-lens-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after,
+  .testi-card::after,
+  .competency-lens-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(253, 111, 0, 0.11),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 280ms ease;
+    z-index: 0;
+  }
+  .service-card:hover::after,
+  .testi-card:hover::after,
+  .competency-lens-card:hover::after {
+    opacity: 1;
+  }
+  .service-card > *,
+  .testi-card > *,
+  .competency-lens-card > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .mobile-context-tag.is-switching,
+  .nav-pill.open .nav-item {
+    animation: none !important;
+  }
+}

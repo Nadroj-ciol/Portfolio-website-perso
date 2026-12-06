@@ -41,13 +41,21 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileBrandPill.appendChild(mobileContextTag);
   }
 
+  let lastMobileContext = '';
   function updateMobileContext(label, show) {
     if (!mobileContextTag) return;
     if (show && label) {
-      mobileContextTag.textContent = label;
+      if (label !== lastMobileContext) {
+        lastMobileContext = label;
+        mobileContextTag.textContent = label;
+        mobileContextTag.classList.remove('is-switching');
+        void mobileContextTag.offsetWidth;
+        mobileContextTag.classList.add('is-switching');
+      }
       mobileContextTag.classList.add('is-visible');
     } else {
-      mobileContextTag.classList.remove('is-visible');
+      lastMobileContext = '';
+      mobileContextTag.classList.remove('is-visible', 'is-switching');
     }
   }
 
@@ -178,11 +186,26 @@ document.addEventListener('DOMContentLoaded', () => {
       setMobileDrawerState(!navbar.classList.contains('open'));
     });
 
-    // Fermeture ergonomique sur touche Échap
+    // Fermeture ergonomique sur touche Échap + Focus Trap clavier dans le drawer mobile
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && navbar.classList.contains('open')) {
+      if (!navbar.classList.contains('open')) return;
+      if (e.key === 'Escape') {
         setMobileDrawerState(false);
         mobileToggle.focus();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = Array.from(navbar.querySelectorAll('a[href], button:not([disabled])')).filter(el => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
 
@@ -220,11 +243,27 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    // Mapping contextuel complet de TOUTES les sections (incluant Parcours & Retours)
+    const sectionLabels = {
+      fr: { hero: 'Accueil', about: 'Profil', services: 'Services', experience: 'Parcours', portfolio: 'Portfolio', testimonials: 'Retours', blog: 'Blog', contact: 'Contact' },
+      en: { hero: 'Home', about: 'Profile', services: 'Services', experience: 'Experience', portfolio: 'Portfolio', testimonials: 'Reviews', blog: 'Blog', contact: 'Contact' },
+      ja: { hero: 'ホーム', about: 'プロフィール', services: 'サービス', experience: '経歴', portfolio: '実績', testimonials: '推薦', blog: 'ブログ', contact: '連絡' }
+    };
+
     if (currentSectionId) {
+      const langKey = (document.documentElement.lang || 'fr').slice(0, 2);
+      const ctxMap = sectionLabels[langKey] || sectionLabels.fr;
+      if (ctxMap[currentSectionId]) {
+        updateMobileContext(ctxMap[currentSectionId], currentSectionId !== 'hero');
+      }
       const activeLink = document.querySelector(`.nav-item[href="#${currentSectionId}"]`);
       if (activeLink && !activeLink.classList.contains('active')) {
-        navItems.forEach(n => n.classList.remove('active'));
+        navItems.forEach(n => {
+          n.classList.remove('active');
+          n.removeAttribute('aria-current');
+        });
         activeLink.classList.add('active');
+        activeLink.setAttribute('aria-current', 'page');
         moveNavIndicator(activeLink);
       }
     }
@@ -1864,6 +1903,19 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentProjectIdx = 0;
   let dualLensReady = false;
 
+  // SSOT : snapshot unique du HTML français d'origine pour ne jamais écraser le FR
+  const frOriginalHtml = new WeakMap();
+  const frOriginalPlaceholder = new WeakMap();
+  const frOriginalAria = new WeakMap();
+  const frOriginalTitle = new WeakMap();
+  const frOriginalAlt = new WeakMap();
+
+  document.querySelectorAll('[data-i18n]').forEach(el => frOriginalHtml.set(el, el.innerHTML));
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => frOriginalPlaceholder.set(el, el.placeholder));
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(el => frOriginalAria.set(el, el.getAttribute('aria-label') || ''));
+  document.querySelectorAll('[data-i18n-title]').forEach(el => frOriginalTitle.set(el, el.getAttribute('title') || ''));
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => frOriginalAlt.set(el, el.getAttribute('alt') || ''));
+
   function applyLanguage(lang) {
     if (!translations[lang]) {
       console.warn(`[i18n] Langue '${lang}' non supportée, repli automatique sur 'fr'.`);
@@ -1888,47 +1940,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
+      if (lang === 'fr' && frOriginalHtml.has(el)) {
+        el.innerHTML = frOriginalHtml.get(el);
+        return;
+      }
       const key = el.getAttribute('data-i18n');
       if (translations[lang] && translations[lang][key]) {
         el.innerHTML = translations[lang][key];
-      } else if (translations['fr'] && translations['fr'][key]) {
-        el.innerHTML = translations['fr'][key];
+      } else if (frOriginalHtml.has(el)) {
+        el.innerHTML = frOriginalHtml.get(el);
       }
     });
 
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      if (lang === 'fr' && frOriginalPlaceholder.has(el)) {
+        el.placeholder = frOriginalPlaceholder.get(el);
+        return;
+      }
       const key = el.getAttribute('data-i18n-placeholder');
       if (translations[lang] && translations[lang][key]) {
         el.placeholder = translations[lang][key];
-      } else if (translations['fr'] && translations['fr'][key]) {
-        el.placeholder = translations['fr'][key];
       }
     });
 
     document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+      if (lang === 'fr' && frOriginalAria.has(el)) {
+        el.setAttribute('aria-label', frOriginalAria.get(el));
+        return;
+      }
       const key = el.getAttribute('data-i18n-aria-label');
       if (translations[lang] && translations[lang][key]) {
         el.setAttribute('aria-label', translations[lang][key]);
-      } else if (translations['fr'] && translations['fr'][key]) {
-        el.setAttribute('aria-label', translations['fr'][key]);
       }
     });
 
     document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      if (lang === 'fr' && frOriginalTitle.has(el)) {
+        el.setAttribute('title', frOriginalTitle.get(el));
+        return;
+      }
       const key = el.getAttribute('data-i18n-title');
       if (translations[lang] && translations[lang][key]) {
         el.setAttribute('title', translations[lang][key]);
-      } else if (translations['fr'] && translations['fr'][key]) {
-        el.setAttribute('title', translations['fr'][key]);
       }
     });
 
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      if (lang === 'fr' && frOriginalAlt.has(el)) {
+        el.setAttribute('alt', frOriginalAlt.get(el));
+        return;
+      }
       const key = el.getAttribute('data-i18n-alt');
       if (translations[lang] && translations[lang][key]) {
         el.setAttribute('alt', translations[lang][key]);
-      } else if (translations['fr'] && translations['fr'][key]) {
-        el.setAttribute('alt', translations['fr'][key]);
       }
     });
 
@@ -4085,5 +4149,16 @@ document.addEventListener('DOMContentLoaded', () => {
       else window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
   });
+
+  // Reflet lumineux discret suivant le curseur sur les cartes sombres (desktop pointer: fine uniquement)
+  if (!prefersReducedMotion && finePointerMql.matches) {
+    document.querySelectorAll('.service-card, .testi-card, .competency-lens-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
+        card.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
+      }, { passive: true });
+    });
+  }
 
 });
