@@ -6767,3 +6767,12 @@ a:hover .inline-arrow-svg {
     height: 300px;
   }
 }
+
+/* Garde-fou contraste Dual-Lens : bouton actif toujours lisible même avant calcul du slider */
+.dual-lens-btn.active {
+  background-color: #111111;
+  color: #FFFFFF;
+}
+.dual-lens-bar.is-ready .dual-lens-btn.active {
+  background-color: transparent;
+}
