@@ -252,13 +252,13 @@ document.addEventListener('DOMContentLoaded', () => {
         "aria.clearSearch": "Effacer la recherche",
         "aria.prevSlide": "Projet précédent",
         "aria.nextSlide": "Projet suivant",
-        "meta.desc_index": "Portfolio de NDE Jordan Loïc — Développeur logiciel & Infographe. Fondateur de LaboGraphie. Conception d'architectures web SaaS, bases de données relationnelles et créations graphiques.",
+        "meta.desc_index": "Portfolio de NDE Jordan Loïc : Développeur logiciel & Infographe. Fondateur de LaboGraphie. Conception d'architectures web SaaS, bases de données relationnelles et créations graphiques.",
         "meta.desc_services": "Solutions d'ingénierie et prestations spécialisées par NDE Jordan L. : génie logiciel, bases de données LIMS, infographie & packaging 3D, réseaux et maintenance.",
         "meta.desc_portfolio": "Portfolio et réalisations de NDE Jordan Loïc : ERP en production, modélisation relationnelle stricte, identités vectorielles et packaging 3D.",
         "meta.desc_blog": "Articles techniques, retours d'expérience et analyses d'architecture logicielle par NDE Jordan L. : ERP SaaS résilient, intégrité des données de santé et modélisation SQL.",
         "meta.desc_contact": "Contactez NDE Jordan Loïc pour vos projets de développement logiciel, conception de bases de données, identité visuelle ou maintenance réseau. Réponse sous 24h.",
-        "meta.desc_project": "Étude de cas détaillée et architecture technique — NDE Jordan L., Développeur logiciel & Infographe.",
-        "meta.desc_article": "Publication et retour d'expérience technique — NDE Jordan L., Développeur logiciel & Infographe.",
+        "meta.desc_project": "Étude de cas détaillée et architecture technique : NDE Jordan L., Développeur logiciel & Infographe.",
+        "meta.desc_article": "Publication et retour d'expérience technique : NDE Jordan L., Développeur logiciel & Infographe.",
         "hero.hello": "Bonjour !",
         "hero.intro": "Moi c'est",
         "hero.role": "Développeur logiciel & Infographe",
@@ -269,9 +269,9 @@ document.addEventListener('DOMContentLoaded', () => {
         "lens.code": "Code & ERP",
         "lens.hybrid": "Vue Hybride",
         "lens.design": "Design & 3D",
-        "lens.statusHybrid": "Vue complète — Ingénierie Full-Stack & Direction Artistique 3D",
-        "lens.statusCode": "Mode Ingénierie actif — Focus ERP, SQL 3NF & Réseaux (5 projets filtrés)",
-        "lens.statusDesign": "Mode Studio actif — Focus Branding, Packaging 3D & 30+ visuels graphiques",
+        "lens.statusHybrid": "Vue complète : Ingénierie Full-Stack & Direction Artistique 3D",
+        "lens.statusCode": "Mode Ingénierie actif : Focus ERP, SQL 3NF & Réseaux (5 projets filtrés)",
+        "lens.statusDesign": "Mode Studio actif : Focus Branding, Packaging 3D & 30+ visuels graphiques",
         "lens.jumpHybrid": "Explorer les réalisations ↓",
         "lens.jumpCode": "Voir les projets Code & ERP ↓",
         "lens.jumpDesign": "Explorer la galerie Design & 3D ↓",
@@ -412,10 +412,10 @@ document.addEventListener('DOMContentLoaded', () => {
         "exp.titleOrange": "Parcours & Expérience",
         "exp.siantouDiploma": "BTS en Génie Logiciel et Bases de Données (GLBD)",
         "exp.siantouRole": "BTS en Génie Logiciel et Bases de Données (GLBD)",
-        "exp.siantouDesc": "Formation d'enseignement supérieur de deux ans en Génie Logiciel et Bases de Données (GLBD) à l'Université Privée Siantou (2024–2025) : modélisation relationnelle de bases de données (SQL, MERISE), programmation logicielle, algorithmique appliquée et administration des systèmes.",
+        "exp.siantouDesc": "Formation d'enseignement supérieur de deux ans en Génie Logiciel et Bases de Données (GLBD) à l'Université Privée Siantou (2024-2025) : modélisation relationnelle de bases de données (SQL, MERISE), programmation logicielle, algorithmique appliquée et administration des systèmes.",
         "exp.iutDiploma": "Licence de Technologie en Génie Logiciel",
         "exp.iutRole": "Licence de Technologie en Génie Logiciel",
-        "exp.iutDesc": "Formation universitaire de niveau Bac+3 en Génie Logiciel à l'Institut Universitaire de Technologie (IUT) de Douala (2025–2026) : architecture logicielle avancée, modélisation relationnelle SQL (MERISE 3NF), conteneurisation Docker et architectures web résilientes.",
+        "exp.iutDesc": "Formation universitaire de niveau Bac+3 en Génie Logiciel à l'Institut Universitaire de Technologie (IUT) de Douala (2025-2026) : architecture logicielle avancée, modélisation relationnelle SQL (MERISE 3NF), conteneurisation Docker et architectures web résilientes.",
         "exp.leguideDiploma": "Infographie, Multimédia & RH",
         "exp.leguideRole": "Infographiste, Vidéographe & Assistant RH",
         "exp.leguideDesc": "Création d'identités visuelles, logos vectoriels et affiches professionnelles. Production multimédia pour LeGuide Informatique. Gestion des processus RH chez Polytech-Valor.",
@@ -601,14 +601,14 @@ document.addEventListener('DOMContentLoaded', () => {
         "footer.terms": "Conditions d'utilisation",
         "footer.privacy": "Politique de confidentialité",
         "pageTitle.index": "NDE Jordan L. | Développeur Full-Stack & Technologue en Génie Logiciel",
-        "pageTitle.services": "Services & Solutions — NDE Jordan L. · Technologue & Développeur Full-Stack",
-        "pageTitle.portfolio": "Portfolio & Réalisations — NDE Jordan L. · Technologue & Développeur Full-Stack",
-        "pageTitle.blog": "Blog & Publications Tech — NDE Jordan L. · Technologue & Développeur Full-Stack",
-        "pageTitle.contact": "Contact & Devis — NDE Jordan L. · Technologue & Développeur Full-Stack",
+        "pageTitle.services": "Services & Solutions : NDE Jordan L. · Technologue & Développeur Full-Stack",
+        "pageTitle.portfolio": "Portfolio & Réalisations : NDE Jordan L. · Technologue & Développeur Full-Stack",
+        "pageTitle.blog": "Blog & Publications Tech : NDE Jordan L. · Technologue & Développeur Full-Stack",
+        "pageTitle.contact": "Contact & Devis : NDE Jordan L. · Technologue & Développeur Full-Stack",
         "why.m1Val": "Code Ouvert",
         "why.m2Val": "Palme d'Or",
-        "exp.session2026": "2025–2026",
-        "exp.session2025": "2024–2025",
+        "exp.session2026": "2025-2026",
+        "exp.session2025": "2024-2025",
         "portfolio.dom1Title": "Développement Logiciel &amp; Web",
         "portfolio.dom1Desc": "Architectures SaaS, Vanilla JS, React, Node.js, interfaces réactives et synchronisation offline-first (AgroFlow, Sister Schola).",
         "portfolio.dom2Title": "Infrastructure, DevOps &amp; Systèmes",
@@ -763,13 +763,13 @@ document.addEventListener('DOMContentLoaded', () => {
         "aria.clearSearch": "Clear search",
         "aria.prevSlide": "Previous project",
         "aria.nextSlide": "Next project",
-        "meta.desc_index": "Portfolio of NDE Jordan Loïc — Software Developer & Graphic Designer. Founder of LaboGraphie. SaaS architectures, relational databases, and branding.",
+        "meta.desc_index": "Portfolio of NDE Jordan Loïc : Software Developer & Graphic Designer. Founder of LaboGraphie. SaaS architectures, relational databases, and branding.",
         "meta.desc_services": "Engineering solutions and specialized services by NDE Jordan L.: software engineering, clinical LIMS databases, 3D packaging, networks, and IT support.",
         "meta.desc_portfolio": "Portfolio and works of NDE Jordan Loïc: production ERPs, strict relational databases, vector branding, and 3D industrial packaging.",
         "meta.desc_blog": "Technical articles, field notes, and software architecture analyses by NDE Jordan L.: resilient SaaS ERP, healthcare data integrity, and SQL modeling.",
         "meta.desc_contact": "Contact NDE Jordan Loïc for software engineering, database design, visual brand identity, or network maintenance. Response within 24 hours.",
-        "meta.desc_project": "Detailed case study and technical architecture — NDE Jordan L., Software Developer & Graphic Designer.",
-        "meta.desc_article": "Technical publication and engineering field notes — NDE Jordan L., Software Developer & Graphic Designer.",
+        "meta.desc_project": "Detailed case study and technical architecture : NDE Jordan L., Software Developer & Graphic Designer.",
+        "meta.desc_article": "Technical publication and engineering field notes : NDE Jordan L., Software Developer & Graphic Designer.",
         "hero.hello": "Hello !",
         "hero.intro": "I'm",
         "hero.role": "Software Developer & Graphic Designer",
@@ -780,9 +780,9 @@ document.addEventListener('DOMContentLoaded', () => {
         "lens.code": "Code & ERP",
         "lens.hybrid": "Hybrid View",
         "lens.design": "Design & 3D",
-        "lens.statusHybrid": "Full view — Full-Stack Engineering & 3D Art Direction",
-        "lens.statusCode": "Engineering Mode active — Focus on ERPs, SQL 3NF & Systems (5 projects filtered)",
-        "lens.statusDesign": "Studio Mode active — Focus on Branding, 3D Packaging & 30+ graphic works",
+        "lens.statusHybrid": "Full view : Full-Stack Engineering & 3D Art Direction",
+        "lens.statusCode": "Engineering Mode active : Focus on ERPs, SQL 3NF & Systems (5 projects filtered)",
+        "lens.statusDesign": "Studio Mode active : Focus on Branding, 3D Packaging & 30+ graphic works",
         "lens.jumpHybrid": "Explore all work ↓",
         "lens.jumpCode": "View Code & ERP projects ↓",
         "lens.jumpDesign": "Explore Design & 3D gallery ↓",
@@ -923,10 +923,10 @@ document.addEventListener('DOMContentLoaded', () => {
         "exp.titleOrange": "Work Experience & Education",
         "exp.siantouDiploma": "BTS in Software Engineering and Database (GLBD)",
         "exp.siantouRole": "BTS in Software Engineering and Database (GLBD)",
-        "exp.siantouDesc": "Two-year higher education program in Software Engineering and Database (GLBD) at Université Privée Siantou (2024–2025): relational database modeling (SQL, MERISE), software programming, applied algorithms, and systems administration.",
+        "exp.siantouDesc": "Two-year higher education program in Software Engineering and Database (GLBD) at Université Privée Siantou (2024-2025): relational database modeling (SQL, MERISE), software programming, applied algorithms, and systems administration.",
         "exp.iutDiploma": "Bachelor of Technology in Software Engineering",
         "exp.iutRole": "Bachelor of Technology in Software Engineering",
-        "exp.iutDesc": "Undergraduate degree program (Bac+3) in Software Engineering at the University Institute of Technology (IUT) of Douala (2025–2026): advanced software architecture, relational database modeling (MERISE 3NF), Docker containerization, and resilient web platforms.",
+        "exp.iutDesc": "Undergraduate degree program (Bac+3) in Software Engineering at the University Institute of Technology (IUT) of Douala (2025-2026): advanced software architecture, relational database modeling (MERISE 3NF), Docker containerization, and resilient web platforms.",
         "exp.leguideDiploma": "Graphic Design, Media & HR",
         "exp.leguideRole": "Graphic Designer, Videographer & HR Assistant",
         "exp.leguideDesc": "Brand visual identities, vector logos, and promotional assets. Video production for LeGuide Informatique. HR workflows at Polytech-Valor.",
@@ -1112,14 +1112,14 @@ document.addEventListener('DOMContentLoaded', () => {
         "footer.terms": "Terms of Use",
         "footer.privacy": "Privacy Policy",
         "pageTitle.index": "NDE Jordan L. | Full-Stack Developer & Software Engineering Technologist",
-        "pageTitle.services": "Services & Solutions — NDE Jordan L. · Technologist & Full-Stack Developer",
-        "pageTitle.portfolio": "Portfolio & Selected Works — NDE Jordan L. · Technologist & Full-Stack Developer",
-        "pageTitle.blog": "Tech Blog & Publications — NDE Jordan L. · Technologist & Full-Stack Developer",
-        "pageTitle.contact": "Contact & Estimate — NDE Jordan L. · Technologist & Full-Stack Developer",
+        "pageTitle.services": "Services & Solutions : NDE Jordan L. · Technologist & Full-Stack Developer",
+        "pageTitle.portfolio": "Portfolio & Selected Works : NDE Jordan L. · Technologist & Full-Stack Developer",
+        "pageTitle.blog": "Tech Blog & Publications : NDE Jordan L. · Technologist & Full-Stack Developer",
+        "pageTitle.contact": "Contact & Estimate : NDE Jordan L. · Technologist & Full-Stack Developer",
         "why.m1Val": "Open Source",
         "why.m2Val": "National Award",
-        "exp.session2026": "2025–2026",
-        "exp.session2025": "2024–2025",
+        "exp.session2026": "2025-2026",
+        "exp.session2025": "2024-2025",
         "portfolio.dom1Title": "Software &amp; Web Development",
         "portfolio.dom1Desc": "SaaS architectures, Vanilla JS, React, Node.js, reactive interfaces, and resilient offline-first sync (AgroFlow, Sister Schola).",
         "portfolio.dom2Title": "Infrastructure, DevOps &amp; Systems",
@@ -1274,13 +1274,13 @@ document.addEventListener('DOMContentLoaded', () => {
         "aria.clearSearch": "検索をクリア",
         "aria.prevSlide": "前のプロジェクト",
         "aria.nextSlide": "次のプロジェクト",
-        "meta.desc_index": "NDE Jordan Loïcのポートフォリオ — ソフトウェア開発者・グラフィックデザイナー。LaboGraphie創設者。SaaS Webアーキテクチャ、リレーショナルデータベース、ブランド設計。",
+        "meta.desc_index": "NDE Jordan Loïcのポートフォリオ : ソフトウェア開発者・グラフィックデザイナー。LaboGraphie創設者。SaaS Webアーキテクチャ、リレーショナルデータベース、ブランド設計。",
         "meta.desc_services": "NDE Jordan L.によるエンジニアリングソリューション＆専門サービス：ソフトウェア工学、臨床LIMSデータベース、3Dパッケージデザイン、ネットワーク構築、IT保守。",
         "meta.desc_portfolio": "NDE Jordan Loïcの実績・作品集：本番稼働ERP、厳密なリレーショナル設計、ベクターアイデンティティ、工業3Dパッケージング。",
         "meta.desc_blog": "NDE Jordan L.による技術記事・実務レポート：高信頼性SaaS ERP、医療データ整合性、SQLモデリング。",
         "meta.desc_contact": "ソフトウェア開発、データベース設計、ブランドデザイン、ネットワーク保守に関するお問い合わせ。24時間以内にご返答いたします。",
-        "meta.desc_project": "詳細ケーススタディおよび技術アーキテクチャ — NDE Jordan L.、ソフトウェア開発者・グラフィックデザイナー。",
-        "meta.desc_article": "技術論文および実務設計レポート — NDE Jordan L.、ソフトウェア開発者・グラフィックデザイナー。",
+        "meta.desc_project": "詳細ケーススタディおよび技術アーキテクチャ : NDE Jordan L.、ソフトウェア開発者・グラフィックデザイナー。",
+        "meta.desc_article": "技術論文および実務設計レポート : NDE Jordan L.、ソフトウェア開発者・グラフィックデザイナー。",
         "hero.hello": "こんにちは！",
         "hero.intro": "私は",
         "hero.role": "ソフトウェア開発者・グラフィックデザイナー",
@@ -1291,9 +1291,9 @@ document.addEventListener('DOMContentLoaded', () => {
         "lens.code": "コード & ERP",
         "lens.hybrid": "ハイブリッド",
         "lens.design": "デザイン & 3D",
-        "lens.statusHybrid": "フル表示 — フルスタック開発＆3Dアートディレクション",
-        "lens.statusCode": "エンジニアリングモード有効 — ERP・SQL・ネットワーク実績（5件表示）",
-        "lens.statusDesign": "スタジオモード有効 — ブランディング・3Dパッケージ・30点以上の制作物",
+        "lens.statusHybrid": "フル表示 : フルスタック開発＆3Dアートディレクション",
+        "lens.statusCode": "エンジニアリングモード有効 : ERP・SQL・ネットワーク実績（5件表示）",
+        "lens.statusDesign": "スタジオモード有効 : ブランディング・3Dパッケージ・30点以上の制作物",
         "lens.jumpHybrid": "すべての実績を見る ↓",
         "lens.jumpCode": "開発・ERP実績を見る ↓",
         "lens.jumpDesign": "デザイン＆3Dギャラリーを見る ↓",
@@ -1434,10 +1434,10 @@ document.addEventListener('DOMContentLoaded', () => {
         "exp.titleOrange": "経歴・学歴",
         "exp.siantouDiploma": "BTS ソフトウェア工学・データベース上級技術者資格（GLBD）",
         "exp.siantouRole": "BTS ソフトウェア工学・データベース上級技術者（GLBD）",
-        "exp.siantouDesc": "私立シァントゥ大学におけるソフトウェア工学・データベース（GLBD）の2年次高等教育課程（2024年–2025年）：リレーショナルデータベースモデリング（SQL、MERISE）、ソフトウェアプログラミング、応用アルゴリズム、システム管理。",
+        "exp.siantouDesc": "私立シァントゥ大学におけるソフトウェア工学・データベース（GLBD）の2年次高等教育課程（2024年-2025年）：リレーショナルデータベースモデリング（SQL、MERISE）、ソフトウェアプログラミング、応用アルゴリズム、システム管理。",
         "exp.iutDiploma": "ソフトウェア工学技術学士",
         "exp.iutRole": "ソフトウェア工学技術学士",
-        "exp.iutDesc": "ドゥアラ大学技術研究所（IUT de Douala）におけるソフトウェア工学学士課程（2025年–2026年）：高度ソフトウェアアーキテクチャ、リレーショナルSQLモデリング（MERISE 3NF）、Dockerコンテナ化、高信頼性Webプラットフォーム。",
+        "exp.iutDesc": "ドゥアラ大学技術研究所（IUT de Douala）におけるソフトウェア工学学士課程（2025年-2026年）：高度ソフトウェアアーキテクチャ、リレーショナルSQLモデリング（MERISE 3NF）、Dockerコンテナ化、高信頼性Webプラットフォーム。",
         "exp.leguideDiploma": "グラフィックデザイン・メディア・人事支援",
         "exp.leguideRole": "グラフィックデザイナー・映像制作・人事アシスタント",
         "exp.leguideDesc": "ブランドアイデンティティ、ベクターロゴ、ポスター制作。LeGuide Informatiqueでの映像メディア制作。Polytech-Valorでの人事管理支援。",
@@ -1623,14 +1623,14 @@ document.addEventListener('DOMContentLoaded', () => {
         "footer.terms": "利用規約",
         "footer.privacy": "プライバシーポリシー",
         "pageTitle.index": "NDE Jordan L. | フルスタック開発者＆ソフトウェア工学技術者",
-        "pageTitle.services": "サービス＆ソリューション — NDE Jordan L. · フルスタック開発者",
-        "pageTitle.portfolio": "実績・ポートフォリオ — NDE Jordan L. · フルスタック開発者",
-        "pageTitle.blog": "技術ブログ・知見共有 — NDE Jordan L. · フルスタック開発者",
-        "pageTitle.contact": "お問い合わせ・お見積り — NDE Jordan L. · フルスタック開発者",
+        "pageTitle.services": "サービス＆ソリューション : NDE Jordan L. · フルスタック開発者",
+        "pageTitle.portfolio": "実績・ポートフォリオ : NDE Jordan L. · フルスタック開発者",
+        "pageTitle.blog": "技術ブログ・知見共有 : NDE Jordan L. · フルスタック開発者",
+        "pageTitle.contact": "お問い合わせ・お見積り : NDE Jordan L. · フルスタック開発者",
         "why.m1Val": "オープンコード",
         "why.m2Val": "全国大会受賞",
-        "exp.session2026": "2025年–2026年",
-        "exp.session2025": "2024年–2025年",
+        "exp.session2026": "2025年-2026年",
+        "exp.session2025": "2024年-2025年",
         "portfolio.dom1Title": "ソフトウェア＆Web開発",
         "portfolio.dom1Desc": "SaaSアーキテクチャ、Vanilla JS、React、Node.js、リアクティブUI、オフライン同期（AgroFlow、Sister Schola）。",
         "portfolio.dom2Title": "インフラ、DevOps＆システム",
@@ -1919,9 +1919,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectsData = [
     {
       id: "agroflow",
-      title_fr: "AgroFlow SaaS — Plateforme ERP & Gestion Agricole Intelligente",
-      title_en: "AgroFlow SaaS — Integrated Agricultural ERP Platform",
-      title_ja: "AgroFlow SaaS — 農業統合ERP・スマート管理プラットフォーム",
+      title_fr: "AgroFlow SaaS : Plateforme ERP & Gestion Agricole Intelligente",
+      title_en: "AgroFlow SaaS : Integrated Agricultural ERP Platform",
+      title_ja: "AgroFlow SaaS : 農業統合ERP・スマート管理プラットフォーム",
       desc_fr: "ERP agricole complet digitalisant la gestion des parcelles, le suivi financier des récoltes, les stocks et la traçabilité en temps réel, conçu pour les exploitants avec mode hors-ligne résilient.",
       desc_en: "Full-featured AgriTech ERP platform digitizing plot management, harvest financial accounting, inventory, and real-time traceability, built with resilient offline sync.",
       desc_ja: "農業生産者・農協向けモジュール型ERP：圃場管理、収穫分析会計、在庫管理、オフライン同期対応。",
@@ -1937,9 +1937,9 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: "sisterschola",
-      title_fr: "Sister Schola ERP — Pilotage Hospitalier & Clinique",
-      title_en: "Sister Schola ERP — Healthcare & Clinical Management",
-      title_ja: "Sister Schola ERP — 病院・クリニック総合管理システム",
+      title_fr: "Sister Schola ERP : Pilotage Hospitalier & Clinique",
+      title_en: "Sister Schola ERP : Healthcare & Clinical Management",
+      title_ja: "Sister Schola ERP : 病院・クリニック総合管理システム",
       desc_fr: "Système de gestion et de suivi clinique complet pour centres de santé : centralisation des dossiers patients, admissions, consultations, prescription médicale, facturation et intégrité des flux cliniques.",
       desc_en: "Complete clinical records and health management system enabling patient history centralization, vital signs monitoring, and healthcare workflow orchestration.",
       desc_ja: "医療機関向け包括的診療管理システム：カルテ一元管理、受付、診療、処方、請求、生体検査の追跡性。",
@@ -1954,9 +1954,9 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: "candace",
-      title_fr: "Candace Distribution & Petit Colis — Identité Visuelle & Direction Artistique",
-      title_en: "Candace Distribution & Petit Colis — Brand Identity & Art Direction",
-      title_ja: "Candace Distribution & Petit Colis — ブランドアイデンティティ＆アートディレクション",
+      title_fr: "Candace Distribution & Petit Colis : Identité Visuelle & Direction Artistique",
+      title_en: "Candace Distribution & Petit Colis : Brand Identity & Art Direction",
+      title_ja: "Candace Distribution & Petit Colis : ブランドアイデンティティ＆アートディレクション",
       desc_fr: "Direction artistique, typographie, affiches promotionnelles grand format et packagings produits (Candace Cosmétique, Petit Colis de Gautier Funga, Fosa'a Academy). Des créations vectorielles à fort impact commercial.",
       desc_en: "Full-scale art direction and graphic design: brand visual systems, high-impact promotional event posters (Petit Colis, Candace, Fosa'a Academy), tailored typography, and digital identity.",
       desc_ja: "アートディレクション、化粧品3Dパッケージ（Candace）、物流スタートアップ（Petit Colis）の広報ポスター・タイポグラフィ制作。",
@@ -1972,9 +1972,9 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: "labographie",
-      title_fr: "LaboGraphie Web — Plateforme d'Ingénierie & Prototypage Logiciel",
-      title_en: "LaboGraphie Web — Software Engineering & Prototyping Platform",
-      title_ja: "LaboGraphie Web — ソフトウェア工学＆プロトタイピング基盤",
+      title_fr: "LaboGraphie Web : Plateforme d'Ingénierie & Prototypage Logiciel",
+      title_en: "LaboGraphie Web : Software Engineering & Prototyping Platform",
+      title_ja: "LaboGraphie Web : ソフトウェア工学＆プロトタイピング基盤",
       desc_fr: "Vitrine digitale et laboratoire pratique dédié aux développeurs et passionnés de tech camerounais : « Moins de théorie passive, plus de code en production ». Ergonomie moderne, fluidité mobile et performances optimisées.",
       desc_en: "High-performance immersive web platform for tech engineering and cybersecurity profiles, featuring fast load times and clean mobile ergonomics.",
       desc_ja: "LaboGraphie公式ポータル：ソフトウェア開発、グラフィックデザイン、保守、Web制作。軽量・高レスポンス設計。",
@@ -1989,9 +1989,9 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: "acuvera",
-      title_fr: "Acuvera Clinical — Suivi Clinique & Traçabilité LIMS",
-      title_en: "Acuvera Clinical — Clinical Follow-up & LIMS Traceability",
-      title_ja: "Acuvera Clinical — 生体検査追跡ポータル＆公式サイト",
+      title_fr: "Acuvera Clinical : Suivi Clinique & Traçabilité LIMS",
+      title_en: "Acuvera Clinical : Clinical Follow-up & LIMS Traceability",
+      title_ja: "Acuvera Clinical : 生体検査追跡ポータル＆公式サイト",
       desc_fr: "Plateforme cloud de gestion des analyses biomédicales et suivi des prélèvements : traçabilité stricte des échantillons, conformité des flux de laboratoire et édition de bilans de diagnostic.",
       desc_en: "Cloud-based biological sample and laboratory analysis tracking platform ensuring clinical traceability and regulatory medical compliance.",
       desc_ja: "Dr. Zemzi診療所向けWebサイト＆生体検査追跡ポータル（40,000 FCFA受注）：検査結果の安全な閲覧とクリニック紹介。",
@@ -2429,7 +2429,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* =========================================================================
-     4. CARROUSEL TÉMOIGNAGES (AUTO-PLAY & DÉFILEMENT FLUIDE — 6 RECOMMANDATIONS)
+     4. CARROUSEL TÉMOIGNAGES (AUTO-PLAY & DÉFILEMENT FLUIDE : 6 RECOMMANDATIONS)
      ========================================================================= */
   const testiCards = document.querySelectorAll('.testi-card');
   const testiDots = document.querySelectorAll('#testiDots span');
@@ -2718,9 +2718,9 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================= */
   const caseStudiesData = {
     agroflow: {
-      title: "AgroFlow SaaS ERP — Gestion Agricole & Traçabilité",
-      title_en: "AgroFlow SaaS ERP — Agricultural Management & Traceability",
-      title_ja: "AgroFlow SaaS ERP — 農業管理・トレーサビリティ",
+      title: "AgroFlow SaaS ERP : Gestion Agricole & Traçabilité",
+      title_en: "AgroFlow SaaS ERP : Agricultural Management & Traceability",
+      title_ja: "AgroFlow SaaS ERP : 農業管理・トレーサビリティ",
       category: "SaaS ERP & AgriTech",
       category_en: "SaaS ERP & AgriTech",
       category_ja: "SaaS ERP・アグリテック",
@@ -2754,9 +2754,9 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteText: "« L'architecture d'AgroFlow et sa prise en main intuitive ont transformé notre suivi des campagnes agricoles. Jordan a su anticiper toutes les contraintes de connectivité du terrain avec brio. »",
       quoteText_en: "“AgroFlow's architecture and intuitive handling transformed our agricultural campaign management. Jordan brilliantly anticipated all field connectivity constraints.”",
       quoteText_ja: "「AgroFlowの構造と直感的な操作性は、農業キャンペーン管理を一変させました。Jordanは現地の通信環境の制約を見事に見越して設計してくれました。」",
-      quoteAuthor: "— Chanceline, Direction Opérationnelle EGESOL SARL",
-      quoteAuthor_en: "— Chanceline, Operations Management, EGESOL SARL",
-      quoteAuthor_ja: "— シャンスリーヌ、EGESOL SARL 運用責任者",
+      quoteAuthor: " -  Chanceline, Direction Opérationnelle EGESOL SARL",
+      quoteAuthor_en: " -  Chanceline, Operations Management, EGESOL SARL",
+      quoteAuthor_ja: " -  シャンスリーヌ、EGESOL SARL 運用責任者",
       client: "Exploitants & Coopératives (EGESOL)",
       client_en: "Farmers & Cooperatives (EGESOL)",
       client_ja: "農業生産者・農協 (EGESOL)",
@@ -2777,9 +2777,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     sisterschola: {
-      title: "Sister Schola ERP — Système Hospitalier & LIMS Clinique",
-      title_en: "Sister Schola ERP — Hospital & Clinical LIMS System",
-      title_ja: "Sister Schola ERP — 病院・臨床LIMSシステム",
+      title: "Sister Schola ERP : Système Hospitalier & LIMS Clinique",
+      title_en: "Sister Schola ERP : Hospital & Clinical LIMS System",
+      title_ja: "Sister Schola ERP : 病院・臨床LIMSシステム",
       category: "Santé & LIMS Clinique",
       category_en: "Healthcare & Clinical LIMS",
       category_ja: "医療・臨床LIMS",
@@ -2813,9 +2813,9 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteText: "« Une fiabilité remarquable sur les dossiers patients. L'interface est claire, ergonomique et a été immédiatement adoptée par tout le personnel soignant. »",
       quoteText_en: "“Remarkable reliability for patient medical records. The interface is clear, ergonomic, and was instantly adopted by our clinical nursing staff.”",
       quoteText_ja: "「患者カルテ管理の信頼性が非常に高いです。インターフェースは明快かつ人間工学に基づいており、医療スタッフ全員に即座に受け入れられました。」",
-      quoteAuthor: "— Dr. E. Ndoumbe, Consultant Médical",
-      quoteAuthor_en: "— Dr. E. Ndoumbe, Medical Consultant",
-      quoteAuthor_ja: "— Dr. E. Ndoumbe、医療コンサルタント",
+      quoteAuthor: " -  Dr. E. Ndoumbe, Consultant Médical",
+      quoteAuthor_en: " -  Dr. E. Ndoumbe, Medical Consultant",
+      quoteAuthor_ja: " -  Dr. E. Ndoumbe、医療コンサルタント",
       client: "Cliniques & Centres Hospitaliers Privés",
       client_en: "Private Clinics & Healthcare Centers",
       client_ja: "民間クリニック・総合医療施設",
@@ -2836,9 +2836,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     candace: {
-      title: "Candace Distribution & Petit Colis — Branding & Packaging",
-      title_en: "Candace Distribution & Petit Colis — Branding & Packaging",
-      title_ja: "Candace Distribution & Petit Colis — ブランディング＆3Dパッケージ",
+      title: "Candace Distribution & Petit Colis : Branding & Packaging",
+      title_en: "Candace Distribution & Petit Colis : Branding & Packaging",
+      title_ja: "Candace Distribution & Petit Colis : ブランディング＆3Dパッケージ",
       category: "Branding, Packaging & Print",
       category_en: "Branding, Packaging & Print",
       category_ja: "ブランディング・パッケージ・印刷",
@@ -2872,9 +2872,9 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteText: "« Jordan a su capter l'ADN de notre marque avec des mockups et des affiches qui ont immédiatement séduit nos clients et nos partenaires. »",
       quoteText_en: "“Jordan captured our brand DNA with mockups and posters that instantly won over our customers and strategic partners.”",
       quoteText_ja: "「Jordanは、顧客やパートナーを即座に魅了するモックアップとポスターで、私たちのブランドDNAを見事に具現化してくれました。」",
-      quoteAuthor: "— FUNGA Gautier, Co-fondateur Petit Colis",
-      quoteAuthor_en: "— FUNGA Gautier, Co-founder, Petit Colis",
-      quoteAuthor_ja: "— ガウティエ・フンガ、Petit Colis 共同創業者",
+      quoteAuthor: " -  FUNGA Gautier, Co-fondateur Petit Colis",
+      quoteAuthor_en: " -  FUNGA Gautier, Co-founder, Petit Colis",
+      quoteAuthor_ja: " -  ガウティエ・フンガ、Petit Colis 共同創業者",
       client: "Candace Cosmetics & Petit Colis Express",
       client_en: "Candace Cosmetics & Petit Colis Express",
       client_ja: "Candace化粧品 & Petit Colis Express",
@@ -2895,9 +2895,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     labographie: {
-      title: "LaboGraphie Web Platform — Vitrine Tech & Cyber-Hub",
-      title_en: "LaboGraphie Web Platform — Tech Showcase & Cyber-Hub",
-      title_ja: "LaboGraphie Web Platform — 技術ポータル＆サイバーハブ",
+      title: "LaboGraphie Web Platform : Vitrine Tech & Cyber-Hub",
+      title_en: "LaboGraphie Web Platform : Tech Showcase & Cyber-Hub",
+      title_ja: "LaboGraphie Web Platform : 技術ポータル＆サイバーハブ",
       category: "Plateforme Web & Architecture",
       category_en: "Web Platform & Architecture",
       category_ja: "Webプラットフォーム・アーキテクチャ",
@@ -2931,9 +2931,9 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteText: "« Une vitrine qui allie élégance visuelle et rigueur technique. La clarté du code et l'expérience utilisateur sont irréprochables. »",
       quoteText_en: "“A portfolio that pairs visual elegance with engineering discipline. Clean code and smooth user experience throughout.”",
       quoteText_ja: "「視覚的な洗練さと技術的規律を兼ね備えたショーケースです。コードの明快さとUXの完成度は申し分ありません。」",
-      quoteAuthor: "— Powo Arnold, Data Analyst & Partenaire Tech",
-      quoteAuthor_en: "— Powo Arnold, Data Analyst & Tech Partner",
-      quoteAuthor_ja: "— ポウォ・アーノルド、データアナリスト＆技術パートナー",
+      quoteAuthor: " -  Powo Arnold, Data Analyst & Partenaire Tech",
+      quoteAuthor_en: " -  Powo Arnold, Data Analyst & Tech Partner",
+      quoteAuthor_ja: " -  ポウォ・アーノルド、データアナリスト＆技術パートナー",
       client: "Collectif LaboGraphie (Prestations Entreprises & RSD Institute)",
       client_en: "LaboGraphie Collective (Enterprise Services & RSD Institute)",
       client_ja: "LaboGraphie共同体（企業向け受託＆RSD研究所）",
@@ -2954,9 +2954,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     acuvera: {
-      title: "Acuvera Clinical LIMS — Gestion des Analyses Biomédicales",
-      title_en: "Acuvera Clinical LIMS — Biomedical Analysis Management",
-      title_ja: "Acuvera Clinical LIMS — 生体検査管理システム",
+      title: "Acuvera Clinical LIMS : Gestion des Analyses Biomédicales",
+      title_en: "Acuvera Clinical LIMS : Biomedical Analysis Management",
+      title_ja: "Acuvera Clinical LIMS : 生体検査管理システム",
       category: "Biomédical & Suivi d'Analyses (Projet Client)",
       category_en: "Biomedical & Lab Tracking (Client Delivery)",
       category_ja: "生体医療・検査追跡（受託納品実績）",
@@ -2990,9 +2990,9 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteText: "« La rigueur de conception d'Acuvera garantit une sécurité essentielle dans le traitement de nos résultats de laboratoire. »",
       quoteText_en: "“Acuvera's engineering rigor provides essential reliability in handling our laboratory test results.”",
       quoteText_ja: "「Acuveraの綿密な設計により、私たちの臨床検査結果の取り扱いに不可欠な信頼性が確保されています。」",
-      quoteAuthor: "— Marlyse, Ingénieur Polytech Yaoundé",
-      quoteAuthor_en: "— Marlyse, Engineer, Polytech Yaoundé",
-      quoteAuthor_ja: "— マルリース、ヤウンデ工科大学 エンジニア",
+      quoteAuthor: " -  Marlyse, Ingénieur Polytech Yaoundé",
+      quoteAuthor_en: " -  Marlyse, Engineer, Polytech Yaoundé",
+      quoteAuthor_ja: " -  マルリース、ヤウンデ工科大学 エンジニア",
       client: "Dr. Zemzi (Cabinet Médical · Prestation facturée 40 000 FCFA)",
       client_en: "Dr. Zemzi (Medical Clinic · Billed at 40,000 FCFA)",
       client_ja: "Dr. Zemzi（診療所・40,000 FCFAにて受託）",
@@ -3013,9 +3013,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     arduino: {
-      title: "Arduino IoT & Maintenance Réseaux — Électronique & Infrastructure",
-      title_en: "Arduino IoT & Network Maintenance — Hardware & Infrastructure",
-      title_ja: "Arduino IoT＆ネットワーク保守 — ハードウェアとITインフラ",
+      title: "Arduino IoT & Maintenance Réseaux : Électronique & Infrastructure",
+      title_en: "Arduino IoT & Network Maintenance : Hardware & Infrastructure",
+      title_ja: "Arduino IoT＆ネットワーク保守 : ハードウェアとITインフラ",
       category: "Systèmes, IoT & Réseaux",
       category_en: "Systems, IoT & Networks",
       category_ja: "システム・IoT・ネットワーク",
@@ -3049,9 +3049,9 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteText: "« Les compétences techniques de Jordan en réseaux et systèmes embarqués allient théorie rigoureuse et sens pratique du câblage et de la maintenance. »",
       quoteText_en: "“Jordan's technical expertise in networks and embedded systems blends rigorous theory with hands-on mastery of cabling and maintenance.”",
       quoteText_ja: "「Jordanのネットワークと組込みシステムにおける技術力は、厳格な理論と現場配線・保守の実践力を兼ね備えています。」",
-      quoteAuthor: "— Pr. Edii, Professeur de Réseaux & Sécurité Informatique",
-      quoteAuthor_en: "— Prof. Edii, Professor of Networks & Cybersecurity",
-      quoteAuthor_ja: "— エディ教授、ネットワーク＆情報セキュリティ教授",
+      quoteAuthor: " -  Pr. Edii, Professeur de Réseaux & Sécurité Informatique",
+      quoteAuthor_en: " -  Prof. Edii, Professor of Networks & Cybersecurity",
+      quoteAuthor_ja: " -  エディ教授、ネットワーク＆情報セキュリティ教授",
       client: "Département Informatique & Laboratoires Universitaires",
       client_en: "Computer Science Dept & University Labs",
       client_ja: "大学情報工学部＆研究室",
@@ -3094,7 +3094,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!d) {
       const mainEl = document.querySelector('main');
       if (mainEl) {
-        document.title = "Projet non répertorié — NDE Jordan L.";
+        document.title = "Projet non répertorié : NDE Jordan L.";
         mainEl.innerHTML = `
           <section class="project-detail-hero empty-case-section">
             <div class="container empty-case-container">
@@ -3137,7 +3137,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const locAuthorRole = (lang === 'ja' && d.authorRole_ja) ? d.authorRole_ja : (lang === 'en' && d.authorRole_en) ? d.authorRole_en : d.authorRole;
       const locWaText = (lang === 'ja' && d.waText_ja) ? d.waText_ja : (lang === 'en' && d.waText_en) ? d.waText_en : d.waText;
 
-      document.title = `${locTitle} — NDE Jordan L.`;
+      document.title = `${locTitle} : NDE Jordan L.`;
       caseTitle.textContent = locTitle;
       
       const caseCatPill = document.getElementById('caseCatPill');
@@ -3317,7 +3317,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const a = (articleId && articlesData[articleId]) ? articlesData[articleId] : null;
 
     if (!a) {
-      document.title = 'Publication non répertoriée — NDE Jordan L.';
+      document.title = 'Publication non répertoriée : NDE Jordan L.';
       const articleContainer = document.querySelector('.article-container');
       if (articleContainer) {
         articleContainer.innerHTML = `
@@ -3349,7 +3349,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const locRelTitle = (lang === 'ja' && a.relatedTitle_ja) ? a.relatedTitle_ja : (lang === 'en' && a.relatedTitle_en) ? a.relatedTitle_en : a.relatedTitle;
       const locRelDesc = (lang === 'ja' && a.relatedDesc_ja) ? a.relatedDesc_ja : (lang === 'en' && a.relatedDesc_en) ? a.relatedDesc_en : a.relatedDesc;
 
-      document.title = `${locTitle} — NDE Jordan L.`;
+      document.title = `${locTitle} : NDE Jordan L.`;
       articleTitle.textContent = locTitle;
       const catEl = document.getElementById('articleCategory');
       if (catEl) catEl.textContent = locCat;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact & Devis — NDE Jordan L. · Technologue & Développeur Full-Stack</title>
+  <title>Contact & Devis : NDE Jordan L. · Technologue & Développeur Full-Stack</title>
   <meta name="description" content="Contactez NDE Jordan L. pour vos projets d'ingénierie logicielle, SaaS ERP, maintenance d'infrastructures ou identité graphique. Réponse sous 24h.">
   
   <!-- Favicon & Touch Icons -->
@@ -16,13 +16,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NDE Jordan L. Portfolio">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Contact &amp; Devis — NDE Jordan L. · Technologue &amp; Développeur Full-Stack">
+  <meta property="og:title" content="Contact &amp; Devis : NDE Jordan L. · Technologue &amp; Développeur Full-Stack">
   <meta property="og:description" content="Contactez NDE Jordan L. pour vos projets d'ingénierie logicielle, SaaS ERP, maintenance d'infrastructures ou identité graphique. Réponse sous 24h.">
   <meta property="og:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Contact &amp; Devis — NDE Jordan L. · Technologue &amp; Développeur Full-Stack">
+  <meta name="twitter:title" content="Contact &amp; Devis : NDE Jordan L. · Technologue &amp; Développeur Full-Stack">
   <meta name="twitter:description" content="Contactez NDE Jordan L. pour vos projets d'ingénierie logicielle, SaaS ERP, maintenance ou graphisme.">
   <meta name="twitter:image" content="https://nadroj-ciol.github.io/Portfolio-website-perso/rsc/img/jordan_portrait_pro.webp">
 
@@ -167,7 +167,7 @@
                 <div class="contact-direct-icon"><i class="ph-duotone ph-clock" aria-hidden="true"></i></div>
                 <div>
                   <div class="contact-direct-label" data-i18n="contact.availLabel">Disponibilité</div>
-                  <div class="contact-direct-val contact-direct-available" data-i18n="contact.availVal"><span class="status-dot-live" aria-hidden="true"></span> Immédiate pour missions &amp; conseil</div>
+                  <div class="contact-direct-val contact-direct-available" data-i18n="contact.availVal">Immédiate pour missions &amp; conseil</div>
                 </div>
               </div>
             </div>
@@ -431,7 +431,7 @@
         <div class="footer-card-bottom">
           <p class="footer-copyright" data-i18n="footer.copyright">Copyright &copy; 2026 NDE Jordan L. · LaboGraphie Dev. Tous droits réservés.</p>
           <div class="footer-legal-links">
-            <span class="footer-status-pill" data-i18n="footer.availability"><span class="status-dot-live" aria-hidden="true"></span> Disponible · Douala &amp; Yaoundé</span>
+            <span class="footer-status-pill" data-i18n="footer.availability">Douala &amp; Yaoundé, Cameroun</span>
             <button type="button" class="footer-back-top" data-back-to-top aria-label="Retour en haut de page" data-i18n-aria-label="footer.backToTop" title="Haut de page"><i class="ph ph-arrow-up ph-anim-lift" aria-hidden="true"></i></button>
           </div>
         </div>
@@ -680,7 +680,7 @@
       const safeFileName = file ? file.name.replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])) : '';
 
       // Construction du message structuré WhatsApp
-      let waMessage = `*Demande de contact — Portfolio NDE Jordan L.*\n\n`;
+      let waMessage = `*Demande de contact : Portfolio NDE Jordan L.*\n\n`;
       waMessage += `*Client :* ${nameVal}\n`;
       waMessage += `*Email :* ${emailVal}\n`;
       waMessage += `*Téléphone :* ${phoneVal}\n`;
@@ -694,7 +694,7 @@
       const encodedWa = encodeURIComponent(waMessage);
       const waUrl = `https://wa.me/237679279447?text=${encodedWa}`;
 
-      const mailSubject = encodeURIComponent(`Brief Projet — ${nameVal} [${serviceText}]`);
+      const mailSubject = encodeURIComponent(`Brief Projet : ${nameVal} [${serviceText}]`);
       const mailBody = encodeURIComponent(
         `Bonjour Jordan,\n\nVoici les détails de mon projet :\n\n` +
         `Nom : ${nameVal}\n` +

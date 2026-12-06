@@ -6776,3 +6776,12 @@ a:hover .inline-arrow-svg {
 .dual-lens-bar.is-ready .dual-lens-btn.active {
   background-color: transparent;
 }
+
+/* Suppression des tirets décoratifs et points lumineux pulsants */
+.studio-index::before,
+.lens-status-dot,
+.status-dot-live {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
