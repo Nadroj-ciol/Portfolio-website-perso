@@ -4205,4 +4205,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Moteur 3D léger GPU : tilt perspective ±6.5° + reflet spéculaire dynamique (desktop uniquement)
+  if (!prefersReducedMotion && finePointerMql.matches) {
+    const tiltTargets = document.querySelectorAll(
+      '.portfolio-hub-card, .service-card, .service-catalog-card, .blog-card, .why-visual'
+    );
+    tiltTargets.forEach(card => {
+      let rafId = null;
+      let rx = 0, ry = 0, gx = 50, gy = 50;
+      const maxTilt = card.classList.contains('why-visual') ? 5 : 6.5;
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+        rx = (0.5 - py) * maxTilt * 2;
+        ry = (px - 0.5) * maxTilt * 2;
+        gx = Math.round(px * 100);
+        gy = Math.round(py * 100);
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            card.classList.add('is-tilting');
+            card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+            card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+            card.style.setProperty('--gx', `${gx}%`);
+            card.style.setProperty('--gy', `${gy}%`);
+            rafId = null;
+          });
+        }
+      }, { passive: true });
+
+      card.addEventListener('pointerleave', () => {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        card.classList.remove('is-tilting');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
 });

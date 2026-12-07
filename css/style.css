@@ -7496,3 +7496,111 @@ body[data-lens="design"] .hero-section {
     opacity: 1 !important;
   }
 }
+
+/* ============================================================================
+   MOTEUR 3D LÉGER GPU (CSS PRESERVE-3D + TILT ±6.5° + REFLET SPÉCULAIRE)
+   0 Ko de WebGL/Three.js · 60/120 FPS natif Desktop & Mobile
+   ============================================================================ */
+
+/* Contexte de perspective partagé pour les grilles de cartes */
+.services-grid,
+.services-catalog-grid,
+.portfolio-grid-view,
+.portfolio-carousel-track,
+.blog-grid,
+.why-card {
+  perspective: 1100px;
+}
+
+/* Cartes 3D interactives (desktop pointer: fine uniquement) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio-hub-card,
+  .service-card,
+  .service-catalog-card,
+  .blog-card,
+  .why-visual {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 260ms ease;
+  }
+
+  .portfolio-hub-card.is-tilting,
+  .service-card.is-tilting,
+  .service-catalog-card.is-tilting,
+  .blog-card.is-tilting,
+  .why-visual.is-tilting {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+    transition: transform 80ms linear, box-shadow 260ms ease;
+  }
+
+  /* Élévation Z réelle des éléments internes pour la profondeur multi-couches */
+  .portfolio-hub-card .hub-card-thumb,
+  .service-card .service-preview-stack,
+  .blog-card .blog-img-wrap {
+    transform: translateZ(18px);
+    transform-style: preserve-3d;
+  }
+
+  .portfolio-hub-card .hub-card-badge,
+  .blog-card .blog-tag-pill,
+  .service-catalog-card .service-catalog-badge {
+    transform: translateZ(30px);
+  }
+
+  /* Reflet spéculaire dynamique suivant la lumière du curseur */
+  .portfolio-hub-card,
+  .service-catalog-card,
+  .blog-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-hub-card::before,
+  .service-catalog-card::before,
+  .blog-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      340px circle at var(--gx, 50%) var(--gy, 50%),
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(253, 111, 0, 0.06) 35%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 280ms ease;
+    z-index: 3;
+  }
+
+  .portfolio-hub-card.is-tilting::before,
+  .service-catalog-card.is-tilting::before,
+  .blog-card.is-tilting::before {
+    opacity: 1;
+  }
+}
+
+/* Effet 3D subtil au scroll sur mobile (perspective Apple Product Page sans souris) */
+@supports (animation-timeline: view()) {
+  @media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+    .portfolio-hub-card,
+    .service-card,
+    .blog-card {
+      animation: mobileScrollDepth3D linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+@keyframes mobileScrollDepth3D {
+  from {
+    opacity: 0.35;
+    transform: perspective(900px) rotateX(6deg) translate3d(0, 24px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
