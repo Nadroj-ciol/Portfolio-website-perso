@@ -7383,7 +7383,8 @@ body.nav-drawer-open {
 }
 
 .hero-section .orange-dome {
-  position: relative;
+  position: absolute;
+  bottom: 0;
   overflow: hidden;
   will-change: transform;
   transform: translate3d(
@@ -7394,6 +7395,11 @@ body.nav-drawer-open {
   transition: background 520ms cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
               transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Ne jamais masquer le visage avec la puce Dual-Lens */
+.hero-lens-chip {
+  display: none !important;
 }
 
 .hero-section .hero-person-img {
