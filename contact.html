@@ -149,7 +149,13 @@
                 <div class="contact-direct-icon"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i></div>
                 <div>
                   <div class="contact-direct-label" data-i18n="contact.emailDirectLabel">Adresses Email</div>
-                  <a href="mailto:ndejordanloic@gmail.com" class="contact-direct-val">ndejordanloic@gmail.com</a> <br>
+                  <div class="contact-email-copy-row">
+                    <a href="mailto:ndejordanloic@gmail.com" class="contact-direct-val">ndejordanloic@gmail.com</a>
+                    <button type="button" class="btn-copy-email" id="btnCopyEmail" data-email="ndejordanloic@gmail.com" aria-label="Copier l'adresse email">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <span id="btnCopyEmailLabel">Copier</span>
+                    </button>
+                  </div>
                   <a href="mailto:ndejordanloic@outlook.fr" class="contact-direct-val contact-direct-secondary">ndejordanloic@outlook.fr</a>
                 </div>
               </div>
@@ -260,17 +266,11 @@
                 <textarea id="contactMessage" class="form-textarea" placeholder="Décrivez les fonctionnalités attendues, les contraintes de délai et le contexte de votre projet..." data-i18n-placeholder="contact.messagePlaceholder" required></textarea>
               </div>
 
-              <!-- Pièce jointe / Cahier des charges -->
-              <div class="form-group">
-                <label class="form-label" for="contactFile" data-i18n="contact.fileLabel">Pièce jointe / Cahier des charges (Optionnel)</label>
-                <div class="file-drop-zone" id="fileDropZone">
-                  <input type="file" id="contactFile" name="project_brief" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.zip" class="file-input-hidden">
-                  <div class="file-drop-content">
-                    <span class="file-drop-icon"><i class="ph-duotone ph-paperclip" aria-hidden="true"></i></span>
-                    <span class="file-drop-text" id="fileDropText" data-i18n="contact.fileDropText">Glissez-déposez votre cahier des charges, brief ou maquette (PDF, DOCX, ZIP max 15 Mo) ou <strong class="file-browse-trigger">parcourir</strong></span>
-                  </div>
-                </div>
-              </div>
+              <!-- Note honnête sur les pièces jointes (sans faux upload côté client) -->
+              <p class="form-attachment-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                <span><strong>Cahier des charges ou maquette ?</strong> Vous pourrez joindre vos fichiers directement dans la discussion WhatsApp ou dans votre email dès l'étape suivante.</span>
+              </p>
 
               <!-- Mention de confidentialité -->
               <p class="form-privacy-note" data-i18n="contact.privacyNote">
@@ -501,6 +501,33 @@
       prefillContactFormFromUrl();
       const cf = document.getElementById('contactForm');
       if (cf) cf.addEventListener('submit', handleContactSubmit);
+
+      const copyBtn = document.getElementById('btnCopyEmail');
+      const copyLabel = document.getElementById('btnCopyEmailLabel');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.getAttribute('data-email') || 'ndejordanloic@gmail.com';
+          try {
+            await navigator.clipboard.writeText(email);
+          } catch {
+            const tmp = document.createElement('textarea');
+            tmp.value = email;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            tmp.remove();
+          }
+          const lang = (document.documentElement.lang || 'fr').slice(0, 2);
+          const doneTxt = lang === 'en' ? 'Copied ✓' : lang === 'ja' ? 'コピー済 ✓' : 'Copié ✓';
+          const idleTxt = lang === 'en' ? 'Copy' : lang === 'ja' ? 'コピー' : 'Copier';
+          copyBtn.classList.add('is-copied');
+          copyLabel.textContent = doneTxt;
+          setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            copyLabel.textContent = idleTxt;
+          }, 2200);
+        });
+      }
     });
 
     function handleContactSubmit(e) {
