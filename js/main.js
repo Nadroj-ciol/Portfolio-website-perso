@@ -291,6 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const ratio = docHeight > 0 ? Math.min(1, Math.max(0, sy / docHeight)) : 0;
       progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
       progressBar.style.transform = `scaleX(${ratio})`;
+      document.documentElement.style.setProperty('--page-scroll', ratio.toFixed(4));
     }
 
     // Remplissage progressif de la ligne de timeline au scroll (pur JS/CSS)
@@ -4242,6 +4243,36 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.setProperty('--ry', '0deg');
       });
     });
+  }
+
+  // Calque Néo-Memphis Éditorial subtil en arrière-plan (piloté par --page-scroll)
+  if (!document.querySelector('.ambient-geo-layer') && document.body) {
+    const geoLayer = document.createElement('div');
+    geoLayer.className = 'ambient-geo-layer';
+    geoLayer.setAttribute('aria-hidden', 'true');
+    geoLayer.innerHTML = `
+      <svg class="geo-shape geo-arc" viewBox="0 0 100 100" fill="none">
+        <path d="M20 75 A 40 40 0 1 1 82 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <svg class="geo-shape geo-dots" viewBox="0 0 80 80" fill="currentColor">
+        <circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/><circle cx="50" cy="10" r="2"/><circle cx="70" cy="10" r="2"/>
+        <circle cx="10" cy="30" r="2"/><circle cx="30" cy="30" r="2"/><circle cx="50" cy="30" r="2"/><circle cx="70" cy="30" r="2"/>
+        <circle cx="10" cy="50" r="2"/><circle cx="30" cy="50" r="2"/><circle cx="50" cy="50" r="2"/><circle cx="70" cy="50" r="2"/>
+        <circle cx="10" cy="70" r="2"/><circle cx="30" cy="70" r="2"/><circle cx="50" cy="70" r="2"/><circle cx="70" cy="70" r="2"/>
+      </svg>
+      <svg class="geo-shape geo-bezier" viewBox="0 0 120 76" fill="none">
+        <path d="M12 62 C 36 10, 84 10, 108 58" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="12" cy="62" r="3" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="108" cy="58" r="3" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+      <svg class="geo-shape geo-diamond" viewBox="0 0 70 70" fill="none">
+        <rect x="12" y="12" width="46" height="46" rx="4" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+      <svg class="geo-shape geo-ring" viewBox="0 0 90 90" fill="none">
+        <circle cx="45" cy="45" r="34" stroke="currentColor" stroke-width="1.3" stroke-dasharray="7 7"/>
+      </svg>
+    `;
+    document.body.prepend(geoLayer);
   }
 
 });

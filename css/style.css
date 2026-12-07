@@ -7659,3 +7659,119 @@ body[data-lens="design"] .hero-section {
   margin-top: 2px;
   color: #FD6F00;
 }
+
+/* ============================================================================
+   NÉO-MEMPHIS ÉDITORIAL — FORMES GÉOMÉTRIQUES SUBTILES PILOTÉES AU SCROLL
+   GPU-only (transform) · Adaptatif Dual-Lens · 0 distraction
+   ============================================================================ */
+.ambient-geo-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  --geo-ink: rgba(17, 17, 17, 0.065);
+  --geo-accent: rgba(253, 111, 0, 0.14);
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-lens="code"] .ambient-geo-layer {
+  --geo-ink: rgba(26, 32, 44, 0.085);
+  --geo-accent: rgba(51, 65, 85, 0.14);
+}
+
+body[data-lens="design"] .ambient-geo-layer {
+  --geo-accent: rgba(253, 111, 0, 0.2);
+}
+
+.geo-shape {
+  position: absolute;
+  will-change: transform;
+  transition: color 460ms ease, opacity 460ms ease, transform 120ms linear;
+}
+
+.geo-arc {
+  top: 14vh;
+  left: 3.5vw;
+  width: 96px;
+  height: 96px;
+  color: var(--geo-accent);
+  transform: translate3d(0, calc(var(--page-scroll, 0) * 56px), 0)
+             rotate(calc(var(--page-scroll, 0) * 54deg));
+}
+
+.geo-dots {
+  top: 22vh;
+  right: 4vw;
+  width: 72px;
+  height: 72px;
+  color: var(--geo-ink);
+  transform: translate3d(0, calc(var(--page-scroll, 0) * -64px), 0);
+}
+
+.geo-bezier {
+  top: 56vh;
+  left: 2.5vw;
+  width: 112px;
+  height: 72px;
+  color: var(--geo-accent);
+  transform: translate3d(calc(var(--page-scroll, 0) * 18px), calc(var(--page-scroll, 0) * 42px), 0)
+             rotate(calc(var(--page-scroll, 0) * -24deg));
+}
+
+.geo-diamond {
+  top: 64vh;
+  right: 3.8vw;
+  width: 68px;
+  height: 68px;
+  color: var(--geo-ink);
+  transform: translate3d(0, calc(var(--page-scroll, 0) * -48px), 0)
+             rotate(calc(45deg + var(--page-scroll, 0) * 70deg));
+}
+
+.geo-ring {
+  bottom: 10vh;
+  left: 5vw;
+  width: 88px;
+  height: 88px;
+  color: var(--geo-accent);
+  transform: translate3d(0, calc(var(--page-scroll, 0) * -32px), 0)
+             rotate(calc(var(--page-scroll, 0) * 40deg))
+             scale(calc(0.94 + var(--page-scroll, 0) * 0.12));
+}
+
+@media (max-width: 768px) {
+  .ambient-geo-layer {
+    opacity: 0.52;
+  }
+  .geo-bezier,
+  .geo-diamond {
+    display: none;
+  }
+  .geo-arc {
+    width: 68px;
+    height: 68px;
+    top: 12vh;
+    left: 2vw;
+  }
+  .geo-dots {
+    width: 54px;
+    height: 54px;
+    right: 2vw;
+  }
+  .geo-ring {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geo-shape {
+    transform: none !important;
+  }
+}
