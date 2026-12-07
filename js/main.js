@@ -303,6 +303,14 @@ document.addEventListener('DOMContentLoaded', () => {
       timelineFill.style.setProperty('--timeline-progress', progress.toFixed(4));
     }
 
+    // Passage de relais au scroll : Hero → 01 / PROFIL (--hero-scroll ∈ [0, 1])
+    const heroSec = document.getElementById('hero');
+    if (heroSec && !reducedMotionMql.matches) {
+      const hr = heroSec.getBoundingClientRect();
+      const heroProgress = Math.min(1, Math.max(0, -hr.top / Math.max(320, hr.height * 0.75)));
+      heroSec.style.setProperty('--hero-scroll', heroProgress.toFixed(4));
+    }
+
     const canParallax = !reducedMotionMql.matches && finePointerMql.matches;
     if (canParallax) {
       const vh = window.innerHeight || 900;
@@ -4158,6 +4166,42 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
         card.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
       }, { passive: true });
+    });
+
+    // Profondeur Studio 3 plans au mouvement de souris sur le Hero
+    const heroSectionEl = document.getElementById('hero');
+    if (heroSectionEl) {
+      let heroRaf = null;
+      let targetMx = 0;
+      let targetMy = 0;
+      heroSectionEl.addEventListener('pointermove', (e) => {
+        const rect = heroSectionEl.getBoundingClientRect();
+        targetMx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+        targetMy = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+        if (!heroRaf) {
+          heroRaf = requestAnimationFrame(() => {
+            heroSectionEl.style.setProperty('--hero-mx', targetMx.toFixed(3));
+            heroSectionEl.style.setProperty('--hero-my', targetMy.toFixed(3));
+            heroRaf = null;
+          });
+        }
+      }, { passive: true });
+      heroSectionEl.addEventListener('pointerleave', () => {
+        heroSectionEl.style.setProperty('--hero-mx', '0');
+        heroSectionEl.style.setProperty('--hero-my', '0');
+      });
+    }
+  }
+
+  // Micro-transition morphing du Hero lors du changement de Dual-Lens
+  const heroStageEl = document.querySelector('.hero-stage');
+  if (heroStageEl && !prefersReducedMotion) {
+    document.querySelectorAll('.dual-lens-btn[data-lens]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        heroStageEl.classList.remove('is-lens-morphing');
+        void heroStageEl.offsetWidth;
+        heroStageEl.classList.add('is-lens-morphing');
+      });
     });
   }
 

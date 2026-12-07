@@ -7294,3 +7294,199 @@ body.nav-drawer-open {
     animation: none !important;
   }
 }
+
+/* ============================================================================
+   HERO IMMERSIF COMBINÉ :
+   1. PROFONDEUR STUDIO 3 PLANS + PASSAGE DE RELAIS AU SCROLL VERS 01 / PROFIL
+   2. DUAL-LENS MORPHING CONTEXTUEL (CODE ↔ HYBRIDE ↔ DESIGN)
+   ============================================================================ */
+
+/* Fix classe exacte du slider Dual-Lens */
+.dual-lens-bar.has-slider .dual-lens-btn.active {
+  background-color: transparent;
+}
+
+/* 1. Chorégraphie d'entrée du Hero (GPU-only, 650ms, zéro layout shift) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-section .hello-bubble-wrap {
+    animation: heroPopIn 440ms cubic-bezier(0.22, 1, 0.36, 1) 20ms both;
+  }
+  .hero-section .hero-headline {
+    animation: heroMaskReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  }
+  .hero-section .hero-tagline {
+    animation: heroFadeRise 500ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+  }
+  .hero-section .dual-lens-bar {
+    animation: heroFadeRise 480ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+  }
+  .hero-section .dual-lens-status {
+    animation: heroFadeRise 480ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+  }
+  .hero-section .orange-dome {
+    animation: heroDomeRise 640ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  }
+  .hero-section .hero-person-img {
+    animation: heroPortraitRise 660ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+  }
+  .hero-section .hero-quote-box {
+    animation: heroSideLeft 560ms cubic-bezier(0.22, 1, 0.36, 1) 310ms both;
+  }
+  .hero-section .hero-experience-box {
+    animation: heroSideRight 560ms cubic-bezier(0.22, 1, 0.36, 1) 310ms both;
+  }
+  .hero-section .hero-cta-pill {
+    animation: heroPopIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 370ms both;
+  }
+}
+
+@keyframes heroPopIn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.95); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes heroMaskReveal {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translate3d(0, 16px, 0); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); transform: translate3d(0, 0, 0); }
+}
+@keyframes heroDomeRise {
+  from { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.9); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes heroPortraitRise {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.965); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes heroSideLeft {
+  from { opacity: 0; transform: translate3d(-18px, 8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes heroSideRight {
+  from { opacity: 0; transform: translate3d(18px, 8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* 2. Profondeur Studio 3 Plans (Parallaxe Souris + Passage de Relais au Scroll) */
+.hero-section {
+  --hero-mx: 0;
+  --hero-my: 0;
+  --hero-scroll: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-section .hero-headline,
+.hero-section .hero-tagline {
+  will-change: transform, opacity;
+  opacity: calc(1 - var(--hero-scroll, 0) * 0.62);
+  transform: translate3d(0, calc(var(--hero-scroll, 0) * -22px), 0)
+             scale(calc(1 - var(--hero-scroll, 0) * 0.025));
+}
+
+.hero-section .orange-dome {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--hero-mx, 0) * 6px),
+    calc(var(--hero-my, 0) * 5px + var(--hero-scroll, 0) * 26px),
+    0
+  );
+  transition: background 520ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-section .hero-person-img {
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--hero-mx, 0) * -7px),
+    calc(var(--hero-my, 0) * -5px + var(--hero-scroll, 0) * 10px),
+    0
+  ) scale(var(--hero-portrait-scale, 1));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              filter 420ms ease;
+}
+
+.hero-section .hero-cta-pill {
+  transform: translate3d(
+    calc(var(--hero-mx, 0) * -3px),
+    calc(var(--hero-my, 0) * -2px),
+    0
+  );
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 300ms ease,
+              border-color 300ms ease;
+}
+
+/* Passage de relais éditorial : la section 01 / PROFIL monte proprement par-dessus */
+.why-section {
+  position: relative;
+  z-index: 5;
+}
+.why-section .why-card {
+  box-shadow: 0 28px 64px rgba(17, 17, 17, 0.07);
+}
+
+/* 3. Dual-Lens Morphing Contextuel (Code & ERP ↔ Vue Hybride ↔ Design & 3D) */
+.hero-section .orange-dome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mode Code & ERP : Dôme graphite technique + trame blueprint subtile */
+body[data-lens="code"] .hero-section .orange-dome {
+  background: linear-gradient(160deg, #222733 0%, #111318 100%);
+  box-shadow: 0 26px 56px rgba(17, 19, 24, 0.28);
+}
+body[data-lens="code"] .hero-section .orange-dome::after {
+  opacity: 1;
+}
+body[data-lens="code"] .hero-section .hero-person-img {
+  filter: drop-shadow(0 20px 36px rgba(17, 19, 24, 0.32));
+}
+
+/* Mode Design & 3D : Dôme orange studio lumineux + léger zoom portrait */
+body[data-lens="design"] .hero-section .orange-dome {
+  background: linear-gradient(155deg, #FF9138 0%, #FD6F00 58%, #E05300 100%);
+  box-shadow: 0 28px 64px rgba(253, 111, 0, 0.34);
+}
+body[data-lens="design"] .hero-section {
+  --hero-portrait-scale: 1.022;
+}
+
+/* Micro-pulse éditorial des colonnes latérales lors d'un changement de Lens */
+.hero-stage.is-lens-morphing .hero-quote-box,
+.hero-stage.is-lens-morphing .hero-experience-box {
+  animation: heroLensShift 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes heroLensShift {
+  0%   { opacity: 0.45; transform: translate3d(0, 6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section .hello-bubble-wrap,
+  .hero-section .hero-headline,
+  .hero-section .hero-tagline,
+  .hero-section .dual-lens-bar,
+  .hero-section .dual-lens-status,
+  .hero-section .orange-dome,
+  .hero-section .hero-person-img,
+  .hero-section .hero-quote-box,
+  .hero-section .hero-experience-box,
+  .hero-section .hero-cta-pill,
+  .hero-stage.is-lens-morphing .hero-quote-box,
+  .hero-stage.is-lens-morphing .hero-experience-box {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
